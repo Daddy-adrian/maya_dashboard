@@ -14,6 +14,7 @@ export default function RoundCompleteSheet({
   subtitle,
   xpEarned = 30,
   nextLabel = 'Next Challenge',
+  dashboardLabel = 'Dashboard',
   onNext,
   onDashboard,
   autoAdvanceSeconds = 5
@@ -140,7 +141,7 @@ export default function RoundCompleteSheet({
             }}
           >
             <Home size={16} strokeWidth={2.2} />
-            Dashboard
+            {dashboardLabel}
           </button>
         </div>
       </motion.section>

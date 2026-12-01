@@ -10,6 +10,7 @@ import DirectionPigGame from './games/DirectionPigGame';
 import OddOneOutGame from './games/OddOneOutGame';
 import TetrisGame from './games/TetrisGame';
 import BlankSentencesGame from './games/BlankSentencesGame';
+import PresentSimpleGame from './games/PresentSimpleGame';
 
 function PhonixShell() {
   const { markModulePlayed } = useEngagement();
@@ -48,6 +49,8 @@ function PhonixShell() {
         ) : (
           <TetrisGame key="hh-tetris" mode="have_has" onExit={exitToDashboard} />
         );
+      case 'present-simple-s':
+        return <PresentSimpleGame key="present-simple-s" onExit={exitToDashboard} />;
       default:
         return <Dashboard key="dashboard" onOpenModule={openModule} />;
     }

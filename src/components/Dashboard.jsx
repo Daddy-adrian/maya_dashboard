@@ -22,7 +22,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Navigation,
-  Puzzle
+  Puzzle,
+  SpellCheck
 } from 'lucide-react';
 import { useEngagement, DAILY_GOAL_XP, loadDirectionPigSrs } from '../context/EngagementContext';
 import { assetUrl } from '../utils/assets';
@@ -116,6 +117,18 @@ export const PHONIX_MODULES = [
     likes: 89,
     description: 'Master HAVE vs. HAS in 2-lane Retro Pastel Tetris or 2-level Blank Space Sentences.',
     dualModes: true
+  },
+  {
+    id: 'present-simple-s',
+    handle: 'he.she.it.s.rule',
+    title: 'He / She / It - S Rule',
+    shortLabel: 'S-Rule',
+    subtitle: 'Present Simple • 6 Stages',
+    icon: '✍️',
+    previewImg: 'pronoun/he.jpeg',
+    previewBg: 'linear-gradient(135deg, #F3EFE4 0%, #E6F4EC 100%)',
+    likes: 142,
+    description: 'Master the Present Simple -s / -es / -ies rule across 6 interactive card-matching stages.'
   }
 ];
 
@@ -292,6 +305,18 @@ export default function Dashboard({ onOpenModule }) {
           >
             <Puzzle size={21} strokeWidth={2} aria-hidden="true" />
             <span>Have / Has</span>
+          </button>
+          <button
+            type="button"
+            className="ig-nav-item"
+            title="He / She / It - S Rule"
+            onClick={() => {
+              playTap();
+              onOpenModule('present-simple-s', null);
+            }}
+          >
+            <SpellCheck size={21} strokeWidth={2} aria-hidden="true" />
+            <span>S-Rule</span>
           </button>
           <button
             type="button"
