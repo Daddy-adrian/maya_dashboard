@@ -2439,6 +2439,74 @@ li {
   flex-wrap: wrap;
 }
 
+/* Hebrew Suffix Clues Card (-s / -es / -ies) */
+.ps-clue-card {
+  border-radius: 18px;
+  padding: 0.75rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border: 1.5px solid rgba(217, 164, 4, 0.28);
+  background: rgba(255, 251, 236, 0.9);
+}
+
+.ps-clue-card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #7A4F00;
+}
+
+.ps-clue-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@container stage (inline-size < 680px) {
+  .ps-clue-pills {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ps-clue-pill {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(48, 42, 28, 0.08);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.ps-clue-pill strong {
+  flex-shrink: 0;
+  padding: 0.12rem 0.45rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  direction: ltr;
+}
+
+.ps-clue-pill--ies strong {
+  background: rgba(142, 92, 230, 0.14);
+  color: #5B21B6;
+}
+
+.ps-clue-pill--es strong {
+  background: rgba(230, 138, 0, 0.16);
+  color: #9A5B00;
+}
+
+.ps-clue-pill--s strong {
+  background: rgba(46, 184, 100, 0.16);
+  color: #1E7E45;
+}
+
 /* 3-Zone Matching Arena: Left Cards | Central Drop Box | Right Cards */
 .ps-arena {
   display: grid;

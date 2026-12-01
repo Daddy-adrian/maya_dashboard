@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Check, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowLeft, Check, RotateCcw, Sparkles, Lightbulb } from 'lucide-react';
 import DynamicIslandHUD from '../components/DynamicIslandHUD';
 import RoundCompleteSheet from '../components/RoundCompleteSheet';
 import { useEngagement } from '../context/EngagementContext';
@@ -228,6 +228,7 @@ export default function PresentSimpleGame({ onExit }) {
   const [mistakes, setMistakes] = useState(0);
   const [banner, setBanner] = useState(null);
   const [stageDone, setStageDone] = useState(false);
+  const [showClue, setShowClue] = useState(true);
 
   const dropZoneRef = useRef(null);
   const timerRef = useRef(null);
@@ -260,6 +261,7 @@ export default function PresentSimpleGame({ onExit }) {
     setMistakes(0);
     setBanner(null);
     setStageDone(false);
+    setShowClue(stageId === 'stage_4_verbs_suffix_rules');
   }
 
   function backToStageMenu() {
@@ -269,6 +271,7 @@ export default function PresentSimpleGame({ onExit }) {
     setSession(null);
     setBanner(null);
     setStageDone(false);
+    setShowClue(false);
   }
 
   function formatSuccessFeedback(stageId, leftCard, rightCard) {
@@ -301,15 +304,17 @@ export default function PresentSimpleGame({ onExit }) {
       return `Hint: "${leftCard.label}" = ${leftCard.meta.pronoun}. Does ${leftCard.meta.pronoun} get -s?`;
     }
     if (stageId === 'stage_4_verbs_suffix_rules') {
-      return 'Ends in ch/sh/s/x/o → -es • Consonant + y → -ies • Most others → -s';
+      return 'רמז: נגמר ב-y (אחרי עיצור) → ies • נגמר ב-h (ch/sh) או s/x/o → es • אחרת → s';
     }
     if (stageId === 'stage_5_pronouns_with_verbs') {
       return leftCard.meta.gets_s
-        ? `"${leftCard.label}" takes -s / -es / -ies!`
-        : `"${leftCard.label}" keeps the base verb (no -s)!`;
+        ? `"${leftCard.label}" מקבל תוספת! (y → ies • ch/sh/s/x/o → es • אחרת → s)`
+        : `"${leftCard.label}" לא מקבל s — נשארים עם הפועל הרגיל!`;
     }
     return `"${leftCard.label}" = ${leftCard.meta.implied_pronoun}. ${
-      leftCard.meta.gets_s ? 'He / She / It gets -s / -es / -ies!' : 'I / You / We / They keep the base verb!'
+      leftCard.meta.gets_s
+        ? 'He / She / It מקבל תוספת! (y → ies • ch/sh/s/x/o → es • אחרת → s)'
+        : 'I / You / We / They לא מקבלים s — נשארים עם הפועל הרגיל!'
     }`;
   }
 
@@ -494,6 +499,11 @@ export default function PresentSimpleGame({ onExit }) {
         ? session.rounds[seqIdx].rightCards
         : [];
 
+  const hasSuffixClues =
+    activeStageId === 'stage_4_verbs_suffix_rules' ||
+    activeStageId === 'stage_5_pronouns_with_verbs' ||
+    activeStageId === 'stage_6_nouns_with_verbs';
+
   return (
     <div className="focus-shell">
       <DynamicIslandHUD
@@ -518,11 +528,51 @@ export default function PresentSimpleGame({ onExit }) {
               {completedCount} / {totalCount} matched
             </div>
           </div>
-          <button type="button" className="btn-pill" onClick={() => startStage(activeStageId)} aria-label="Restart Stage">
-            <RotateCcw size={15} strokeWidth={2.2} />
-            Reset
-          </button>
+          <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+            {hasSuffixClues && (
+              <button
+                type="button"
+                className="btn-pill"
+                style={showClue ? { background: 'rgba(255, 204, 0, 0.22)', borderColor: 'rgba(217, 164, 4, 0.45)', color: '#7A4F00' } : undefined}
+                onClick={() => {
+                  playTap();
+                  setShowClue((v) => !v);
+                }}
+              >
+                <Lightbulb size={15} strokeWidth={2.2} />
+                רמז
+              </button>
+            )}
+            <button type="button" className="btn-pill" onClick={() => startStage(activeStageId)} aria-label="Restart Stage">
+              <RotateCcw size={15} strokeWidth={2.2} />
+              Reset
+            </button>
+          </div>
         </div>
+
+        {/* Hebrew Clues Card for -s / -es / -ies */}
+        {hasSuffixClues && showClue && (
+          <div className="ps-clue-card glass-light" dir="rtl" aria-label="רמז לחוקי s es ies">
+            <div className="ps-clue-card__title">
+              <Lightbulb size={16} strokeWidth={2.2} color="#B27600" />
+              <span>חוקי ה-s / es / ies (עבור He / She / It):</span>
+            </div>
+            <div className="ps-clue-pills">
+              <div className="ps-clue-pill ps-clue-pill--ies">
+                <strong>ies-</strong>
+                <span>אם יש בסוף <b>y</b> (אחרי עיצור, כמו <em>cry → cries</em>) — מחליפים ל-<b>ies</b></span>
+              </div>
+              <div className="ps-clue-pill ps-clue-pill--es">
+                <strong>es-</strong>
+                <span>אם יש <b>h</b> (כמו <b>ch / sh</b>) או <b>s / x / o</b> (כמו <em>watch, wash, go</em>) — מוסיפים <b>es</b></span>
+              </div>
+              <div className="ps-clue-pill ps-clue-pill--s">
+                <strong>s-</strong>
+                <span>אם אין אף אחד מהם (כמו <em>play, run, eat</em>) — מוסיפים פשוט <b>s</b></span>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* 3-Zone Matching Arena: Left Cards | Central Target Drop Box | Right Cards */}
         <div className="ps-arena">
