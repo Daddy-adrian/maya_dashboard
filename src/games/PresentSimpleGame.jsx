@@ -1,73 +1,50 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Check, RotateCcw, Sparkles, Lightbulb } from 'lucide-react';
+import { ArrowLeft, Check, RotateCcw, Lightbulb } from 'lucide-react';
 import DynamicIslandHUD from '../components/DynamicIslandHUD';
 import RoundCompleteSheet from '../components/RoundCompleteSheet';
 import { useEngagement } from '../context/EngagementContext';
-import { SPRING_SNAPPY, TAP_PROPS } from '../utils/motion';
-import { playCardSwipe, playCorrect, playNearMiss, playTap } from '../utils/sensory';
+import { TAP_PROPS } from '../utils/motion';
+import { playCorrect, playNearMiss, playTap } from '../utils/sensory';
 import { useGameMusic } from '../utils/useGameMusic';
 import gameData from '../data/present_simple_s_rule.json';
-
-const SUBJECT_PRONOUNS = ['I', 'You', 'He', 'She', 'It', 'We', 'They'];
-const S_RULE_CARDS = [
-  { id: 'gets-s', label: 'Gets -s', value: true },
-  { id: 'no-s', label: 'No -s', value: false }
-];
-const SUFFIX_CARDS = [
-  { id: 'suf-s', label: '-s', value: 's' },
-  { id: 'suf-es', label: '-es', value: 'es' },
-  { id: 'suf-ies', label: '-ies', value: 'ies' }
-];
 
 const STAGES = [
   {
     id: 'stage_1_nouns_to_pronouns',
     title: 'Nouns to Pronouns',
     subtitle: 'My dog → It, You and I → We',
-    icon: '🏷️',
-    leftHeading: 'Nouns',
-    rightHeading: 'Pronouns'
+    icon: '🏷️'
   },
   {
     id: 'stage_2_pronouns_to_s_rule',
     title: 'Pronouns & the S-Rule',
     subtitle: 'He / She / It vs. I / You / We / They',
-    icon: '⚡',
-    leftHeading: 'Pronouns',
-    rightHeading: 'S-Rule'
+    icon: '⚡'
   },
   {
     id: 'stage_3_nouns_pronouns_s_rule',
     title: 'Nouns & the S-Rule',
     subtitle: 'Which nouns take -s and which do not?',
-    icon: '🔍',
-    leftHeading: 'Nouns',
-    rightHeading: 'S-Rule'
+    icon: '🔍'
   },
   {
     id: 'stage_4_verbs_suffix_rules',
     title: 'Verb Endings (-s / -es / -ies)',
     subtitle: 'Match base verbs to their 3rd-person ending',
-    icon: '✨',
-    leftHeading: 'Base Verbs',
-    rightHeading: 'Endings'
+    icon: '✨'
   },
   {
     id: 'stage_5_pronouns_with_verbs',
     title: 'Pronouns + Verbs',
-    subtitle: 'Choose the right verb form for each pronoun',
-    icon: '🎯',
-    leftHeading: 'Pronoun',
-    rightHeading: '4 Verb Forms'
+    subtitle: 'Find the pronoun and its right verb form',
+    icon: '🎯'
   },
   {
     id: 'stage_6_nouns_with_verbs',
     title: 'Nouns + Verbs',
-    subtitle: 'Choose the right verb form for each noun',
-    icon: '🏆',
-    leftHeading: 'Noun',
-    rightHeading: '4 Verb Forms'
+    subtitle: 'Find the noun and its right verb form',
+    icon: '🏆'
   }
 ];
 
@@ -80,10 +57,6 @@ function shuffle(arr) {
   return copy;
 }
 
-/**
- * Generates the 4 conjugation options required for Stages 5 & 6:
- * 1) Base form (fly)  2) +s (flys)  3) +es (flyes)  4) +ies (flies / watchies)
- */
 function buildFourVerbOptions(verb, correctVerb) {
   const base = verb;
   const withS = `${verb}s`;
@@ -101,6 +74,8 @@ function buildFourVerbOptions(verb, correctVerb) {
   return shuffle(
     unique.map((form, idx) => ({
       id: `vopt-${verb}-${idx}-${form}`,
+      side: 'right',
+      tag: 'Verb',
       label: form,
       value: form
     }))
@@ -109,102 +84,143 @@ function buildFourVerbOptions(verb, correctVerb) {
 
 function buildStageSession(stageId) {
   if (stageId === 'stage_1_nouns_to_pronouns') {
-    const items = shuffle(gameData.stage_1_nouns_to_pronouns.items).slice(0, 8);
-    return {
-      mode: 'batch',
-      leftCards: items.map((item, i) => ({
+    const items = shuffle(gameData.stage_1_nouns_to_pronouns.items).slice(0, 6);
+    const cards = [];
+    items.forEach((item, i) => {
+      cards.push({
         id: `s1-l-${i}-${item.noun}`,
+        side: 'left',
+        tag: 'Noun',
         label: item.noun,
         expected: item.pronoun,
         meta: item
-      })),
-      rightCards: SUBJECT_PRONOUNS.map((p) => ({
-        id: `s1-r-${p}`,
-        label: p,
-        value: p
-      }))
-    };
+      });
+      cards.push({
+        id: `s1-r-${i}-${item.pronoun}`,
+        side: 'right',
+        tag: 'Pronoun',
+        label: item.pronoun,
+        value: item.pronoun
+      });
+    });
+    return { mode: 'grid-pairs', totalPairs: items.length, cards: shuffle(cards) };
   }
 
   if (stageId === 'stage_2_pronouns_to_s_rule') {
     const items = shuffle(gameData.stage_2_pronouns_to_s_rule.items);
-    return {
-      mode: 'batch',
-      leftCards: items.map((item, i) => ({
+    const cards = [];
+    items.forEach((item, i) => {
+      cards.push({
         id: `s2-l-${i}-${item.pronoun}`,
+        side: 'left',
+        tag: 'Pronoun',
         label: item.pronoun,
         expected: item.gets_s,
         meta: item
-      })),
-      rightCards: S_RULE_CARDS
-    };
+      });
+      cards.push({
+        id: `s2-r-${i}-${item.gets_s ? 's' : 'nos'}`,
+        side: 'right',
+        tag: 'Rule',
+        label: item.gets_s ? 'Gets -s' : 'No -s',
+        value: item.gets_s
+      });
+    });
+    return { mode: 'grid-pairs', totalPairs: items.length, cards: shuffle(cards) };
   }
 
   if (stageId === 'stage_3_nouns_pronouns_s_rule') {
-    const items = shuffle(gameData.stage_3_nouns_pronouns_s_rule.items).slice(0, 8);
-    return {
-      mode: 'batch',
-      leftCards: items.map((item, i) => ({
+    const pool = gameData.stage_3_nouns_pronouns_s_rule.items;
+    const yesItems = shuffle(pool.filter((x) => x.gets_s)).slice(0, 3);
+    const noItems = shuffle(pool.filter((x) => !x.gets_s)).slice(0, 3);
+    const items = shuffle([...yesItems, ...noItems]);
+    const cards = [];
+    items.forEach((item, i) => {
+      cards.push({
         id: `s3-l-${i}-${item.noun}`,
+        side: 'left',
+        tag: 'Noun',
         label: item.noun,
         expected: item.gets_s,
         meta: item
-      })),
-      rightCards: S_RULE_CARDS
-    };
+      });
+      cards.push({
+        id: `s3-r-${i}-${item.gets_s ? 's' : 'nos'}`,
+        side: 'right',
+        tag: 'Rule',
+        label: item.gets_s ? 'Gets -s' : 'No -s',
+        value: item.gets_s
+      });
+    });
+    return { mode: 'grid-pairs', totalPairs: items.length, cards: shuffle(cards) };
   }
 
   if (stageId === 'stage_4_verbs_suffix_rules') {
     const pool = gameData.stage_4_verbs_suffix_rules.items;
-    const byS = shuffle(pool.filter((v) => v.suffix === 's')).slice(0, 3);
-    const byEs = shuffle(pool.filter((v) => v.suffix === 'es')).slice(0, 3);
-    const byIes = shuffle(pool.filter((v) => v.suffix === 'ies')).slice(0, 3);
+    const byS = shuffle(pool.filter((v) => v.suffix === 's')).slice(0, 2);
+    const byEs = shuffle(pool.filter((v) => v.suffix === 'es')).slice(0, 2);
+    const byIes = shuffle(pool.filter((v) => v.suffix === 'ies')).slice(0, 2);
     const items = shuffle([...byS, ...byEs, ...byIes]);
-    return {
-      mode: 'batch',
-      leftCards: items.map((item, i) => ({
+    const cards = [];
+    items.forEach((item, i) => {
+      cards.push({
         id: `s4-l-${i}-${item.verb}`,
+        side: 'left',
+        tag: 'Verb',
         label: item.verb,
         expected: item.suffix,
         meta: item
-      })),
-      rightCards: SUFFIX_CARDS
-    };
+      });
+      cards.push({
+        id: `s4-r-${i}-${item.suffix}`,
+        side: 'right',
+        tag: 'Ending',
+        label: `-${item.suffix}`,
+        value: item.suffix
+      });
+    });
+    return { mode: 'grid-pairs', totalPairs: items.length, cards: shuffle(cards) };
   }
 
   if (stageId === 'stage_5_pronouns_with_verbs') {
     const items = shuffle(gameData.stage_5_pronouns_with_verbs.items).slice(0, 10);
     return {
-      mode: 'sequential',
-      rounds: items.map((item, i) => ({
-        id: `s5-q-${i}`,
-        leftCard: {
+      mode: 'grid-rounds',
+      totalPairs: items.length,
+      rounds: items.map((item, i) => {
+        const subjectCard = {
           id: `s5-l-${i}-${item.pronoun}`,
+          side: 'left',
+          tag: 'Pronoun',
           label: item.pronoun,
           sublabel: `verb: ${item.verb}`,
           expected: item.correct_verb,
           meta: item
-        },
-        rightCards: buildFourVerbOptions(item.verb, item.correct_verb)
-      }))
+        };
+        const verbCards = buildFourVerbOptions(item.verb, item.correct_verb);
+        return { id: `s5-r-${i}`, cards: shuffle([subjectCard, ...verbCards]) };
+      })
     };
   }
 
   // stage_6_nouns_with_verbs
   const items = shuffle(gameData.stage_6_nouns_with_verbs.items).slice(0, 10);
   return {
-    mode: 'sequential',
-    rounds: items.map((item, i) => ({
-      id: `s6-q-${i}`,
-      leftCard: {
+    mode: 'grid-rounds',
+    totalPairs: items.length,
+    rounds: items.map((item, i) => {
+      const subjectCard = {
         id: `s6-l-${i}-${item.noun}`,
+        side: 'left',
+        tag: 'Noun',
         label: item.noun,
         sublabel: `verb: ${item.verb}`,
         expected: item.correct_verb,
         meta: item
-      },
-      rightCards: buildFourVerbOptions(item.verb, item.correct_verb)
-    }))
+      };
+      const verbCards = buildFourVerbOptions(item.verb, item.correct_verb);
+      return { id: `s6-r-${i}`, cards: shuffle([subjectCard, ...verbCards]) };
+    })
   };
 }
 
@@ -212,30 +228,27 @@ export default function PresentSimpleGame({ onExit }) {
   useGameMusic('sentences');
   const { awardXP, maybeTriggerMysteryChest, announce } = useEngagement();
 
-  const [activeStageId, setActiveStageId] = useState(null); // null = Stage Selection Screen
+  const [activeStageId, setActiveStageId] = useState(null);
   const [completedStages, setCompletedStages] = useState({});
   const [session, setSession] = useState(null);
-  const [clearedLeftIds, setClearedLeftIds] = useState([]);
-  const [seqIdx, setSeqIdx] = useState(0);
+  const [clearedIds, setClearedIds] = useState([]);
+  const [pairsMatched, setPairsMatched] = useState(0);
+  const [roundIdx, setRoundIdx] = useState(0);
 
-  // Central Drop Box slots
-  const [slotLeft, setSlotLeft] = useState(null);
-  const [slotRight, setSlotRight] = useState(null);
-  const [boxStatus, setBoxStatus] = useState('idle'); // 'idle' | 'correct' | 'wrong'
-  const [matchCaption, setMatchCaption] = useState('');
+  // Two-card grid selection state
+  const [pickedCards, setPickedCards] = useState([]); // up to 2 cards
+  const [evalState, setEvalState] = useState('idle'); // 'idle' | 'correct' | 'wrong'
+  const [feedbackMsg, setFeedbackMsg] = useState('');
 
   const [combo, setCombo] = useState(0);
   const [mistakes, setMistakes] = useState(0);
   const [banner, setBanner] = useState(null);
   const [stageDone, setStageDone] = useState(false);
-  const [showClue, setShowClue] = useState(true);
+  const [showClue, setShowClue] = useState(false);
 
-  const dropZoneRef = useRef(null);
-  const timerRef = useRef(null);
-  const didDragRef = useRef(false);
-  const slotLeftRef = useRef(null);
-  const slotRightRef = useRef(null);
+  const pickedRef = useRef([]);
   const statusRef = useRef('idle');
+  const timerRef = useRef(null);
 
   useEffect(() => {
     return () => {
@@ -246,17 +259,16 @@ export default function PresentSimpleGame({ onExit }) {
   function startStage(stageId) {
     if (timerRef.current) clearTimeout(timerRef.current);
     playTap();
+    pickedRef.current = [];
+    statusRef.current = 'idle';
     setActiveStageId(stageId);
     setSession(buildStageSession(stageId));
-    setClearedLeftIds([]);
-    setSeqIdx(0);
-    slotLeftRef.current = null;
-    slotRightRef.current = null;
-    statusRef.current = 'idle';
-    setSlotLeft(null);
-    setSlotRight(null);
-    setBoxStatus('idle');
-    setMatchCaption('');
+    setClearedIds([]);
+    setPairsMatched(0);
+    setRoundIdx(0);
+    setPickedCards([]);
+    setEvalState('idle');
+    setFeedbackMsg('');
     setCombo(0);
     setMistakes(0);
     setBanner(null);
@@ -267,6 +279,8 @@ export default function PresentSimpleGame({ onExit }) {
   function backToStageMenu() {
     if (timerRef.current) clearTimeout(timerRef.current);
     playTap();
+    pickedRef.current = [];
+    statusRef.current = 'idle';
     setActiveStageId(null);
     setSession(null);
     setBanner(null);
@@ -274,26 +288,23 @@ export default function PresentSimpleGame({ onExit }) {
     setShowClue(false);
   }
 
-  function formatSuccessFeedback(stageId, leftCard, rightCard) {
-    if (stageId === 'stage_1_nouns_to_pronouns') {
-      return `${leftCard.label} → ${rightCard.label} ✓`;
-    }
-    if (stageId === 'stage_2_pronouns_to_s_rule') {
-      return `${leftCard.label} → ${rightCard.label} ✓`;
-    }
+  function formatSuccess(stageId, leftCard, rightCard) {
+    if (stageId === 'stage_1_nouns_to_pronouns') return `${leftCard.label} → ${rightCard.label} ✓`;
+    if (stageId === 'stage_2_pronouns_to_s_rule') return `${leftCard.label} → ${rightCard.label} ✓`;
     if (stageId === 'stage_3_nouns_pronouns_s_rule') {
       return `${leftCard.label} (${leftCard.meta.pronoun}) → ${rightCard.label} ✓`;
     }
     if (stageId === 'stage_4_verbs_suffix_rules') {
       return `${leftCard.label} + ${rightCard.label} = ${leftCard.meta.inflected} ✓`;
     }
-    if (stageId === 'stage_5_pronouns_with_verbs') {
-      return `${leftCard.label} ${rightCard.label} ✓`;
-    }
+    if (stageId === 'stage_5_pronouns_with_verbs') return `${leftCard.label} ${rightCard.label} ✓`;
     return `${leftCard.label} (${leftCard.meta.implied_pronoun}) ${rightCard.label} ✓`;
   }
 
-  function formatErrorHint(stageId, leftCard) {
+  function formatHint(stageId, leftCard, sameSide) {
+    if (sameSide) {
+      return 'Pick 2 matching cards from different types (e.g., 1 subject + 1 answer)!';
+    }
     if (stageId === 'stage_1_nouns_to_pronouns') {
       return `Think: who or what is "${leftCard.label}"? Try another pronoun!`;
     }
@@ -318,104 +329,101 @@ export default function PresentSimpleGame({ onExit }) {
     }`;
   }
 
-  function evaluatePair(leftCard, rightCard) {
-    const isMatch = leftCard.expected === rightCard.value;
+  function handleCardClick(card) {
+    if (statusRef.current !== 'idle' || stageDone) return;
+    if (clearedIds.includes(card.id)) return;
+
+    const current = pickedRef.current;
+
+    // Clicking the already-selected card deselects it
+    if (current.length === 1 && current[0].id === card.id) {
+      playTap();
+      pickedRef.current = [];
+      setPickedCards([]);
+      setFeedbackMsg('');
+      return;
+    }
+
+    if (current.length === 0) {
+      playTap();
+      pickedRef.current = [card];
+      setPickedCards([card]);
+      setFeedbackMsg(`Selected "${card.label}" — now find its matching card!`);
+      return;
+    }
+
+    // Second card picked — evaluate pair!
+    const first = current[0];
+    const pair = [first, card];
+    pickedRef.current = pair;
+    setPickedCards(pair);
+
+    const sameSide = first.side === card.side;
+    const leftCard = first.side === 'left' ? first : card;
+    const rightCard = first.side === 'right' ? first : card;
+    const isMatch = !sameSide && leftCard.expected === rightCard.value;
 
     if (isMatch) {
       const nextCombo = combo + 1;
-      const msg = formatSuccessFeedback(activeStageId, leftCard, rightCard);
+      const msg = formatSuccess(activeStageId, leftCard, rightCard);
       statusRef.current = 'correct';
+      setEvalState('correct');
       setCombo(nextCombo);
-      setBoxStatus('correct');
-      setMatchCaption(msg);
+      setFeedbackMsg(msg);
       playCorrect(nextCombo);
       awardXP(nextCombo >= 3 ? 18 : 12, 3);
       setBanner(nextCombo >= 3 ? { type: 'fire', text: `🔥 ON FIRE! ${msg}` } : null);
       announce(msg);
 
       timerRef.current = setTimeout(() => {
-        slotLeftRef.current = null;
-        slotRightRef.current = null;
+        pickedRef.current = [];
         statusRef.current = 'idle';
-        setSlotLeft(null);
-        setSlotRight(null);
-        setBoxStatus('idle');
-        setMatchCaption('');
+        setPickedCards([]);
+        setEvalState('idle');
+        setFeedbackMsg('');
 
-        if (session.mode === 'batch') {
-          const nextCleared = [...clearedLeftIds, leftCard.id];
-          setClearedLeftIds(nextCleared);
-          if (nextCleared.length >= session.leftCards.length) {
+        const nextPairs = pairsMatched + 1;
+        setPairsMatched(nextPairs);
+
+        if (session.mode === 'grid-pairs') {
+          const nextCleared = [...clearedIds, first.id, card.id];
+          setClearedIds(nextCleared);
+          if (nextPairs >= session.totalPairs) {
             setCompletedStages((prev) => ({ ...prev, [activeStageId]: true }));
             setStageDone(true);
             maybeTriggerMysteryChest(false);
           }
         } else {
-          const nextIdx = seqIdx + 1;
-          if (nextIdx >= session.rounds.length) {
-            setSeqIdx(nextIdx);
+          const nextRound = roundIdx + 1;
+          if (nextRound >= session.rounds.length) {
+            setRoundIdx(nextRound);
             setCompletedStages((prev) => ({ ...prev, [activeStageId]: true }));
             setStageDone(true);
             maybeTriggerMysteryChest(false);
           } else {
-            setSeqIdx(nextIdx);
+            setRoundIdx(nextRound);
           }
         }
-      }, 640);
+      }, 600);
     } else {
       statusRef.current = 'wrong';
+      setEvalState('wrong');
       setCombo(0);
       setMistakes((m) => m + 1);
-      setBoxStatus('wrong');
-      setMatchCaption('Not a match — try again!');
+      setFeedbackMsg('Not a match — try again!');
       playNearMiss();
-      const hint = formatErrorHint(activeStageId, leftCard);
+      const hint = formatHint(activeStageId, leftCard, sameSide);
       setBanner({ type: 'coach', text: hint });
       announce(hint);
 
       timerRef.current = setTimeout(() => {
-        slotLeftRef.current = null;
-        slotRightRef.current = null;
+        pickedRef.current = [];
         statusRef.current = 'idle';
-        setSlotLeft(null);
-        setSlotRight(null);
-        setBoxStatus('idle');
-        setMatchCaption('');
-      }, 680);
+        setPickedCards([]);
+        setEvalState('idle');
+        setFeedbackMsg('');
+      }, 650);
     }
-  }
-
-  function placeLeftCard(card) {
-    if (statusRef.current !== 'idle' || stageDone) return;
-    playTap();
-    slotLeftRef.current = card;
-    setSlotLeft(card);
-    if (slotRightRef.current) {
-      evaluatePair(card, slotRightRef.current);
-    }
-  }
-
-  function placeRightCard(card) {
-    if (statusRef.current !== 'idle' || stageDone) return;
-    playTap();
-    slotRightRef.current = card;
-    setSlotRight(card);
-    if (slotLeftRef.current) {
-      evaluatePair(slotLeftRef.current, card);
-    }
-  }
-
-  function isOverDropZone(point) {
-    const rect = dropZoneRef.current?.getBoundingClientRect();
-    if (!rect) return false;
-    const clientX = point.x - window.scrollX;
-    const clientY = point.y - window.scrollY;
-    return (
-      clientX >= rect.left - 18 &&
-      clientX <= rect.right + 18 &&
-      clientY >= rect.top - 18 &&
-      clientY <= rect.bottom + 18
-    );
   }
 
   const activeStageMeta = STAGES.find((s) => s.id === activeStageId);
@@ -437,11 +445,11 @@ export default function PresentSimpleGame({ onExit }) {
         <div className="game-stage-container" style={{ maxWidth: 880 }}>
           <div className="story-card-hig" style={{ maxWidth: 880, textAlign: 'center', gap: '0.45rem' }}>
             <span style={{ fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#1E7E45' }}>
-              Present Simple Matching Studio
+              Present Simple Pair Search
             </span>
             <h1 style={{ fontSize: 'clamp(1.45rem, 1.1rem + 1.4vw, 2rem)' }}>He / She / It — S Rule</h1>
             <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
-              Choose a practice stage below. Drag or tap one card from each side into the center box to match!
+              Choose a stage below, scan the card grid, and tap the 2 matching cards to clear each pair!
             </p>
           </div>
 
@@ -480,24 +488,13 @@ export default function PresentSimpleGame({ onExit }) {
     );
   }
 
-  // Active Stage Play View
-  const totalCount = session.mode === 'batch' ? session.leftCards.length : session.rounds.length;
-  const completedCount = session.mode === 'batch' ? clearedLeftIds.length : seqIdx;
-  const progress = totalCount > 0 ? completedCount / totalCount : 0;
-
-  const visibleLeftCards =
-    session.mode === 'batch'
-      ? session.leftCards.filter((c) => !clearedLeftIds.includes(c.id))
-      : session.rounds[seqIdx]
-        ? [session.rounds[seqIdx].leftCard]
-        : [];
-
-  const visibleRightCards =
-    session.mode === 'batch'
-      ? session.rightCards
-      : session.rounds[seqIdx]
-        ? session.rounds[seqIdx].rightCards
-        : [];
+  // Active Stage — Mixed Card Search Grid
+  const totalCount = session.totalPairs;
+  const progress = totalCount > 0 ? pairsMatched / totalCount : 0;
+  const gridCards =
+    session.mode === 'grid-pairs'
+      ? session.cards
+      : session.rounds[roundIdx]?.cards || [];
 
   const hasSuffixClues =
     activeStageId === 'stage_4_verbs_suffix_rules' ||
@@ -513,7 +510,7 @@ export default function PresentSimpleGame({ onExit }) {
         onExit={onExit}
       />
 
-      <div className="game-stage-container" style={{ maxWidth: 1020 }}>
+      <div className="game-stage-container" style={{ maxWidth: 960 }}>
         {/* Stage Header Bar */}
         <div className="ps-topbar">
           <button type="button" className="btn-pill" onClick={backToStageMenu}>
@@ -525,7 +522,7 @@ export default function PresentSimpleGame({ onExit }) {
               {activeStageMeta?.icon} {activeStageMeta?.title}
             </h2>
             <div className="tabular-nums" style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
-              {completedCount} / {totalCount} matched
+              {pairsMatched} / {totalCount} pairs found
             </div>
           </div>
           <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
@@ -574,168 +571,58 @@ export default function PresentSimpleGame({ onExit }) {
           </div>
         )}
 
-        {/* 3-Zone Matching Arena: Left Cards | Central Target Drop Box | Right Cards */}
-        <div className="ps-arena">
-          {/* Left Column */}
-          <section className="ps-column glass-light" aria-label={activeStageMeta?.leftHeading}>
-            <div className="ps-column__heading">{activeStageMeta?.leftHeading}</div>
-            <div className="ps-cards-stack">
-              {visibleLeftCards.map((card) => {
-                const isSelected = slotLeft?.id === card.id;
-                return (
-                  <motion.button
-                    key={card.id}
-                    type="button"
-                    disabled={boxStatus !== 'idle'}
-                    drag={boxStatus === 'idle'}
-                    dragSnapToOrigin
-                    onDragStart={() => {
-                      didDragRef.current = true;
-                      playCardSwipe();
-                    }}
-                    onDragEnd={(_, info) => {
-                      setTimeout(() => {
-                        didDragRef.current = false;
-                      }, 60);
-                      if (isOverDropZone(info.point)) {
-                        placeLeftCard(card);
-                      }
-                    }}
-                    whileDrag={{ scale: 1.07, zIndex: 40 }}
-                    transition={SPRING_SNAPPY}
-                    className={`ps-card ps-card--left ${isSelected ? 'ps-card--selected' : ''}`}
-                    onClick={() => {
-                      if (didDragRef.current) return;
-                      placeLeftCard(card);
-                    }}
-                    aria-pressed={isSelected}
-                  >
-                    <span className="ps-card__main">{card.label}</span>
-                    {card.sublabel && <span className="ps-card__sub">{card.sublabel}</span>}
-                  </motion.button>
-                );
-              })}
-            </div>
-          </section>
+        {/* Live Pair Feedback Bar */}
+        <div
+          className={`ps-feedback-bar ${
+            evalState === 'correct'
+              ? 'ps-feedback-bar--correct'
+              : evalState === 'wrong'
+                ? 'ps-feedback-bar--wrong'
+                : ''
+          }`}
+          role="status"
+        >
+          {feedbackMsg || 'Tap 2 matching cards from the grid'}
+        </div>
 
-          {/* Central Target Drop Box */}
-          <motion.section
-            ref={dropZoneRef}
-            className={`ps-dropzone ${
-              boxStatus === 'correct'
-                ? 'ps-dropzone--correct'
-                : boxStatus === 'wrong'
-                  ? 'ps-dropzone--wrong'
-                  : ''
-            }`}
-            animate={boxStatus === 'wrong' ? { x: [-8, 8, -6, 6, -3, 3, 0] } : { x: 0 }}
-            transition={{ duration: 0.36 }}
-            aria-label="Matching Drop Box"
-          >
-            <div className="ps-dropzone__title">
-              <Sparkles size={15} strokeWidth={2.2} aria-hidden="true" />
-              Matching Box
-            </div>
+        {/* Mixed Search Card Grid */}
+        <div
+          className={`ps-search-grid ${session.mode === 'grid-rounds' ? 'ps-search-grid--five' : ''}`}
+          role="region"
+          aria-label="Matching Cards Grid"
+        >
+          {gridCards.map((card) => {
+            const isCleared = clearedIds.includes(card.id);
+            const isPicked = pickedCards.some((c) => c.id === card.id);
+            const isCorrect = isPicked && evalState === 'correct';
+            const isWrong = isPicked && evalState === 'wrong';
 
-            <div className="ps-dropzone__slots">
-              <button
+            if (isCleared) {
+              return <div key={card.id} className="ps-grid-cleared" aria-hidden="true" />;
+            }
+
+            return (
+              <motion.button
+                key={card.id}
                 type="button"
-                className={`ps-slot ${slotLeft ? 'ps-slot--filled' : ''}`}
-                disabled={!slotLeft || boxStatus !== 'idle'}
-                onClick={() => {
-                  if (statusRef.current === 'idle' && slotLeft) {
-                    playTap();
-                    slotLeftRef.current = null;
-                    setSlotLeft(null);
-                  }
-                }}
+                disabled={evalState !== 'idle'}
+                animate={isWrong ? { x: [-6, 6, -5, 5, 0] } : isCorrect ? { scale: [1, 1.05, 1] } : { x: 0, scale: 1 }}
+                transition={{ duration: 0.28 }}
+                whileTap={evalState === 'idle' ? { scale: 0.96 } : undefined}
+                className={`ps-grid-card ${card.side === 'left' ? 'ps-grid-card--left' : 'ps-grid-card--right'} ${
+                  isPicked ? 'ps-grid-card--selected' : ''
+                } ${isCorrect ? 'ps-grid-card--correct' : ''} ${isWrong ? 'ps-grid-card--wrong' : ''}`}
+                onClick={() => handleCardClick(card)}
+                aria-pressed={isPicked}
               >
-                {slotLeft ? (
-                  <>
-                    <span className="ps-slot__label">{slotLeft.label}</span>
-                    {slotLeft.sublabel && <span className="ps-slot__sub">{slotLeft.sublabel}</span>}
-                  </>
-                ) : (
-                  <span className="ps-slot__placeholder">Drop or tap Left</span>
-                )}
-              </button>
-
-              <span className="ps-dropzone__plus" aria-hidden="true">+</span>
-
-              <button
-                type="button"
-                className={`ps-slot ${slotRight ? 'ps-slot--filled' : ''}`}
-                disabled={!slotRight || boxStatus !== 'idle'}
-                onClick={() => {
-                  if (statusRef.current === 'idle' && slotRight) {
-                    playTap();
-                    slotRightRef.current = null;
-                    setSlotRight(null);
-                  }
-                }}
-              >
-                {slotRight ? (
-                  <span className="ps-slot__label">{slotRight.label}</span>
-                ) : (
-                  <span className="ps-slot__placeholder">Drop or tap Right</span>
-                )}
-              </button>
-            </div>
-
-            <div
-              className={`ps-dropzone__status ${
-                boxStatus === 'correct'
-                  ? 'ps-dropzone__status--correct'
-                  : boxStatus === 'wrong'
-                    ? 'ps-dropzone__status--wrong'
-                    : ''
-              }`}
-              role="status"
-            >
-              {matchCaption || 'Drag or tap 1 card from each side'}
-            </div>
-          </motion.section>
-
-          {/* Right Column */}
-          <section className="ps-column glass-light" aria-label={activeStageMeta?.rightHeading}>
-            <div className="ps-column__heading">{activeStageMeta?.rightHeading}</div>
-            <div className="ps-cards-stack">
-              {visibleRightCards.map((card) => {
-                const isSelected = slotRight?.id === card.id;
-                return (
-                  <motion.button
-                    key={card.id}
-                    type="button"
-                    disabled={boxStatus !== 'idle'}
-                    drag={boxStatus === 'idle'}
-                    dragSnapToOrigin
-                    onDragStart={() => {
-                      didDragRef.current = true;
-                      playCardSwipe();
-                    }}
-                    onDragEnd={(_, info) => {
-                      setTimeout(() => {
-                        didDragRef.current = false;
-                      }, 60);
-                      if (isOverDropZone(info.point)) {
-                        placeRightCard(card);
-                      }
-                    }}
-                    whileDrag={{ scale: 1.07, zIndex: 40 }}
-                    transition={SPRING_SNAPPY}
-                    className={`ps-card ps-card--right ${isSelected ? 'ps-card--selected' : ''}`}
-                    onClick={() => {
-                      if (didDragRef.current) return;
-                      placeRightCard(card);
-                    }}
-                    aria-pressed={isSelected}
-                  >
-                    <span className="ps-card__main">{card.label}</span>
-                  </motion.button>
-                );
-              })}
-            </div>
-          </section>
+                <span className={`ps-grid-card__tag ${card.side === 'left' ? 'ps-grid-card__tag--left' : 'ps-grid-card__tag--right'}`}>
+                  {card.tag}
+                </span>
+                <span className="ps-grid-card__main">{card.label}</span>
+                {card.sublabel && <span className="ps-card__sub">{card.sublabel}</span>}
+              </motion.button>
+            );
+          })}
         </div>
       </div>
 
@@ -745,8 +632,8 @@ export default function PresentSimpleGame({ onExit }) {
             title={`${activeStageMeta?.title} Complete!`}
             subtitle={
               mistakes === 0
-                ? `Flawless! All ${totalCount} pairs matched with zero mistakes.`
-                : `Great job! Cleared all ${totalCount} pairs (${mistakes} ${mistakes === 1 ? 'miss' : 'misses'}).`
+                ? `Flawless! All ${totalCount} pairs found with zero mistakes.`
+                : `Great job! Found all ${totalCount} pairs (${mistakes} ${mistakes === 1 ? 'miss' : 'misses'}).`
             }
             xpEarned={mistakes === 0 ? 50 : 30}
             nextLabel={nextStageMeta ? `Next: ${nextStageMeta.title}` : 'Replay Stage'}
