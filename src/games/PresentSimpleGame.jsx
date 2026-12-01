@@ -122,7 +122,7 @@ function buildStageSession(stageId) {
         id: `s2-r-${i}-${item.gets_s ? 's' : 'nos'}`,
         side: 'right',
         tag: 'Rule',
-        label: item.gets_s ? 'Gets -s' : 'No -s',
+        label: item.gets_s ? 's' : 'no s',
         value: item.gets_s
       });
     });
@@ -148,7 +148,7 @@ function buildStageSession(stageId) {
         id: `s3-r-${i}-${item.gets_s ? 's' : 'nos'}`,
         side: 'right',
         tag: 'Rule',
-        label: item.gets_s ? 'Gets -s' : 'No -s',
+        label: item.gets_s ? 's' : 'no s',
         value: item.gets_s
       });
     });
@@ -303,30 +303,28 @@ export default function PresentSimpleGame({ onExit }) {
 
   function formatHint(stageId, leftCard, sameSide) {
     if (sameSide) {
-      return 'Pick 2 matching cards from different types (e.g., 1 subject + 1 answer)!';
+      return 'Pick 1 blue card + 1 green card';
     }
     if (stageId === 'stage_1_nouns_to_pronouns') {
-      return `Think: who or what is "${leftCard.label}"? Try another pronoun!`;
+      return `${leftCard.label} → ?`;
     }
     if (stageId === 'stage_2_pronouns_to_s_rule') {
-      return 'Remember: He / She / It get -s. I / You / We / They do not!';
+      return 'He / She / It → s  •  I / You / We / They → no s';
     }
     if (stageId === 'stage_3_nouns_pronouns_s_rule') {
-      return `Hint: "${leftCard.label}" = ${leftCard.meta.pronoun}. Does ${leftCard.meta.pronoun} get -s?`;
+      return `${leftCard.label} = ${leftCard.meta.pronoun} (${leftCard.meta.gets_s ? 's' : 'no s'})`;
     }
     if (stageId === 'stage_4_verbs_suffix_rules') {
-      return 'רמז: נגמר ב-y (אחרי עיצור) → ies • נגמר ב-h (ch/sh) או s/x/o → es • אחרת → s';
+      return 'y → ies  •  h → es  •  no y / no h → s';
     }
     if (stageId === 'stage_5_pronouns_with_verbs') {
       return leftCard.meta.gets_s
-        ? `"${leftCard.label}" מקבל תוספת! (y → ies • ch/sh/s/x/o → es • אחרת → s)`
-        : `"${leftCard.label}" לא מקבל s — נשארים עם הפועל הרגיל!`;
+        ? `${leftCard.label} → y - ies  •  h - es  •  no y / no h - s`
+        : `${leftCard.label} → no s`;
     }
-    return `"${leftCard.label}" = ${leftCard.meta.implied_pronoun}. ${
-      leftCard.meta.gets_s
-        ? 'He / She / It מקבל תוספת! (y → ies • ch/sh/s/x/o → es • אחרת → s)'
-        : 'I / You / We / They לא מקבלים s — נשארים עם הפועל הרגיל!'
-    }`;
+    return leftCard.meta.gets_s
+      ? `${leftCard.label} (${leftCard.meta.implied_pronoun}) → y - ies  •  h - es  •  no y / no h - s`
+      : `${leftCard.label} (${leftCard.meta.implied_pronoun}) → no s`;
   }
 
   function handleCardClick(card) {
@@ -556,16 +554,16 @@ export default function PresentSimpleGame({ onExit }) {
             </div>
             <div className="ps-clue-pills">
               <div className="ps-clue-pill ps-clue-pill--ies">
-                <strong>ies-</strong>
-                <span>אם יש בסוף <b>y</b> (אחרי עיצור, כמו <em>cry → cries</em>) — מחליפים ל-<b>ies</b></span>
+                <strong>y → ies</strong>
+                <span>יש <b>y</b> בסוף → <b>ies</b></span>
               </div>
               <div className="ps-clue-pill ps-clue-pill--es">
-                <strong>es-</strong>
-                <span>אם יש <b>h</b> (כמו <b>ch / sh</b>) או <b>s / x / o</b> (כמו <em>watch, wash, go</em>) — מוסיפים <b>es</b></span>
+                <strong>h → es</strong>
+                <span>יש <b>h</b> (או s / x / o) → <b>es</b></span>
               </div>
               <div className="ps-clue-pill ps-clue-pill--s">
-                <strong>s-</strong>
-                <span>אם אין אף אחד מהם (כמו <em>play, run, eat</em>) — מוסיפים פשוט <b>s</b></span>
+                <strong>no y / no h → s</strong>
+                <span>אין y ואין h → <b>s</b></span>
               </div>
             </div>
           </div>
