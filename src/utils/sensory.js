@@ -15,9 +15,10 @@ const PENTATONIC_HZ = [
 
 // Note frequencies helper (Hz)
 const N = {
-  C3: 130.81, D3: 146.83, Eb3: 155.56, E3: 164.81, F3: 174.61, G3: 196.0, Ab3: 207.65, A3: 220.0, Bb3: 233.08, B3: 246.94,
+  E2: 82.41, G2: 98.0, A2: 110.0, B2: 123.47,
+  C3: 130.81, D3: 146.83, Eb3: 155.56, E3: 164.81, F3: 174.61, Gb3: 185.0, G3: 196.0, Ab3: 207.65, A3: 220.0, Bb3: 233.08, B3: 246.94,
   C4: 261.63, D4: 293.66, Eb4: 311.13, E4: 329.63, F4: 349.23, Gb4: 369.99, G4: 392.0, Ab4: 415.3, A4: 440.0, Bb4: 466.16, B4: 493.88,
-  C5: 523.25, D5: 587.33, Eb5: 622.25, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.0, Bb5: 932.33, B5: 987.77,
+  C5: 523.25, D5: 587.33, Eb5: 622.25, E5: 659.25, F5: 698.46, Gb5: 739.99, G5: 783.99, A5: 880.0, Bb5: 932.33, B5: 987.77,
   C6: 1046.5, D6: 1174.66, E6: 1318.51
 };
 
@@ -124,103 +125,149 @@ function playSoftHat(ctx, gain = 0.014) {
   src.start(now);
 }
 
+function playFunkKick(ctx, gain = 0.09) {
+  const now = ctx.currentTime;
+  const vol = musicDucked ? gain * 0.2 : gain;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(125, now);
+  osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+  g.gain.setValueAtTime(vol, now);
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+  osc.connect(g);
+  g.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.15);
+}
+
+function playFunkSnare(ctx, gain = 0.036) {
+  const now = ctx.currentTime;
+  const vol = musicDucked ? gain * 0.2 : gain;
+  const len = Math.floor(ctx.sampleRate * 0.085);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i += 1) {
+    data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  }
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  const bp = ctx.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.setValueAtTime(2200, now);
+  bp.Q.setValueAtTime(0.9, now);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(vol, now);
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+  src.connect(bp);
+  bp.connect(g);
+  g.connect(ctx.destination);
+  src.start(now);
+}
+
 /* ==========================================================================
-   6 Bespoke Per-Game Background Music Loops
+   Per-Game Background Music Loops
+   - Stories (Story Comprehension & Next Level Reading): Magical Fairytale Harp & Celesta
+   - All Other Games: 70s Funk Groove inspired by "Play That Funky Music" (E minor)
    ========================================================================== */
 
-const MUSIC_THEMES = {
-  // 1. Story Comprehension: Cozy Music-Box Lullaby (gentle, non-distracting)
-  story: {
-    stepMs: 360,
-    playStep(ctx, step) {
-      const s = step % 16;
-      const melody = [N.E5, N.G5, N.C6, N.G5, N.F5, N.A5, N.C6, N.A5, N.D5, N.G5, N.B5, N.G5, N.E5, N.G5, N.A5, N.G5];
-      const bass = [N.C4, 0, 0, 0, N.F3, 0, 0, 0, N.G3, 0, 0, 0, N.C4, 0, 0, 0];
-      playMusicTone(ctx, melody[s], { type: 'sine', gain: 0.024, dur: 0.48 });
-      if (bass[s]) playMusicTone(ctx, bass[s], { type: 'triangle', gain: 0.022, dur: 0.9, filterHz: 600 });
-    }
-  },
+const FUNKY_70S_THEME = {
+  stepMs: 136, // 16th-note grid @ ~110 BPM
+  playStep(ctx, step) {
+    const s = step % 32;
 
-  // 2. PHONIX Remi: Cozy Wooden Marimba & Upright Bass Tabletop Groove
-  remi: {
-    stepMs: 280,
-    playStep(ctx, step) {
-      const s = step % 16;
-      const marimba = [N.G4, 0, N.A4, N.C5, 0, N.E5, N.D5, 0, N.C5, 0, N.A4, N.G4, 0, N.A4, N.G4, 0];
-      const bass = [N.C3, 0, 0, N.G3, N.A3, 0, 0, N.E3, N.F3, 0, 0, N.C3, N.G3, 0, N.D3, 0];
-      if (marimba[s]) playMusicTone(ctx, marimba[s], { type: 'triangle', gain: 0.036, dur: 0.2, filterHz: 1800 });
-      if (bass[s]) playMusicTone(ctx, bass[s], { type: 'sine', gain: 0.04, dur: 0.32 });
-      if (s % 4 === 2) playSoftHat(ctx, 0.01);
-    }
-  },
+    // 70s Funk Slap Bassline in E minor (syncopated E-G-A-B-D-E riff)
+    const bass = [
+      N.E2, 0, N.E2, N.G2, 0, N.A2, 0, N.B2,
+      N.D3, 0, N.E3, 0, N.D3, N.B2, N.A2, 0,
+      N.E2, 0, N.E2, N.G2, 0, N.A2, N.Bb3 * 0.5, N.B2,
+      N.E3, 0, N.D3, N.B2, N.A2, N.G2, N.E2, 0
+    ];
 
-  // 3. Direction Pig: Upbeat Bouncy Nintendo-Style Marimba/Pluck Loop
-  pig: {
-    stepMs: 240,
-    playStep(ctx, step) {
-      const s = step % 16;
-      const lead = [N.C5, N.E5, N.G5, 0, N.A5, N.G5, N.E5, 0, N.D5, N.F5, N.A5, 0, N.G5, N.E5, N.D5, 0];
-      const bass = [N.C3, 0, N.G3, 0, N.A3, 0, N.E3, 0, N.F3, 0, N.C3, 0, N.G3, 0, N.G3, 0];
-      if (lead[s]) playMusicTone(ctx, lead[s], { type: 'triangle', gain: 0.034, dur: 0.18 });
-      if (bass[s]) playMusicTone(ctx, bass[s], { type: 'sine', gain: 0.038, dur: 0.22 });
-      if (s % 2 === 1) playSoftHat(ctx, 0.012);
-    }
-  },
+    // Funky Clavinet / Wah-Guitar Stabs (E9 / A13 funk chords)
+    const clavChords = {
+      2: [N.G4, N.B4, N.D5, N.Gb5],
+      6: [N.G4, N.B4, N.D5],
+      10: [N.A4, N.D5, N.E5],
+      14: [N.G4, N.B4, N.D5, N.Gb5],
+      18: [N.G4, N.B4, N.D5, N.Gb5],
+      22: [N.A4, N.C5, N.E5],
+      26: [N.B4, N.D5, N.Gb5],
+      30: [N.G4, N.B4, N.E5]
+    };
 
-  // 4. Odd One Out (Dark Casino): Smooth Vegas Lounge Jazz Rhodes & Walking Bass
-  casino: {
-    stepMs: 270,
-    playStep(ctx, step) {
-      const s = step % 16;
-      // Smooth Dmin9 -> G13 -> Cmaj9 lounge chords
-      const walkBass = [N.D3, 0, N.F3, 0, N.G3, 0, N.B3, 0, N.C3, 0, N.E3, 0, N.A3, 0, N.G3, 0];
-      const chordMap = {
-        0: [N.F4, N.A4, N.C5, N.E5],
-        4: [N.F4, N.A4, N.B4, N.E5],
-        8: [N.E4, N.G4, N.B4, N.D5],
-        12: [N.E4, N.G4, N.A4, N.C5]
-      };
-      if (walkBass[s]) playMusicTone(ctx, walkBass[s], { type: 'triangle', gain: 0.042, dur: 0.34, filterHz: 520 });
-      if (chordMap[s]) {
-        chordMap[s].forEach((hz, i) => {
-          playMusicTone(ctx, hz, { type: 'sine', gain: 0.018, dur: 0.72, delay: i * 0.025 });
-        });
-      }
-      if (s % 4 === 2 || s % 4 === 3) playSoftHat(ctx, 0.013);
-    }
-  },
+    // Catchy Brass / Synth Lead Accent
+    const brass = [
+      0, 0, 0, 0, 0, 0, 0, 0,
+      N.E5, 0, N.D5, 0, N.B4, 0, N.A4, 0,
+      0, 0, 0, 0, 0, 0, 0, 0,
+      N.G5, 0, N.E5, 0, N.D5, N.E5, 0, 0
+    ];
 
-  // 5. Tetris (Am/Is/Are & Have/Has): Retro 8-Bit Chiptune Arcade Groove
-  tetris: {
-    stepMs: 215,
-    playStep(ctx, step) {
-      const s = step % 16;
-      const lead = [N.E5, N.B4, N.C5, N.D5, N.C5, N.B4, N.A4, N.A4, N.C5, N.E5, N.D5, N.C5, N.B4, N.C5, N.D5, N.E5];
-      const bass = [N.E3, 0, N.E3, 0, N.A3, 0, N.A3, 0, N.F3, 0, N.G3, 0, N.E3, 0, N.B3, 0];
-      playMusicTone(ctx, lead[s], { type: 'square', gain: 0.017, dur: 0.17, filterHz: 1500 });
-      if (bass[s]) playMusicTone(ctx, bass[s], { type: 'triangle', gain: 0.036, dur: 0.19 });
-      if (s % 2 === 1) playSoftHat(ctx, 0.011);
-    }
-  },
+    // Punchy Funk Drums (Kick on 1 & syncopated offbeats, crisp Snare on 2 & 4, 16th Hi-Hat)
+    if (s % 16 === 0 || s % 16 === 7 || s % 16 === 10) playFunkKick(ctx, 0.085);
+    if (s % 8 === 4) playFunkSnare(ctx, 0.032);
+    if (s % 2 === 0) playSoftHat(ctx, s % 4 === 2 ? 0.015 : 0.009);
 
-  // 6. Blank Space Sentences: Calm Lo-Fi Study Rhodes Pulse
-  sentences: {
-    stepMs: 330,
-    playStep(ctx, step) {
-      const s = step % 16;
-      const chords = {
-        0: [N.C4, N.E4, N.G4, N.B4],
-        8: [N.F4, N.A4, N.C5, N.E5]
-      };
-      const melody = [0, 0, N.E5, 0, N.G5, 0, 0, N.D5, 0, 0, N.C5, 0, N.A4, 0, N.G4, 0];
-      if (chords[s]) {
-        chords[s].forEach((hz, i) => {
-          playMusicTone(ctx, hz, { type: 'sine', gain: 0.018, dur: 1.2, delay: i * 0.03 });
-        });
-      }
-      if (melody[s]) playMusicTone(ctx, melody[s], { type: 'triangle', gain: 0.024, dur: 0.38, filterHz: 1200 });
+    if (bass[s]) {
+      playMusicTone(ctx, bass[s], { type: 'sawtooth', gain: 0.038, dur: 0.14, filterHz: 620 });
+    }
+    if (clavChords[s]) {
+      clavChords[s].forEach((hz, i) => {
+        playMusicTone(ctx, hz, { type: 'sawtooth', gain: 0.013, dur: 0.11, delay: i * 0.008, filterHz: 1900 });
+      });
+    }
+    if (brass[s]) {
+      playMusicTone(ctx, brass[s], { type: 'triangle', gain: 0.026, dur: 0.18, filterHz: 1600 });
     }
   }
+};
+
+const FAIRYTALE_THEME = {
+  stepMs: 310, // Gentle fairytale 3/4 waltz harp & celesta
+  playStep(ctx, step) {
+    const s = step % 24;
+    // Enchanted Harp Arpeggio (G major -> E minor -> C major7 -> D7 -> G major)
+    const harp = [
+      N.G4, N.B4, N.D5, N.G5, N.D5, N.B4,
+      N.E4, N.G4, N.B4, N.E5, N.B4, N.G4,
+      N.C4, N.E4, N.G4, N.B4, N.C5, N.G4,
+      N.D4, N.Gb4, N.A4, N.D5, N.C5, N.A4
+    ];
+    // Sparkling Celesta Fairytale Melody on top
+    const celesta = [
+      N.B5, 0, 0, N.D6, 0, N.B5,
+      N.G5, 0, 0, N.A5, 0, N.G5,
+      N.E5, 0, N.G5, N.B5, 0, N.A5,
+      N.Gb5, 0, N.A5, N.D6, 0, 0
+    ];
+    // Soft Warm Bass / Pad on bar downbeats
+    const bass = {
+      0: N.G3,
+      6: N.E3,
+      12: N.C3,
+      18: N.D3
+    };
+
+    if (harp[s]) {
+      playMusicTone(ctx, harp[s], { type: 'triangle', gain: 0.024, dur: 0.52, filterHz: 2000 });
+    }
+    if (celesta[s]) {
+      playMusicTone(ctx, celesta[s], { type: 'sine', gain: 0.02, dur: 0.65, delay: 0.02 });
+    }
+    if (bass[s]) {
+      playMusicTone(ctx, bass[s], { type: 'sine', gain: 0.026, dur: 1.4, filterHz: 500 });
+    }
+  }
+};
+
+const MUSIC_THEMES = {
+  story: FAIRYTALE_THEME,
+  remi: FUNKY_70S_THEME,
+  pig: FUNKY_70S_THEME,
+  casino: FUNKY_70S_THEME,
+  tetris: FUNKY_70S_THEME,
+  sentences: FUNKY_70S_THEME
 };
 
 function pauseMusicTimer() {
