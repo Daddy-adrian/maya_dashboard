@@ -15,6 +15,7 @@ import PresentSimpleGame from './games/PresentSimpleGame';
 function PhonixShell() {
   const { markModulePlayed } = useEngagement();
   const [activeView, setActiveView] = useState({ moduleId: null, mode: null });
+  const [selectedLevel, setSelectedLevel] = useState(1);
 
   const openModule = (moduleId, mode = null) => {
     markModulePlayed(moduleId);
@@ -52,7 +53,14 @@ function PhonixShell() {
       case 'present-simple-s':
         return <PresentSimpleGame key="present-simple-s" onExit={exitToDashboard} />;
       default:
-        return <Dashboard key="dashboard" onOpenModule={openModule} />;
+        return (
+          <Dashboard
+            key="dashboard"
+            selectedLevel={selectedLevel}
+            onSelectLevel={setSelectedLevel}
+            onOpenModule={openModule}
+          />
+        );
     }
   };
 

@@ -2,10 +2,6 @@ import React, { useMemo, useRef, useState } from 'react';
 import {
   Home,
   Compass,
-  BookOpen,
-  Layers,
-  Gamepad2,
-  Sparkles,
   Trophy,
   Volume2,
   VolumeX,
@@ -15,15 +11,10 @@ import {
   Bookmark,
   Flame,
   Coins,
-  Check,
   Play,
   BadgeCheck,
-  Lock,
   ChevronLeft,
-  ChevronRight,
-  Navigation,
-  Puzzle,
-  SpellCheck
+  ChevronRight
 } from 'lucide-react';
 import { useEngagement, DAILY_GOAL_XP, loadDirectionPigSrs } from '../context/EngagementContext';
 import { assetUrl } from '../utils/assets';
@@ -132,20 +123,49 @@ export const PHONIX_MODULES = [
   }
 ];
 
-export default function Dashboard({ onOpenModule }) {
+export const PHONIX_LEVELS = [
+  {
+    id: 1,
+    badge: '1',
+    title: 'Level 1',
+    subtitle: 'Foundations • 8 Games',
+    modules: PHONIX_MODULES
+  },
+  {
+    id: 2,
+    badge: '2',
+    title: 'Level 2',
+    subtitle: 'Coming Soon',
+    modules: []
+  },
+  {
+    id: 3,
+    badge: '3',
+    title: 'Level 3',
+    subtitle: 'Coming Soon',
+    modules: []
+  }
+];
+
+export default function Dashboard({ selectedLevel = 1, onSelectLevel, onOpenModule }) {
   const { engagement, storyProgress, toggleMute } = useEngagement();
   const [trophyOpen, setTrophyOpen] = useState(false);
   const [likedIds, setLikedIds] = useState({});
   const [savedIds, setSavedIds] = useState({});
   const storiesRef = useRef(null);
 
-  const questByModule = useMemo(() => {
-    const map = {};
-    for (const q of engagement.dailyQuests || []) {
-      map[q.moduleId] = q;
+  const currentLevel = useMemo(
+    () => PHONIX_LEVELS.find((lvl) => lvl.id === selectedLevel) || PHONIX_LEVELS[0],
+    [selectedLevel]
+  );
+
+  const handleSelectLevel = (levelId) => {
+    playTap();
+    if (onSelectLevel) {
+      onSelectLevel(levelId);
     }
-    return map;
-  }, [engagement.dailyQuests]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const scrollStories = (dir) => {
     const el = storiesRef.current;
@@ -201,15 +221,21 @@ export default function Dashboard({ onOpenModule }) {
 
   return (
     <div className="ig-shell">
-      {/* Left Instagram Navigation Sidebar */}
+      {/* Left Instagram Navigation Sidebar — Levels as Circles */}
       <aside className="ig-sidebar" aria-label="Primary Navigation">
         <div className="ig-logo">PHONIX</div>
 
         <nav className="ig-nav">
-          <button type="button" className="ig-nav-item ig-nav-item--active" title="Home" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <Home size={22} strokeWidth={2.3} aria-hidden="true" />
-            <span>Home</span>
+          <button
+            type="button"
+            className="ig-nav-item"
+            title="Home"
+            onClick={() => handleSelectLevel(1)}
+          >
+            <Home size={22} strokeWidth={2.2} aria-hidden="true" />
+            <span className="ig-nav-label">Home</span>
           </button>
+
           <button
             type="button"
             className="ig-nav-item"
@@ -220,104 +246,38 @@ export default function Dashboard({ onOpenModule }) {
             }}
           >
             <Compass size={22} strokeWidth={2} aria-hidden="true" />
-            <span>Quick Play</span>
+            <span className="ig-nav-label">Quick Play</span>
           </button>
-          <button
-            type="button"
-            className="ig-nav-item"
-            title="Stories"
-            onClick={() => {
-              playTap();
-              onOpenModule('story-comprehension', null);
-            }}
-          >
-            <BookOpen size={22} strokeWidth={2} aria-hidden="true" />
-            <span>Stories</span>
-          </button>
-          <button
-            type="button"
-            className="ig-nav-item"
-            title="Next Level Reading"
-            onClick={() => {
-              playTap();
-              onOpenModule('next-level-reading', null);
-            }}
-          >
-            <Lock size={21} strokeWidth={2} aria-hidden="true" />
-            <span>Next Level</span>
-          </button>
-          <button
-            type="button"
-            className="ig-nav-item"
-            title="PHONIX Remi"
-            onClick={() => {
-              playTap();
-              onOpenModule('cvc-rummikub', null);
-            }}
-          >
-            <Layers size={22} strokeWidth={2} aria-hidden="true" />
-            <span>Remi</span>
-          </button>
-          <button
-            type="button"
-            className="ig-nav-item"
-            title="Direction Pig"
-            onClick={() => {
-              playTap();
-              onOpenModule('direction-pig', null);
-            }}
-          >
-            <Navigation size={21} strokeWidth={2} aria-hidden="true" />
-            <span>Direction Pig</span>
-          </button>
-          <button
-            type="button"
-            className="ig-nav-item"
-            title="Odd One Out"
-            onClick={() => {
-              playTap();
-              onOpenModule('odd-one-out', null);
-            }}
-          >
-            <Sparkles size={22} strokeWidth={2} aria-hidden="true" />
-            <span>Odd One Out</span>
-          </button>
-          <button
-            type="button"
-            className="ig-nav-item"
-            title="Am / Is / Are"
-            onClick={() => {
-              playTap();
-              onOpenModule('am-is-are', 'tetris');
-            }}
-          >
-            <Gamepad2 size={22} strokeWidth={2} aria-hidden="true" />
-            <span>Am / Is / Are</span>
-          </button>
-          <button
-            type="button"
-            className="ig-nav-item"
-            title="Have / Has"
-            onClick={() => {
-              playTap();
-              onOpenModule('have-has-tetris', 'tetris');
-            }}
-          >
-            <Puzzle size={21} strokeWidth={2} aria-hidden="true" />
-            <span>Have / Has</span>
-          </button>
-          <button
-            type="button"
-            className="ig-nav-item"
-            title="He / She / It - S Rule"
-            onClick={() => {
-              playTap();
-              onOpenModule('present-simple-s', null);
-            }}
-          >
-            <SpellCheck size={21} strokeWidth={2} aria-hidden="true" />
-            <span>S-Rule</span>
-          </button>
+
+          {PHONIX_LEVELS.map((lvl) => {
+            const isSelected = lvl.id === currentLevel.id;
+            const hasGames = lvl.modules.length > 0;
+            return (
+              <button
+                key={lvl.id}
+                type="button"
+                className={`ig-nav-item ${isSelected ? 'ig-nav-item--active' : ''}`}
+                title={`${lvl.title} (${hasGames ? `${lvl.modules.length} games` : 'Empty'})`}
+                aria-current={isSelected ? 'page' : undefined}
+                onClick={() => handleSelectLevel(lvl.id)}
+              >
+                <span
+                  className={`ig-level-circle-sm ${
+                    isSelected
+                      ? 'ig-level-circle-sm--selected'
+                      : hasGames
+                        ? 'ig-level-circle-sm--ready'
+                        : 'ig-level-circle-sm--empty'
+                  }`}
+                  aria-hidden="true"
+                >
+                  {lvl.badge}
+                </span>
+                <span className="ig-nav-label">{lvl.title}</span>
+              </button>
+            );
+          })}
+
           <button
             type="button"
             className="ig-nav-item"
@@ -328,7 +288,7 @@ export default function Dashboard({ onOpenModule }) {
             }}
           >
             <Trophy size={22} strokeWidth={2} aria-hidden="true" />
-            <span>Trophies</span>
+            <span className="ig-nav-label">Trophies</span>
           </button>
         </nav>
 
@@ -340,8 +300,12 @@ export default function Dashboard({ onOpenModule }) {
             aria-label={engagement.soundMuted ? 'Unmute sounds' : 'Mute sounds'}
             onClick={toggleMute}
           >
-            {engagement.soundMuted ? <VolumeX size={21} strokeWidth={2} aria-hidden="true" /> : <Volume2 size={21} strokeWidth={2} aria-hidden="true" />}
-            <span>{engagement.soundMuted ? 'Sound Off' : 'Sound On'}</span>
+            {engagement.soundMuted ? (
+              <VolumeX size={21} strokeWidth={2} aria-hidden="true" />
+            ) : (
+              <Volume2 size={21} strokeWidth={2} aria-hidden="true" />
+            )}
+            <span className="ig-nav-label">{engagement.soundMuted ? 'Sound Off' : 'Sound On'}</span>
           </button>
         </div>
       </aside>
@@ -367,227 +331,257 @@ export default function Dashboard({ onOpenModule }) {
 
       {/* Center Instagram Feed Column */}
       <main id="main-content" className="ig-feed-col">
-        {/* Instagram Stories Strip — All Games in Exact Post Order */}
-        <section className="ig-stories-wrap" aria-label="All Games Stories">
-          <button
-            type="button"
-            className="ig-stories-arrow ig-stories-arrow--left"
-            onClick={() => scrollStories(-1)}
-            aria-label="Scroll games left"
-          >
-            <ChevronLeft size={18} strokeWidth={2.5} />
-          </button>
+        {/* Instagram Stories Strip — Level Circles */}
+        <section className="ig-stories-wrap" aria-label="Levels">
+          {PHONIX_LEVELS.length > 5 && (
+            <button
+              type="button"
+              className="ig-stories-arrow ig-stories-arrow--left"
+              onClick={() => scrollStories(-1)}
+              aria-label="Scroll levels left"
+            >
+              <ChevronLeft size={18} strokeWidth={2.5} />
+            </button>
+          )}
 
           <div
             ref={storiesRef}
-            className="ig-stories-bar"
+            className="ig-stories-bar ig-stories-bar--levels"
             role="region"
             tabIndex={0}
-            aria-label="All PHONIX Games"
+            aria-label="PHONIX Levels"
           >
-            {PHONIX_MODULES.map((mod) => {
-              const quest = questByModule[mod.id];
-              const done = quest ? quest.progress >= quest.target : false;
+            {PHONIX_LEVELS.map((lvl) => {
+              const isSelected = lvl.id === currentLevel.id;
+              const hasGames = lvl.modules.length > 0;
               return (
                 <button
-                  key={mod.id}
+                  key={lvl.id}
                   type="button"
-                  className="ig-story-item"
-                  onClick={() => {
-                    playTap();
-                    onOpenModule(mod.id, mod.dualModes ? 'tetris' : null);
-                  }}
+                  className={`ig-story-item ${isSelected ? 'ig-story-item--selected' : ''}`}
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelectLevel(lvl.id)}
                 >
-                  <div className={`ig-story-ring ${done ? 'ig-story-ring--done' : 'ig-story-ring--active'}`}>
-                    <div className="ig-story-avatar">
-                      <span aria-hidden="true">{mod.icon}</span>
-                      {done && (
-                        <span className="ig-story-check" aria-label="Completed">
-                          <Check size={12} strokeWidth={3} />
-                        </span>
-                      )}
+                  <div
+                    className={`ig-story-ring ${
+                      isSelected
+                        ? 'ig-story-ring--selected'
+                        : hasGames
+                          ? 'ig-story-ring--active'
+                          : 'ig-story-ring--done'
+                    }`}
+                  >
+                    <div
+                      className={`ig-story-avatar ig-story-avatar--level ${
+                        isSelected ? 'ig-story-avatar--level-selected' : ''
+                      }`}
+                    >
+                      <span className="ig-story-level-num" aria-hidden="true">{lvl.badge}</span>
                     </div>
                   </div>
-                  <span className="ig-story-label">{mod.shortLabel}</span>
+                  <span className={`ig-story-label ${isSelected ? 'ig-story-label--selected' : ''}`}>
+                    {lvl.title}
+                  </span>
                   <span className="ig-story-count tabular-nums">
-                    {quest ? `${quest.progress}/${quest.target}` : mod.locked ? 'Code' : 'Play'}
+                    {hasGames ? `${lvl.modules.length} games` : 'Empty'}
                   </span>
                 </button>
               );
             })}
           </div>
 
-          <button
-            type="button"
-            className="ig-stories-arrow ig-stories-arrow--right"
-            onClick={() => scrollStories(1)}
-            aria-label="Scroll games right"
-          >
-            <ChevronRight size={18} strokeWidth={2.5} />
-          </button>
+          {PHONIX_LEVELS.length > 5 && (
+            <button
+              type="button"
+              className="ig-stories-arrow ig-stories-arrow--right"
+              onClick={() => scrollStories(1)}
+              aria-label="Scroll levels right"
+            >
+              <ChevronRight size={18} strokeWidth={2.5} />
+            </button>
+          )}
         </section>
 
-        {/* Instagram Feed Posts (All 7 Games in Matching Order) */}
-        <section className="ig-posts-list" aria-label="PHONIX Games Feed">
-          {PHONIX_MODULES.map((mod) => {
-            const liked = Boolean(likedIds[mod.id]);
-            const saved = Boolean(savedIds[mod.id]);
-            return (
-              <article key={mod.id} className="ig-post">
-                {/* Post Header */}
-                <div className="ig-post__header">
-                  <div className="ig-post__author">
-                    <div className="ig-post__avatar-ring">
-                      <div className="ig-post__avatar">{mod.icon}</div>
-                    </div>
-                    <div>
-                      <div className="ig-post__handle">
-                        <span>{mod.handle}</span>
-                        <BadgeCheck size={14} color="#0095F6" fill="#0095F6" stroke="#FFFFFF" strokeWidth={2} />
+        {/* Center Feed — Games Inside Selected Level */}
+        <section className="ig-posts-list" aria-label={`${currentLevel.title} Games Feed`}>
+          {currentLevel.modules.length === 0 ? (
+            <div className="ig-empty-level">
+              <div className="ig-empty-level__circle" aria-hidden="true">
+                {currentLevel.badge}
+              </div>
+              <h2 className="ig-empty-level__title">{currentLevel.title}</h2>
+              <p className="ig-empty-level__desc">
+                No games in {currentLevel.title} yet. New English adventures are coming soon!
+              </p>
+              <button
+                type="button"
+                className="ig-btn-primary ig-empty-level__btn"
+                onClick={() => handleSelectLevel(1)}
+              >
+                Back to Level 1
+              </button>
+            </div>
+          ) : (
+            currentLevel.modules.map((mod) => {
+              const liked = Boolean(likedIds[mod.id]);
+              const saved = Boolean(savedIds[mod.id]);
+              return (
+                <article key={mod.id} className="ig-post">
+                  {/* Post Header */}
+                  <div className="ig-post__header">
+                    <div className="ig-post__author">
+                      <div className="ig-post__avatar-ring">
+                        <div className="ig-post__avatar">{mod.icon}</div>
                       </div>
-                      <div className="ig-post__sub">{mod.subtitle}</div>
+                      <div>
+                        <div className="ig-post__handle">
+                          <span>{mod.handle}</span>
+                          <BadgeCheck size={14} color="#0095F6" fill="#0095F6" stroke="#FFFFFF" strokeWidth={2} />
+                        </div>
+                        <div className="ig-post__sub">{mod.subtitle}</div>
+                      </div>
                     </div>
+                    <button
+                      type="button"
+                      className="ig-play-link"
+                      onClick={() => {
+                        playTap();
+                        onOpenModule(mod.id, mod.dualModes ? 'tetris' : null);
+                      }}
+                    >
+                      Play
+                    </button>
                   </div>
+
+                  {/* Post Media Frame (clickable to launch game) */}
                   <button
                     type="button"
-                    className="ig-play-link"
+                    className="ig-post__media"
+                    style={{ background: mod.previewBg }}
                     onClick={() => {
                       playTap();
                       onOpenModule(mod.id, mod.dualModes ? 'tetris' : null);
                     }}
+                    aria-label={`Play ${mod.title}`}
                   >
-                    Play
+                    <img src={assetUrl(mod.previewImg)} alt={mod.title} loading="lazy" />
+                    <span className="ig-post__media-badge">
+                      <Play size={13} fill="#FFFFFF" color="#FFFFFF" />
+                      {mod.title}
+                    </span>
                   </button>
-                </div>
 
-                {/* Post Media Frame (clickable to launch game) */}
-                <button
-                  type="button"
-                  className="ig-post__media"
-                  style={{ background: mod.previewBg }}
-                  onClick={() => {
-                    playTap();
-                    onOpenModule(mod.id, mod.dualModes ? 'tetris' : null);
-                  }}
-                  aria-label={`Play ${mod.title}`}
-                >
-                  <img src={assetUrl(mod.previewImg)} alt={mod.title} loading="lazy" />
-                  <span className="ig-post__media-badge">
-                    <Play size={13} fill="#FFFFFF" color="#FFFFFF" />
-                    {mod.title}
-                  </span>
-                </button>
-
-                {/* Post Action Icons Bar */}
-                <div className="ig-post__actions">
-                  <div className="ig-post__actions-left">
+                  {/* Post Action Icons Bar */}
+                  <div className="ig-post__actions">
+                    <div className="ig-post__actions-left">
+                      <button
+                        type="button"
+                        className="ig-icon-btn"
+                        onClick={() => toggleLike(mod.id)}
+                        aria-label={liked ? 'Unlike' : 'Like'}
+                      >
+                        <Heart
+                          size={22}
+                          strokeWidth={2}
+                          color={liked ? '#FF3040' : '#1D1D1F'}
+                          fill={liked ? '#FF3040' : 'none'}
+                        />
+                      </button>
+                      <button
+                        type="button"
+                        className="ig-icon-btn"
+                        onClick={() => {
+                          playTap();
+                          onOpenModule(mod.id, mod.dualModes ? 'tetris' : null);
+                        }}
+                        aria-label="Open game"
+                      >
+                        <MessageCircle size={22} strokeWidth={2} />
+                      </button>
+                      <button
+                        type="button"
+                        className="ig-icon-btn"
+                        onClick={() => {
+                          playTap();
+                          onOpenModule(mod.id, mod.dualModes ? 'tetris' : null);
+                        }}
+                        aria-label="Launch"
+                      >
+                        <Send size={21} strokeWidth={2} />
+                      </button>
+                    </div>
                     <button
                       type="button"
                       className="ig-icon-btn"
-                      onClick={() => toggleLike(mod.id)}
-                      aria-label={liked ? 'Unlike' : 'Like'}
+                      onClick={() => toggleSave(mod.id)}
+                      aria-label={saved ? 'Unsave' : 'Save'}
                     >
-                      <Heart
+                      <Bookmark
                         size={22}
                         strokeWidth={2}
-                        color={liked ? '#FF3040' : '#1D1D1F'}
-                        fill={liked ? '#FF3040' : 'none'}
+                        color="#1D1D1F"
+                        fill={saved ? '#1D1D1F' : 'none'}
                       />
                     </button>
-                    <button
-                      type="button"
-                      className="ig-icon-btn"
-                      onClick={() => {
-                        playTap();
-                        onOpenModule(mod.id, mod.dualModes ? 'tetris' : null);
-                      }}
-                      aria-label="Open game"
-                    >
-                      <MessageCircle size={22} strokeWidth={2} />
-                    </button>
-                    <button
-                      type="button"
-                      className="ig-icon-btn"
-                      onClick={() => {
-                        playTap();
-                        onOpenModule(mod.id, mod.dualModes ? 'tetris' : null);
-                      }}
-                      aria-label="Launch"
-                    >
-                      <Send size={21} strokeWidth={2} />
-                    </button>
                   </div>
-                  <button
-                    type="button"
-                    className="ig-icon-btn"
-                    onClick={() => toggleSave(mod.id)}
-                    aria-label={saved ? 'Unsave' : 'Save'}
-                  >
-                    <Bookmark
-                      size={22}
-                      strokeWidth={2}
-                      color="#1D1D1F"
-                      fill={saved ? '#1D1D1F' : 'none'}
-                    />
-                  </button>
-                </div>
 
-                {/* Likes & Caption */}
-                <div className="ig-post__body">
-                  <div className="ig-post__likes tabular-nums">
-                    {mod.likes + (liked ? 1 : 0)} likes
-                  </div>
-                  <p className="ig-post__caption">
-                    <strong>{mod.handle}</strong> {mod.description}
-                  </p>
+                  {/* Likes & Caption */}
+                  <div className="ig-post__body">
+                    <div className="ig-post__likes tabular-nums">
+                      {mod.likes + (liked ? 1 : 0)} likes
+                    </div>
+                    <p className="ig-post__caption">
+                      <strong>{mod.handle}</strong> {mod.description}
+                    </p>
 
-                  {/* Action Buttons */}
-                  <div className="ig-post__cta-row">
-                    {mod.dualModes ? (
-                      <>
+                    {/* Action Buttons */}
+                    <div className="ig-post__cta-row">
+                      {mod.dualModes ? (
+                        <>
+                          <button
+                            type="button"
+                            className="ig-btn-primary"
+                            onClick={() => {
+                              playTap();
+                              onOpenModule(mod.id, 'tetris');
+                            }}
+                          >
+                            Play Tetris
+                          </button>
+                          <button
+                            type="button"
+                            className="ig-btn-secondary"
+                            onClick={() => {
+                              playTap();
+                              onOpenModule(mod.id, 'sentences');
+                            }}
+                          >
+                            Blank Sentences
+                          </button>
+                        </>
+                      ) : (
                         <button
                           type="button"
                           className="ig-btn-primary"
                           onClick={() => {
                             playTap();
-                            onOpenModule(mod.id, 'tetris');
+                            onOpenModule(mod.id, null);
                           }}
                         >
-                          Play Tetris
+                          {mod.locked ? 'Unlock with Code' : 'Open Game'}
                         </button>
-                        <button
-                          type="button"
-                          className="ig-btn-secondary"
-                          onClick={() => {
-                            playTap();
-                            onOpenModule(mod.id, 'sentences');
-                          }}
-                        >
-                          Blank Sentences
-                        </button>
-                      </>
-                    ) : (
-                      <button
-                        type="button"
-                        className="ig-btn-primary"
-                        onClick={() => {
-                          playTap();
-                          onOpenModule(mod.id, null);
-                        }}
-                      >
-                        {mod.locked ? 'Unlock with Code' : 'Open Game'}
-                      </button>
-                    )}
+                      )}
+                    </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
+                </article>
+              );
+            })
+          )}
         </section>
       </main>
 
-      {/* Right Instagram "Profile & Suggested Games" Sidebar */}
-      <aside className="ig-right-rail" aria-label="Progress and Quick Access">
+      {/* Right Instagram "Profile & Levels" Sidebar */}
+      <aside className="ig-right-rail" aria-label="Progress and Levels">
         {/* Profile + Daily Ring */}
         <div className="ig-profile-row">
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -629,34 +623,53 @@ export default function Dashboard({ onOpenModule }) {
           </button>
         </div>
 
-        {/* Suggested for you (1-click jump to any game) */}
+        {/* Levels List (Circles) */}
         <div className="ig-suggested-head">
-          <span>Suggested for you</span>
-          <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>All {PHONIX_MODULES.length} Games</span>
+          <span>Levels</span>
+          <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
+            {PHONIX_LEVELS.length} Levels
+          </span>
         </div>
 
         <div className="ig-suggested-list">
-          {PHONIX_MODULES.map((mod) => (
-            <div key={mod.id} className="ig-suggested-row">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-                <div className="ig-suggested-icon">{mod.icon}</div>
-                <div style={{ minWidth: 0 }}>
-                  <div className="ig-suggested-title">{mod.title}</div>
-                  <div className="ig-suggested-sub">{mod.subtitle}</div>
-                </div>
+          {PHONIX_LEVELS.map((lvl) => {
+            const isSelected = lvl.id === currentLevel.id;
+            const hasGames = lvl.modules.length > 0;
+            return (
+              <div key={lvl.id} className="ig-suggested-row">
+                <button
+                  type="button"
+                  className="ig-suggested-level-btn"
+                  onClick={() => handleSelectLevel(lvl.id)}
+                >
+                  <div
+                    className={`ig-suggested-icon ig-suggested-icon--level ${
+                      isSelected
+                        ? 'ig-suggested-icon--selected'
+                        : hasGames
+                          ? 'ig-suggested-icon--ready'
+                          : ''
+                    }`}
+                  >
+                    {lvl.badge}
+                  </div>
+                  <div style={{ minWidth: 0, textAlign: 'left' }}>
+                    <div className="ig-suggested-title">{lvl.title}</div>
+                    <div className="ig-suggested-sub">
+                      {hasGames ? `${lvl.modules.length} Games • Ready` : 'Empty • Coming Soon'}
+                    </div>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  className={`ig-play-link ${isSelected ? 'ig-play-link--active' : ''}`}
+                  onClick={() => handleSelectLevel(lvl.id)}
+                >
+                  {isSelected ? 'Active' : 'Open'}
+                </button>
               </div>
-              <button
-                type="button"
-                className="ig-play-link"
-                onClick={() => {
-                  playTap();
-                  onOpenModule(mod.id, mod.dualModes ? 'tetris' : null);
-                }}
-              >
-                Play
-              </button>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="ig-footer-note">
@@ -664,64 +677,51 @@ export default function Dashboard({ onOpenModule }) {
         </div>
       </aside>
 
-      {/* Mobile Instagram Bottom Tab Bar */}
+      {/* Mobile Instagram Bottom Tab Bar — Levels */}
       <nav className="ig-mobile-tabbar" aria-label="Mobile Navigation">
         <button
           type="button"
           className="ig-tab-btn"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => handleSelectLevel(1)}
           aria-label="Home"
         >
-          <Home size={21} strokeWidth={2.2} aria-hidden="true" />
+          <Home size={20} strokeWidth={2.2} aria-hidden="true" />
           <span>Home</span>
         </button>
+
+        {PHONIX_LEVELS.map((lvl) => {
+          const isSelected = lvl.id === currentLevel.id;
+          return (
+            <button
+              key={lvl.id}
+              type="button"
+              className={`ig-tab-btn ${isSelected ? 'ig-tab-btn--active' : ''}`}
+              onClick={() => handleSelectLevel(lvl.id)}
+              aria-label={lvl.title}
+              aria-current={isSelected ? 'page' : undefined}
+            >
+              <span
+                className={`ig-level-circle-xs ${isSelected ? 'ig-level-circle-xs--selected' : ''}`}
+                aria-hidden="true"
+              >
+                {lvl.badge}
+              </span>
+              <span>{lvl.title}</span>
+            </button>
+          );
+        })}
+
         <button
           type="button"
           className="ig-tab-btn"
           onClick={() => {
             playTap();
-            onOpenModule('story-comprehension', null);
+            setTrophyOpen(true);
           }}
-          aria-label="Stories"
+          aria-label="Trophies"
         >
-          <BookOpen size={21} strokeWidth={2} aria-hidden="true" />
-          <span>Stories</span>
-        </button>
-        <button
-          type="button"
-          className="ig-tab-btn"
-          onClick={() => {
-            playTap();
-            onOpenModule('cvc-rummikub', null);
-          }}
-          aria-label="Remi"
-        >
-          <Layers size={21} strokeWidth={2} aria-hidden="true" />
-          <span>Remi</span>
-        </button>
-        <button
-          type="button"
-          className="ig-tab-btn"
-          onClick={() => {
-            playTap();
-            onOpenModule('odd-one-out', null);
-          }}
-          aria-label="Casino Slots"
-        >
-          <Sparkles size={21} strokeWidth={2} aria-hidden="true" />
-          <span>Slots</span>
-        </button>
-        <button
-          type="button"
-          className="ig-tab-btn"
-          onClick={() => {
-            playTap();
-            onOpenModule('am-is-are', 'tetris');
-          }}
-          aria-label="Retro Tetris"
-        >
-          <Gamepad2 size={21} strokeWidth={2} aria-hidden="true" />
-          <span>Tetris</span>
+          <Trophy size={20} strokeWidth={2} aria-hidden="true" />
+          <span>Trophies</span>
         </button>
       </nav>
 

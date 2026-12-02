@@ -2258,6 +2258,185 @@ li {
   color: var(--text-muted);
 }
 
+/* Level Circles — Left Sidebar, Top Stories Bar, Right Rail & Mobile Tabs */
+.ig-level-circle-sm {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  border: 2px solid #D5D0C3;
+  background: #FAF7EE;
+  color: var(--text-secondary);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ig-level-circle-sm--ready {
+  border-color: #34C759;
+  color: #1D7A36;
+}
+
+.ig-level-circle-sm--selected {
+  border-color: #24A148;
+  background: linear-gradient(135deg, #34C759 0%, #24A148 100%);
+  color: #FFFFFF;
+}
+
+.ig-level-circle-sm--empty {
+  border-color: #D5D0C3;
+  color: var(--text-muted);
+}
+
+.ig-nav-item--active {
+  background: rgba(52, 199, 89, 0.1);
+  color: #18642C;
+}
+
+.ig-stories-bar--levels {
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+.ig-story-ring--selected {
+  background: linear-gradient(135deg, #34C759 0%, #24A148 100%);
+  box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.22);
+}
+
+.ig-story-avatar--level {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1D1D1F;
+}
+
+.ig-story-avatar--level-selected {
+  background: linear-gradient(135deg, #34C759 0%, #24A148 100%);
+  color: #FFFFFF;
+}
+
+.ig-story-level-num {
+  line-height: 1;
+}
+
+.ig-story-label--selected {
+  font-weight: 800;
+  color: #18642C;
+}
+
+.ig-suggested-level-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ig-suggested-icon--level {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  border: 2px solid #D5D0C3;
+}
+
+.ig-suggested-icon--ready {
+  border-color: #34C759;
+  color: #1D7A36;
+}
+
+.ig-suggested-icon--selected {
+  border-color: #24A148;
+  background: linear-gradient(135deg, #34C759 0%, #24A148 100%);
+  color: #FFFFFF;
+}
+
+.ig-play-link--active {
+  color: #1E8E3E;
+}
+
+.ig-play-link--active:hover {
+  color: #18642C;
+}
+
+.ig-empty-level {
+  background: rgba(250, 247, 238, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(48, 42, 28, 0.09);
+  border-radius: 16px;
+  padding: 2.6rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(48, 42, 28, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ig-empty-level__circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #F4EFE3;
+  border: 3px solid #D5D0C3;
+  display: grid;
+  place-items: center;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.ig-empty-level__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1D1D1F;
+}
+
+.ig-empty-level__desc {
+  margin: 0;
+  max-width: 340px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.ig-empty-level__btn {
+  flex: 0 0 auto;
+  margin-top: 0.35rem;
+  padding-inline: 1.4rem;
+}
+
+.ig-level-circle-xs {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 1.8px solid #BDB7A8;
+  background: #FAF7EE;
+  color: #1D1D1F;
+}
+
+.ig-level-circle-xs--selected {
+  border-color: #24A148;
+  background: linear-gradient(135deg, #34C759 0%, #24A148 100%);
+  color: #FFFFFF;
+}
+
+.ig-tab-btn--active {
+  color: #18642C;
+  font-weight: 800;
+}
+
 /* Tablet Layout (iPad Portrait / Narrow Windows) — Compact Icon Rail */
 @media (max-width: 1100px) and (min-width: 761px) {
   .ig-shell {
@@ -2281,7 +2460,7 @@ li {
     justify-content: center;
     padding: 0.65rem;
   }
-  .ig-nav-item span {
+  .ig-nav-item .ig-nav-label {
     display: none;
   }
 }
