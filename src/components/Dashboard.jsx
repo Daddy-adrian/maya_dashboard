@@ -11,6 +11,7 @@ import {
   Bookmark,
   Flame,
   Coins,
+  Check,
   Play,
   BadgeCheck,
   ChevronLeft,
@@ -158,6 +159,14 @@ export default function Dashboard({ selectedLevel = 1, onSelectLevel, onOpenModu
     () => PHONIX_LEVELS.find((lvl) => lvl.id === selectedLevel) || PHONIX_LEVELS[0],
     [selectedLevel]
   );
+
+  const questByModule = useMemo(() => {
+    const map = {};
+    for (const q of engagement.dailyQuests || []) {
+      map[q.moduleId] = q;
+    }
+    return map;
+  }, [engagement.dailyQuests]);
 
   const handleSelectLevel = (levelId) => {
     playTap();
@@ -331,14 +340,14 @@ export default function Dashboard({ selectedLevel = 1, onSelectLevel, onOpenModu
 
       {/* Center Instagram Feed Column */}
       <main id="main-content" className="ig-feed-col">
-        {/* Instagram Stories Strip — Level Circles */}
-        <section className="ig-stories-wrap" aria-label="Levels">
-          {PHONIX_LEVELS.length > 5 && (
+        {/* Instagram Stories Strip — Games in Selected Level */}
+        <section className="ig-stories-wrap" aria-label={`${currentLevel.title} Games Stories`}>
+          {currentLevel.modules.length > 5 && (
             <button
               type="button"
               className="ig-stories-arrow ig-stories-arrow--left"
               onClick={() => scrollStories(-1)}
-              aria-label="Scroll levels left"
+              aria-label="Scroll games left"
             >
               <ChevronLeft size={18} strokeWidth={2.5} />
             </button>
@@ -346,56 +355,55 @@ export default function Dashboard({ selectedLevel = 1, onSelectLevel, onOpenModu
 
           <div
             ref={storiesRef}
-            className="ig-stories-bar ig-stories-bar--levels"
+            className="ig-stories-bar"
             role="region"
             tabIndex={0}
-            aria-label="PHONIX Levels"
+            aria-label={`${currentLevel.title} Games`}
           >
-            {PHONIX_LEVELS.map((lvl) => {
-              const isSelected = lvl.id === currentLevel.id;
-              const hasGames = lvl.modules.length > 0;
-              return (
-                <button
-                  key={lvl.id}
-                  type="button"
-                  className={`ig-story-item ${isSelected ? 'ig-story-item--selected' : ''}`}
-                  aria-pressed={isSelected}
-                  onClick={() => handleSelectLevel(lvl.id)}
-                >
-                  <div
-                    className={`ig-story-ring ${
-                      isSelected
-                        ? 'ig-story-ring--selected'
-                        : hasGames
-                          ? 'ig-story-ring--active'
-                          : 'ig-story-ring--done'
-                    }`}
+            {currentLevel.modules.length === 0 ? (
+              <div className="ig-stories-empty">
+                No games in {currentLevel.title} yet
+              </div>
+            ) : (
+              currentLevel.modules.map((mod) => {
+                const quest = questByModule[mod.id];
+                const done = quest ? quest.progress >= quest.target : false;
+                return (
+                  <button
+                    key={mod.id}
+                    type="button"
+                    className="ig-story-item"
+                    onClick={() => {
+                      playTap();
+                      onOpenModule(mod.id, mod.dualModes ? 'tetris' : null);
+                    }}
                   >
-                    <div
-                      className={`ig-story-avatar ig-story-avatar--level ${
-                        isSelected ? 'ig-story-avatar--level-selected' : ''
-                      }`}
-                    >
-                      <span className="ig-story-level-num" aria-hidden="true">{lvl.badge}</span>
+                    <div className={`ig-story-ring ${done ? 'ig-story-ring--done' : 'ig-story-ring--active'}`}>
+                      <div className="ig-story-avatar">
+                        <span aria-hidden="true">{mod.icon}</span>
+                        {done && (
+                          <span className="ig-story-check" aria-label="Completed">
+                            <Check size={12} strokeWidth={3} />
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  <span className={`ig-story-label ${isSelected ? 'ig-story-label--selected' : ''}`}>
-                    {lvl.title}
-                  </span>
-                  <span className="ig-story-count tabular-nums">
-                    {hasGames ? `${lvl.modules.length} games` : 'Empty'}
-                  </span>
-                </button>
-              );
-            })}
+                    <span className="ig-story-label">{mod.shortLabel}</span>
+                    <span className="ig-story-count tabular-nums">
+                      {quest ? `${quest.progress}/${quest.target}` : mod.locked ? 'Code' : 'Play'}
+                    </span>
+                  </button>
+                );
+              })
+            )}
           </div>
 
-          {PHONIX_LEVELS.length > 5 && (
+          {currentLevel.modules.length > 5 && (
             <button
               type="button"
               className="ig-stories-arrow ig-stories-arrow--right"
               onClick={() => scrollStories(1)}
-              aria-label="Scroll levels right"
+              aria-label="Scroll games right"
             >
               <ChevronRight size={18} strokeWidth={2.5} />
             </button>
@@ -623,53 +631,44 @@ export default function Dashboard({ selectedLevel = 1, onSelectLevel, onOpenModu
           </button>
         </div>
 
-        {/* Levels List (Circles) */}
+        {/* Games in Selected Level (1-click jump to any game) */}
         <div className="ig-suggested-head">
-          <span>Levels</span>
+          <span>{currentLevel.title} Games</span>
           <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
-            {PHONIX_LEVELS.length} Levels
+            {currentLevel.modules.length === 0
+              ? 'Empty'
+              : `All ${currentLevel.modules.length} Games`}
           </span>
         </div>
 
         <div className="ig-suggested-list">
-          {PHONIX_LEVELS.map((lvl) => {
-            const isSelected = lvl.id === currentLevel.id;
-            const hasGames = lvl.modules.length > 0;
-            return (
-              <div key={lvl.id} className="ig-suggested-row">
+          {currentLevel.modules.length === 0 ? (
+            <div className="ig-suggested-empty">
+              No games in {currentLevel.title} yet.
+            </div>
+          ) : (
+            currentLevel.modules.map((mod) => (
+              <div key={mod.id} className="ig-suggested-row">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+                  <div className="ig-suggested-icon">{mod.icon}</div>
+                  <div style={{ minWidth: 0 }}>
+                    <div className="ig-suggested-title">{mod.title}</div>
+                    <div className="ig-suggested-sub">{mod.subtitle}</div>
+                  </div>
+                </div>
                 <button
                   type="button"
-                  className="ig-suggested-level-btn"
-                  onClick={() => handleSelectLevel(lvl.id)}
+                  className="ig-play-link"
+                  onClick={() => {
+                    playTap();
+                    onOpenModule(mod.id, mod.dualModes ? 'tetris' : null);
+                  }}
                 >
-                  <div
-                    className={`ig-suggested-icon ig-suggested-icon--level ${
-                      isSelected
-                        ? 'ig-suggested-icon--selected'
-                        : hasGames
-                          ? 'ig-suggested-icon--ready'
-                          : ''
-                    }`}
-                  >
-                    {lvl.badge}
-                  </div>
-                  <div style={{ minWidth: 0, textAlign: 'left' }}>
-                    <div className="ig-suggested-title">{lvl.title}</div>
-                    <div className="ig-suggested-sub">
-                      {hasGames ? `${lvl.modules.length} Games • Ready` : 'Empty • Coming Soon'}
-                    </div>
-                  </div>
-                </button>
-                <button
-                  type="button"
-                  className={`ig-play-link ${isSelected ? 'ig-play-link--active' : ''}`}
-                  onClick={() => handleSelectLevel(lvl.id)}
-                >
-                  {isSelected ? 'Active' : 'Open'}
+                  Play
                 </button>
               </div>
-            );
-          })}
+            ))
+          )}
         </div>
 
         <div className="ig-footer-note">
