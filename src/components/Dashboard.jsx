@@ -159,7 +159,7 @@ export const LEVEL_2_MODULES = [
     previewImg: 'pronoun/they.jpeg',
     previewBg: 'linear-gradient(135deg, #2EA043 0%, #1F7A33 100%)',
     likes: 164,
-    description: "Shoot the soccer ball left (don't) or right (doesn't) for pronouns in Level 1 and names in Level 2!"
+    description: "Dribble in 4 directions with the arrows, dodge moving defenders, and score in the left (don't) or right (doesn't) goal!"
   }
 ];
 
@@ -312,13 +312,12 @@ export default function Dashboard({ selectedLevel = 1, onSelectLevel, onOpenModu
                 onClick={() => handleSelectLevel(lvl.id)}
               >
                 <span
-                  className={`ig-level-circle-sm ${
-                    isSelected
+                  className={`ig-level-circle-sm ${isSelected
                       ? 'ig-level-circle-sm--selected'
                       : hasGames
                         ? 'ig-level-circle-sm--ready'
                         : 'ig-level-circle-sm--empty'
-                  }`}
+                    }`}
                   aria-hidden="true"
                 >
                   {lvl.badge}

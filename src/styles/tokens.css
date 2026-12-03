@@ -3525,6 +3525,86 @@ li {
   font-weight: 800;
 }
 
+/* Patrolling Soccer Defenders */
+.soccer-defender {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.28));
+}
+
+.soccer-defender__head {
+  width: clamp(12px, 1.8vw, 16px);
+  height: clamp(12px, 1.8vw, 16px);
+  border-radius: 50%;
+  background: #FCD5B5;
+  border: 2px solid #2A1D12;
+  margin-bottom: -2px;
+  z-index: 2;
+}
+
+.soccer-defender__shirt {
+  width: clamp(24px, 3.6vw, 34px);
+  height: clamp(24px, 3.6vw, 34px);
+  border-radius: 10px 10px 8px 8px;
+  background: var(--jersey, #E5484D);
+  border: 2px solid #FFFFFF;
+  color: #FFFFFF;
+  font-size: clamp(0.68rem, 0.6rem + 0.35vw, 0.85rem);
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+/* 4-Way Touch & Mouse D-Pad */
+.soccer-dpad-bar {
+  width: fit-content;
+  margin-inline: auto;
+  border-radius: 22px;
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  user-select: none;
+  touch-action: none;
+}
+
+.soccer-dpad-mid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.soccer-dpad-btn {
+  width: clamp(50px, 12vw, 60px);
+  height: clamp(46px, 10vw, 54px);
+  border-radius: 15px;
+  border: 2px solid rgba(48, 42, 28, 0.12);
+  background: rgba(255, 255, 255, 0.94);
+  color: #1D1D1F;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(48, 42, 28, 0.08);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background-color 0.1s ease, transform 0.1s ease;
+}
+
+.soccer-dpad-btn:active {
+  background: #24A148;
+  color: #FFFFFF;
+  border-color: #1D7A36;
+  transform: scale(0.95);
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *,
