@@ -55,6 +55,8 @@ function PhonixShell() {
         return <PresentSimpleGame key="present-simple-s" onExit={exitToDashboard} />;
       case 'vocabulary':
         return <VocabularyGame key="vocabulary" onExit={exitToDashboard} />;
+      case 'dont-doesnt':
+        return <BlankSentencesGame key="dont-doesnt" mode="dont_doesnt" onExit={exitToDashboard} />;
       default:
         return (
           <Dashboard

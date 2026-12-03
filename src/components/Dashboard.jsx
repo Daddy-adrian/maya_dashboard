@@ -136,6 +136,18 @@ export const LEVEL_2_MODULES = [
     previewBg: 'linear-gradient(135deg, #FFF8EB 0%, #E9F6EE 100%)',
     likes: 175,
     description: 'Match illustrated picture cards to English words (≤2 mistakes), then complete 6 contextual sentences per pack.'
+  },
+  {
+    id: 'dont-doesnt',
+    handle: 'dont.doesnt.sentences',
+    title: "Don't / Doesn't",
+    shortLabel: "Don't / Doesn't",
+    subtitle: 'Negative Sentences • 2 Levels',
+    icon: '🚫',
+    previewImg: 'vocabulary_images/60.jpeg',
+    previewBg: 'linear-gradient(135deg, #FFF0F0 0%, #F3EFE4 100%)',
+    likes: 118,
+    description: "Complete simple 4-6 word sentences with don't or doesn't using Level 2 vocabulary words."
   }
 ];
 
@@ -153,7 +165,7 @@ export const PHONIX_LEVELS = [
     id: 2,
     badge: '2',
     title: 'Level 2',
-    subtitle: 'Next Step • 3 Games',
+    subtitle: 'Next Step • 4 Games',
     modules: LEVEL_2_MODULES
   },
   {

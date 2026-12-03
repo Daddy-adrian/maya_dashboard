@@ -6,6 +6,7 @@ import { useEngagement } from '../context/EngagementContext';
 import { SPRING_SNAPPY, TAP_PROPS } from '../utils/motion';
 import { playCorrect, playNearMiss, playTap } from '../utils/sensory';
 import { useGameMusic } from '../utils/useGameMusic';
+import dontDoesntData from '../data/dont_doesnt_sentences.json';
 
 const AM_IS_ARE_LEVELS = {
   pronouns: [
@@ -75,11 +76,22 @@ function shuffle(arr) {
 export default function BlankSentencesGame({ mode = 'am_is_are', onExit }) {
   useGameMusic('sentences');
   const isAmIsAre = mode === 'am_is_are';
-  const options = isAmIsAre ? ['am', 'is', 'are'] : ['have', 'has'];
-  const levels = isAmIsAre ? AM_IS_ARE_LEVELS : HAVE_HAS_LEVELS;
+  const isDontDoesnt = mode === 'dont_doesnt';
+  const options = isAmIsAre
+    ? ['am', 'is', 'are']
+    : isDontDoesnt
+      ? ["don't", "doesn't"]
+      : ['have', 'has'];
+  const levels = isAmIsAre
+    ? AM_IS_ARE_LEVELS
+    : isDontDoesnt
+      ? dontDoesntData
+      : HAVE_HAS_LEVELS;
   const grammarRule = isAmIsAre
     ? '"I" → am  |  "he, she, it" → is  |  "you, we, they" → are'
-    : '"he, she, it" → has  |  "I, you, we, they" → have';
+    : isDontDoesnt
+      ? '"he, she, it" → doesn\'t  |  "I, you, we, they" → don\'t'
+      : '"he, she, it" → has  |  "I, you, we, they" → have';
 
   const { awardXP, maybeTriggerMysteryChest } = useEngagement();
   const [levelKey, setLevelKey] = useState('pronouns');
@@ -170,7 +182,7 @@ export default function BlankSentencesGame({ mode = 'am_is_are', onExit }) {
         <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem' }}>
           {[
             { id: 'pronouns', label: 'Level 1: Pronouns' },
-            { id: 'subjects', label: 'Level 2: Subjects' }
+            { id: 'subjects', label: isDontDoesnt ? 'Level 2: Names & Nouns' : 'Level 2: Subjects' }
           ].map((lvl) => (
             <motion.button
               key={lvl.id}
