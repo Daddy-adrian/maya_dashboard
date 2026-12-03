@@ -494,9 +494,10 @@ export default function NextLevelReadingGame({ onExit }) {
             </AnimatePresence>
 
             {/* Thumb-Zone Bottom Frosted Bar */}
-            <div className="thumb-bar glass-light">
+            <div className="thumb-bar glass-light" style={step === 'story' ? { justifyContent: 'center' } : undefined}>
               {step === 'story' ? (
                 <>
+                  {/* Read Aloud disabled in Level 2 (Stories 2)
                   <motion.button
                     type="button"
                     className="btn-tactile btn-surface"
@@ -506,6 +507,7 @@ export default function NextLevelReadingGame({ onExit }) {
                     {isSpeaking ? <VolumeX size={18} strokeWidth={2.2} /> : <Volume2 size={18} strokeWidth={2.2} />}
                     {isSpeaking ? 'Stop' : 'Read Aloud'}
                   </motion.button>
+                  */}
                   <motion.button
                     type="button"
                     className="btn-tactile btn-blue"
