@@ -12,6 +12,7 @@ import TetrisGame from './games/TetrisGame';
 import BlankSentencesGame from './games/BlankSentencesGame';
 import PresentSimpleGame from './games/PresentSimpleGame';
 import VocabularyGame from './games/VocabularyGame';
+import DontDoesntSoccerGame from './games/DontDoesntSoccerGame';
 
 function PhonixShell() {
   const { markModulePlayed } = useEngagement();
@@ -57,6 +58,8 @@ function PhonixShell() {
         return <VocabularyGame key="vocabulary" onExit={exitToDashboard} />;
       case 'dont-doesnt':
         return <BlankSentencesGame key="dont-doesnt" mode="dont_doesnt" onExit={exitToDashboard} />;
+      case 'dont-doesnt-soccer':
+        return <DontDoesntSoccerGame key="dont-doesnt-soccer" onExit={exitToDashboard} />;
       default:
         return (
           <Dashboard

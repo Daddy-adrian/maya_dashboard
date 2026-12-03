@@ -3293,6 +3293,218 @@ li {
   animation: vocabShake 0.28s ease;
 }
 
+/* ==========================================================================
+   Don't / Doesn't Soccer Field Game
+   ========================================================================== */
+
+.soccer-scoreboard {
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  border-radius: 22px;
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.soccer-scoreboard__meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.soccer-subject-pill {
+  padding: 0.45rem 1.4rem;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 2px solid rgba(48, 42, 28, 0.1);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  font-size: clamp(1.35rem, 1.1rem + 1.3vw, 2rem);
+  font-weight: 900;
+  color: #1D1D1F;
+  letter-spacing: -0.01em;
+}
+
+.soccer-scoreboard__hint {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.soccer-pitch {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  min-block-size: clamp(210px, 34dvh, 360px);
+  border-radius: 24px;
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 12px 32px rgba(24, 96, 42, 0.22), inset 0 0 0 2px rgba(255, 255, 255, 0.3);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #2EA043 0px,
+      #2EA043 56px,
+      #34B14B 56px,
+      #34B14B 112px
+    );
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: clamp(0.45rem, 1.8vw, 1.1rem);
+}
+
+.soccer-pitch__midline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+
+.soccer-pitch__circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(74px, 16vw, 126px);
+  height: clamp(74px, 16vw, 126px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+
+.soccer-pitch__box {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16%;
+  height: 58%;
+  border: 3px solid rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+.soccer-pitch__box--left {
+  left: -3px;
+  border-radius: 0 12px 12px 0;
+}
+
+.soccer-pitch__box--right {
+  right: -3px;
+  border-radius: 12px 0 0 12px;
+}
+
+.soccer-gate {
+  position: relative;
+  z-index: 3;
+  width: clamp(84px, 18vw, 146px);
+  height: 56%;
+  border-radius: 16px;
+  border: 4px solid #FFFFFF;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  overflow: hidden;
+  transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.soccer-gate:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.03);
+}
+
+.soccer-gate__net {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+  background-size: 14px 14px;
+  pointer-events: none;
+}
+
+.soccer-gate__label {
+  position: relative;
+  z-index: 2;
+  padding: 0.35rem 0.7rem;
+  border-radius: 12px;
+  background: rgba(20, 32, 22, 0.82);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: clamp(0.95rem, 0.78rem + 0.9vw, 1.35rem);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.soccer-gate--goal {
+  background: rgba(52, 199, 89, 0.6) !important;
+  border-color: #FFF4B8 !important;
+  box-shadow: 0 0 28px rgba(255, 220, 70, 0.65);
+}
+
+.soccer-gate--miss {
+  background: rgba(229, 72, 77, 0.55) !important;
+  border-color: #FFD0D2 !important;
+  box-shadow: 0 0 24px rgba(229, 72, 77, 0.55);
+}
+
+.soccer-ball-wrap {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.soccer-ball {
+  font-size: clamp(2.2rem, 1.8rem + 2.4vw, 3.4rem);
+  line-height: 1;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.32));
+}
+
+.soccer-flash {
+  position: absolute;
+  top: -36px;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.soccer-flash--goal {
+  background: #FFCC00;
+  color: #3D2B00;
+}
+
+.soccer-flash--miss {
+  background: #E5484D;
+  color: #FFFFFF;
+}
+
+.soccer-kick-btn {
+  font-weight: 800;
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *,

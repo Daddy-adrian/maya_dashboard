@@ -148,6 +148,18 @@ export const LEVEL_2_MODULES = [
     previewBg: 'linear-gradient(135deg, #FFF0F0 0%, #F3EFE4 100%)',
     likes: 118,
     description: "Complete simple 4-6 word sentences with don't or doesn't using Level 2 vocabulary words."
+  },
+  {
+    id: 'dont-doesnt-soccer',
+    handle: 'soccer.dont.doesnt',
+    title: "Don't / Doesn't Soccer",
+    shortLabel: 'Soccer Goal',
+    subtitle: 'Soccer Pitch • 2 Levels',
+    icon: '⚽',
+    previewImg: 'pronoun/they.jpeg',
+    previewBg: 'linear-gradient(135deg, #2EA043 0%, #1F7A33 100%)',
+    likes: 164,
+    description: "Shoot the soccer ball left (don't) or right (doesn't) for pronouns in Level 1 and names in Level 2!"
   }
 ];
 
@@ -165,7 +177,7 @@ export const PHONIX_LEVELS = [
     id: 2,
     badge: '2',
     title: 'Level 2',
-    subtitle: 'Next Step • 4 Games',
+    subtitle: 'Next Step • 5 Games',
     modules: LEVEL_2_MODULES
   },
   {
