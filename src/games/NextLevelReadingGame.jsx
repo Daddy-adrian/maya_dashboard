@@ -249,7 +249,7 @@ export default function NextLevelReadingGame({ onExit }) {
           >
             <Lock size={28} strokeWidth={2.2} />
           </div>
-          <h2>Next Level Reading</h2>
+          <h2>Stories 2</h2>
           <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
             This module is locked while media is being prepared. Enter the access code to preview.
           </p>
@@ -286,7 +286,7 @@ export default function NextLevelReadingGame({ onExit }) {
               </span>
             )}
             <button type="submit" className="btn-tactile btn-blue" style={{ width: '100%' }}>
-              Unlock Next Level Reading
+              Unlock Stories 2
             </button>
             <button type="button" className="btn-pill" style={{ justifyContent: 'center' }} onClick={onExit}>
               Back to Home
@@ -320,7 +320,7 @@ export default function NextLevelReadingGame({ onExit }) {
         ) : (
           <>
             {/* 1-11 Quick Selector Strip */}
-            <div className="story-strip-hig glass-light" role="region" tabIndex={0} aria-label="Next Level Comic Stories">
+            <div className="story-strip-hig glass-light" role="region" tabIndex={0} aria-label="Stories 2 Comic Stories">
               {stories.map((s, idx) => {
                 const isCur = idx === currentIdx;
                 const isDone = Boolean(completedIds[s.id]);
@@ -376,7 +376,7 @@ export default function NextLevelReadingGame({ onExit }) {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                       <div>
                         <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#1E7E45' }}>
-                          Next Level Reading • Comic {story.displayNum} of {stories.length}
+                          Stories 2 • Comic {story.displayNum} of {stories.length}
                         </span>
                         <h2 style={{ marginTop: 2 }}>{story.title}</h2>
                       </div>

@@ -22,7 +22,7 @@ import { assetUrl } from '../utils/assets';
 import { playTap } from '../utils/sensory';
 import TrophyRoomModal from './TrophyRoomModal';
 
-export const PHONIX_MODULES = [
+export const LEVEL_1_MODULES = [
   {
     id: 'story-comprehension',
     handle: 'story.comprehension',
@@ -34,19 +34,6 @@ export const PHONIX_MODULES = [
     previewBg: 'linear-gradient(135deg, #F8FAFC 0%, #EEF4FF 100%)',
     likes: 128,
     description: 'Read 28 illustrated stories with Karaoke Read Aloud and swipe through Set A & Set B.'
-  },
-  {
-    id: 'next-level-reading',
-    handle: 'next.level.reading',
-    title: 'Next Level Reading',
-    shortLabel: 'Next Level',
-    subtitle: 'Locked • 11 Comic Stories',
-    icon: '🔒',
-    previewImg: 'next_level_story_images/1.jpeg',
-    previewBg: 'linear-gradient(135deg, #F3EFE4 0%, #E7F5EC 100%)',
-    likes: 64,
-    locked: true,
-    description: '11 comic-book reading stories with Set A & Set B comprehension sets. Code required to unlock.'
   },
   {
     id: 'cvc-rummikub',
@@ -109,6 +96,22 @@ export const PHONIX_MODULES = [
     likes: 89,
     description: 'Master HAVE vs. HAS in 2-lane Retro Pastel Tetris or 2-level Blank Space Sentences.',
     dualModes: true
+  }
+];
+
+export const LEVEL_2_MODULES = [
+  {
+    id: 'next-level-reading',
+    handle: 'stories.2',
+    title: 'Stories 2',
+    shortLabel: 'Stories 2',
+    subtitle: 'Locked • 11 Comic Stories',
+    icon: '🔒',
+    previewImg: 'next_level_story_images/1.jpeg',
+    previewBg: 'linear-gradient(135deg, #F3EFE4 0%, #E7F5EC 100%)',
+    likes: 64,
+    locked: true,
+    description: '11 comic-book reading stories with Set A & Set B comprehension sets. Code required to unlock.'
   },
   {
     id: 'present-simple-s',
@@ -136,20 +139,22 @@ export const PHONIX_MODULES = [
   }
 ];
 
+export const PHONIX_MODULES = [...LEVEL_1_MODULES, ...LEVEL_2_MODULES];
+
 export const PHONIX_LEVELS = [
   {
     id: 1,
     badge: '1',
     title: 'Level 1',
-    subtitle: 'Foundations • 9 Games',
-    modules: PHONIX_MODULES
+    subtitle: 'Foundations • 6 Games',
+    modules: LEVEL_1_MODULES
   },
   {
     id: 2,
     badge: '2',
     title: 'Level 2',
-    subtitle: 'Coming Soon',
-    modules: []
+    subtitle: 'Next Step • 3 Games',
+    modules: LEVEL_2_MODULES
   },
   {
     id: 3,
