@@ -121,6 +121,18 @@ export const PHONIX_MODULES = [
     previewBg: 'linear-gradient(135deg, #F3EFE4 0%, #E6F4EC 100%)',
     likes: 142,
     description: 'Master the Present Simple -s / -es / -ies rule across 6 interactive card-matching stages.'
+  },
+  {
+    id: 'vocabulary',
+    handle: 'phonix.vocabulary',
+    title: 'Vocabulary',
+    shortLabel: 'Vocabulary',
+    subtitle: '114 Words • 19 Packs • 2 Stages',
+    icon: '🖼️',
+    previewImg: 'vocabulary_images/1.jpeg',
+    previewBg: 'linear-gradient(135deg, #FFF8EB 0%, #E9F6EE 100%)',
+    likes: 175,
+    description: 'Match illustrated picture cards to English words (≤2 mistakes), then complete 6 contextual sentences per pack.'
   }
 ];
 
@@ -129,7 +141,7 @@ export const PHONIX_LEVELS = [
     id: 1,
     badge: '1',
     title: 'Level 1',
-    subtitle: 'Foundations • 8 Games',
+    subtitle: 'Foundations • 9 Games',
     modules: PHONIX_MODULES
   },
   {

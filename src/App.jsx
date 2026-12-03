@@ -11,6 +11,7 @@ import OddOneOutGame from './games/OddOneOutGame';
 import TetrisGame from './games/TetrisGame';
 import BlankSentencesGame from './games/BlankSentencesGame';
 import PresentSimpleGame from './games/PresentSimpleGame';
+import VocabularyGame from './games/VocabularyGame';
 
 function PhonixShell() {
   const { markModulePlayed } = useEngagement();
@@ -52,6 +53,8 @@ function PhonixShell() {
         );
       case 'present-simple-s':
         return <PresentSimpleGame key="present-simple-s" onExit={exitToDashboard} />;
+      case 'vocabulary':
+        return <VocabularyGame key="vocabulary" onExit={exitToDashboard} />;
       default:
         return (
           <Dashboard
