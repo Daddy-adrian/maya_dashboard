@@ -3293,6 +3293,60 @@ li {
   animation: vocabShake 0.28s ease;
 }
 
+.vocab-clue-btn {
+  border-radius: var(--radius-pill);
+  min-block-size: max(40px, var(--target-size));
+  padding: 0.42rem 0.95rem;
+  font-family: inherit;
+  font-size: clamp(0.8rem, 0.76rem + 0.25vw, 0.9rem);
+  font-weight: 700;
+  border: 1.5px solid #6E4726;
+  background: linear-gradient(180deg, #9C6B3F 0%, #7C512B 100%);
+  color: #FFFDF8;
+  box-shadow: 0 3px 10px rgba(92, 56, 24, 0.22), inset 0 1px 0 rgba(255, 236, 212, 0.35);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  transition: filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+.vocab-clue-btn:hover {
+  filter: brightness(1.07);
+}
+
+.vocab-clue-btn--active {
+  background: linear-gradient(180deg, #6E4521 0%, #523216 100%);
+  box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.25);
+}
+
+.vocab-option-btn--with-clue {
+  justify-content: flex-start;
+  padding: 0.45rem 0.85rem;
+  gap: 0.65rem;
+  text-align: left;
+}
+
+.vocab-option-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(48, 42, 28, 0.09);
+  padding: 3px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.vocab-option-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 /* ==========================================================================
    Don't / Doesn't Soccer Field Game
    ========================================================================== */

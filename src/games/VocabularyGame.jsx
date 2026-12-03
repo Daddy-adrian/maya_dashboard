@@ -8,7 +8,8 @@ import {
   Star,
   Volume2,
   Sparkles,
-  BookOpen
+  BookOpen,
+  Lightbulb
 } from 'lucide-react';
 import DynamicIslandHUD from '../components/DynamicIslandHUD';
 import { useEngagement } from '../context/EngagementContext';
@@ -65,6 +66,7 @@ export default function VocabularyGame({ onExit }) {
   const [solvedCurrent, setSolvedCurrent] = useState(false);
   const [wrongOption, setWrongOption] = useState(null);
   const [stage2Mistakes, setStage2Mistakes] = useState(0);
+  const [showClues, setShowClues] = useState(false);
 
   // Shared HUD state
   const [combo, setCombo] = useState(0);
@@ -87,6 +89,16 @@ export default function VocabularyGame({ onExit }) {
     () => vocabData.packs.find((p) => p.packId === activePackId) || null,
     [activePackId]
   );
+
+  const wordToId = useMemo(() => {
+    const map = {};
+    if (activePack) {
+      for (const it of activePack.items) {
+        map[it.word] = it.id;
+      }
+    }
+    return map;
+  }, [activePack]);
 
   const stopSpeech = useCallback(() => {
     if (speechSupported) {
@@ -158,6 +170,7 @@ export default function VocabularyGame({ onExit }) {
     setSolvedCurrent(false);
     setWrongOption(null);
     setStage2Mistakes(0);
+    setShowClues(false);
     setRetryNotice(null);
     setBanner(null);
     setView('stage2');
@@ -330,6 +343,7 @@ export default function VocabularyGame({ onExit }) {
           setShuffledOptions(shuffle(questionQueue[nextIdx].options));
           setSolvedCurrent(false);
           setWrongOption(null);
+          setShowClues(false);
           lockRef.current = false;
         }
       }, 1400);
@@ -664,21 +678,35 @@ export default function VocabularyGame({ onExit }) {
             <div className="vocab-sentence-card glass-light">
               <div className="vocab-sentence-card__top">
                 <span className="vocab-pack-badge">Fill in the Blank</span>
-                {speechSupported && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
                   <button
                     type="button"
-                    className="btn-pill"
+                    className={`vocab-clue-btn ${showClues ? 'vocab-clue-btn--active' : ''}`}
+                    aria-pressed={showClues}
                     onClick={() => {
-                      const spoken = solvedCurrent
-                        ? currentQuestion.sentence.replace('___', currentQuestion.correctAnswer)
-                        : currentQuestion.sentence.replace('___', 'blank');
-                      speakText(spoken);
+                      playTap();
+                      setShowClues((s) => !s);
                     }}
                   >
-                    <Volume2 size={16} />
-                    Read Aloud
+                    <Lightbulb size={16} />
+                    {showClues ? 'Hide Clues' : 'Clue'}
                   </button>
-                )}
+                  {speechSupported && (
+                    <button
+                      type="button"
+                      className="btn-pill"
+                      onClick={() => {
+                        const spoken = solvedCurrent
+                          ? currentQuestion.sentence.replace('___', currentQuestion.correctAnswer)
+                          : currentQuestion.sentence.replace('___', 'blank');
+                        speakText(spoken);
+                      }}
+                    >
+                      <Volume2 size={16} />
+                      Read Aloud
+                    </button>
+                  )}
+                </div>
               </div>
 
               {renderSentence()}
@@ -687,6 +715,7 @@ export default function VocabularyGame({ onExit }) {
                 {shuffledOptions.map((opt) => {
                   const isCorrectSolved = solvedCurrent && opt === currentQuestion.correctAnswer;
                   const isWrong = wrongOption === opt;
+                  const clueImgId = wordToId[opt];
                   return (
                     <motion.button
                       key={`${currentQuestion.id}-${opt}`}
@@ -694,12 +723,18 @@ export default function VocabularyGame({ onExit }) {
                       disabled={solvedCurrent}
                       className={[
                         'vocab-option-btn',
+                        showClues ? 'vocab-option-btn--with-clue' : '',
                         isCorrectSolved ? 'vocab-option-btn--correct' : '',
                         isWrong ? 'vocab-option-btn--wrong' : ''
                       ].filter(Boolean).join(' ')}
                       {...TAP_PROPS}
                       onClick={() => handleChooseOption(opt)}
                     >
+                      {showClues && clueImgId && (
+                        <span className="vocab-option-thumb" aria-hidden="true">
+                          <img src={getVocabImageUrl(clueImgId)} alt="" />
+                        </span>
+                      )}
                       <span>{opt}</span>
                       {isCorrectSolved && <Check size={18} strokeWidth={3} />}
                     </motion.button>
