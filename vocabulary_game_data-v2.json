@@ -146,7 +146,7 @@
         {
           "id": 102,
           "targetWord": "model",
-          "sentence": "He built a small ___ of an airplane.",
+          "sentence": "The tall woman is a ___.",
           "correctAnswer": "model",
           "options": [
             "piece",
@@ -2271,7 +2271,7 @@
         {
           "id": 102,
           "targetWord": "model",
-          "sentence": "He built a small ___ of an airplane.",
+          "sentence": "The tall woman is a ___.",
           "correctAnswer": "model",
           "options": [
             "piece",
