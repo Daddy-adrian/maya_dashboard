@@ -330,9 +330,10 @@ export default function VocabularyGame({ onExit }) {
             };
           });
 
+          const totalItems = activePack.items.length;
           setEarnedSummary({
-            xp: bonusXp + 6 * 8 + 6 * 10,
-            coins: bonusCoins + 6 + 12,
+            xp: bonusXp + totalItems * 8 + totalItems * 10,
+            coins: bonusCoins + totalItems + totalItems * 2,
             stars,
             stage1Mistakes: mistakesCount
           });
@@ -365,24 +366,28 @@ export default function VocabularyGame({ onExit }) {
     }
   };
 
+  const packSize = activePack?.items.length || 6;
+
   // HUD progress calculation
   const hudProgress = useMemo(() => {
     if (view === 'packs') {
-      return Object.keys(completedPacks).length / vocabData.totalPacks;
+      return Object.keys(completedPacks).length / vocabData.packs.length;
     }
     if (view === 'stage1') {
-      return matchedIds.length / 12; // First half of the pack
+      return matchedIds.length / (packSize * 2); // First half of the pack
     }
     if (view === 'stage2') {
-      return (6 + qIndex + (solvedCurrent ? 1 : 0)) / 12;
+      return (packSize + qIndex + (solvedCurrent ? 1 : 0)) / (packSize * 2);
     }
     return 1;
-  }, [view, completedPacks, matchedIds.length, qIndex, solvedCurrent]);
+  }, [view, completedPacks, matchedIds.length, qIndex, solvedCurrent, packSize]);
 
-  const stage1Complete = view === 'stage1' && matchedIds.length === 6;
-  const nextPack = activePack
-    ? vocabData.packs.find((p) => p.packId === activePack.packId + 1) || null
-    : null;
+  const stage1Complete = view === 'stage1' && matchedIds.length === packSize;
+  const activePackIdx = activePack
+    ? vocabData.packs.findIndex((p) => p.packId === activePack.packId)
+    : -1;
+  const nextPack = activePackIdx >= 0 ? vocabData.packs[activePackIdx + 1] || null : null;
+  const getPackLabel = (pack) => (pack?.isTestPack ? '⭐ Test Pack' : `Pack ${pack?.packId}`);
 
   // Render sentence with blank or filled answer
   const renderSentence = () => {
@@ -424,7 +429,7 @@ export default function VocabularyGame({ onExit }) {
                 Choose a Vocabulary Pack
               </h1>
               <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
-                Stage 1: Match 6 Pictures &amp; Words (≤2 mistakes) • Stage 2: Complete 6 Sentences
+                Stage 1: Match Pictures &amp; Words (≤2 mistakes) • Stage 2: Complete Sentences
               </p>
             </div>
 
@@ -436,7 +441,11 @@ export default function VocabularyGame({ onExit }) {
                   <motion.button
                     key={pack.packId}
                     type="button"
-                    className={`vocab-pack-card ${record ? 'vocab-pack-card--done' : ''}`}
+                    className={[
+                      'vocab-pack-card',
+                      pack.isTestPack ? 'vocab-pack-card--test' : '',
+                      record ? 'vocab-pack-card--done' : ''
+                    ].filter(Boolean).join(' ')}
                     {...TAP_PROPS}
                     onClick={() => handleOpenPack(pack)}
                   >
@@ -449,7 +458,9 @@ export default function VocabularyGame({ onExit }) {
                     </div>
                     <div className="vocab-pack-card__body">
                       <div className="vocab-pack-card__top">
-                        <span className="vocab-pack-badge">Pack {pack.packId}</span>
+                        <span className={`vocab-pack-badge ${pack.isTestPack ? 'vocab-pack-badge--test' : ''}`}>
+                          {getPackLabel(pack)}
+                        </span>
                         {record ? (
                           <span className="vocab-stars-inline" aria-label={`${record.stars} stars`}>
                             {[1, 2, 3].map((s) => (
@@ -462,7 +473,7 @@ export default function VocabularyGame({ onExit }) {
                             ))}
                           </span>
                         ) : (
-                          <span className="vocab-pack-count">6 words</span>
+                          <span className="vocab-pack-count">{pack.items.length} words</span>
                         )}
                       </div>
                       <div className="vocab-pack-words">
@@ -496,11 +507,11 @@ export default function VocabularyGame({ onExit }) {
 
               <div style={{ textAlign: 'center', flex: 1, minWidth: 160 }}>
                 <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--text-primary)' }}>
-                  Pack {activePack.packId} • Stage 1: Picture Match
+                  {getPackLabel(activePack)} • Stage 1: Picture Match
                 </div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-                  Matched: {matchedIds.length}/6 • Mistakes: {mistakesCount}
-                  {mistakesCount > MAX_STAGE1_MISTAKES ? ' (Retry needed after 6/6)' : ''}
+                  Matched: {matchedIds.length}/{packSize} • Mistakes: {mistakesCount}
+                  {mistakesCount > MAX_STAGE1_MISTAKES ? ` (Retry needed after ${packSize}/${packSize})` : ''}
                 </div>
               </div>
 
@@ -620,7 +631,7 @@ export default function VocabularyGame({ onExit }) {
             {stage1Complete && (
               <div className="vocab-stage1-footer glass-light">
                 <div className="vocab-stage1-summary">
-                  <strong>All 6 pairs matched!</strong>
+                  <strong>All {packSize} pairs matched!</strong>
                   <span
                     className={`vocab-mistake-pill ${
                       mistakesCount > MAX_STAGE1_MISTAKES ? 'vocab-mistake-pill--warn' : 'vocab-mistake-pill--ok'
@@ -663,7 +674,7 @@ export default function VocabularyGame({ onExit }) {
 
               <div style={{ textAlign: 'center', flex: 1, minWidth: 160 }}>
                 <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--text-primary)' }}>
-                  Pack {activePack.packId} • Stage 2: Sentences
+                  {getPackLabel(activePack)} • Stage 2: Sentences
                 </div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
                   Question {qIndex + 1} of {questionQueue.length}
@@ -775,7 +786,7 @@ export default function VocabularyGame({ onExit }) {
             </div>
 
             <h2 style={{ fontSize: '1.5rem', margin: 0 }}>
-              Pack {activePack.packId} Complete!
+              {getPackLabel(activePack)} Complete!
             </h2>
 
             {/* Stars Row */}
@@ -826,7 +837,7 @@ export default function VocabularyGame({ onExit }) {
                   {...TAP_PROPS}
                   onClick={() => handleOpenPack(nextPack)}
                 >
-                  <span>Next Pack (Pack {nextPack.packId})</span>
+                  <span>Next Pack ({getPackLabel(nextPack)})</span>
                   <ArrowRight size={18} strokeWidth={2.2} />
                 </motion.button>
               )}

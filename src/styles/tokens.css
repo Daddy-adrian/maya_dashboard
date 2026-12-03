@@ -2883,6 +2883,16 @@ li {
   border-color: rgba(46, 184, 100, 0.45);
 }
 
+.vocab-pack-card--test {
+  border-color: rgba(217, 164, 4, 0.55);
+  background: linear-gradient(135deg, rgba(255, 251, 235, 0.96) 0%, rgba(250, 247, 238, 0.96) 100%);
+}
+
+.vocab-pack-badge--test {
+  background: rgba(255, 204, 0, 0.22);
+  color: #8A5A00;
+}
+
 .vocab-pack-card__thumb {
   width: 62px;
   height: 62px;

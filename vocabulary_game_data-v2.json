@@ -1,7 +1,7 @@
 {
   "gameName": "Vocabulary",
   "totalWords": 114,
-  "totalPacks": 19,
+  "totalPacks": 20,
   "wordsPerPack": 6,
   "stage1Rules": {
     "type": "image_word_matching",
@@ -15,6 +15,184 @@
     "requireAllCorrect": true
   },
   "packs": [
+    {
+      "packId": "test-pack",
+      "title": "Test Pack",
+      "isTestPack": true,
+      "packSize": 8,
+      "items": [
+        {
+          "id": 97,
+          "word": "piece",
+          "image": "97.png"
+        },
+        {
+          "id": 98,
+          "word": "project",
+          "image": "98.png"
+        },
+        {
+          "id": 99,
+          "word": "spare time",
+          "image": "99.png"
+        },
+        {
+          "id": 100,
+          "word": "helicopter",
+          "image": "100.png"
+        },
+        {
+          "id": 101,
+          "word": "size",
+          "image": "101.png"
+        },
+        {
+          "id": 102,
+          "word": "model",
+          "image": "102.png"
+        },
+        {
+          "id": 103,
+          "word": "police officer",
+          "image": "103.png"
+        },
+        {
+          "id": 104,
+          "word": "dream",
+          "image": "104.png"
+        }
+      ],
+      "questions": [
+        {
+          "id": 97,
+          "targetWord": "piece",
+          "sentence": "Can I have a ___ of chocolate cake?",
+          "correctAnswer": "piece",
+          "options": [
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size",
+            "model",
+            "police officer",
+            "dream"
+          ]
+        },
+        {
+          "id": 98,
+          "targetWord": "project",
+          "sentence": "We are working on a science ___.",
+          "correctAnswer": "project",
+          "options": [
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size",
+            "model",
+            "police officer",
+            "dream"
+          ]
+        },
+        {
+          "id": 99,
+          "targetWord": "spare time",
+          "sentence": "In my ___, I like to play the guitar.",
+          "correctAnswer": "spare time",
+          "options": [
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size",
+            "model",
+            "police officer",
+            "dream"
+          ]
+        },
+        {
+          "id": 100,
+          "targetWord": "helicopter",
+          "sentence": "A ___ can fly high in the sky.",
+          "correctAnswer": "helicopter",
+          "options": [
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size",
+            "model",
+            "police officer",
+            "dream"
+          ]
+        },
+        {
+          "id": 101,
+          "targetWord": "size",
+          "sentence": "What ___ shoes do you wear?",
+          "correctAnswer": "size",
+          "options": [
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size",
+            "model",
+            "police officer",
+            "dream"
+          ]
+        },
+        {
+          "id": 102,
+          "targetWord": "model",
+          "sentence": "He built a small ___ of an airplane.",
+          "correctAnswer": "model",
+          "options": [
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size",
+            "model",
+            "police officer",
+            "dream"
+          ]
+        },
+        {
+          "id": 103,
+          "targetWord": "police officer",
+          "sentence": "The ___ helps people stay safe in the city.",
+          "correctAnswer": "police officer",
+          "options": [
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size",
+            "model",
+            "police officer",
+            "dream"
+          ]
+        },
+        {
+          "id": 104,
+          "targetWord": "dream",
+          "sentence": "I had a funny ___ when I was asleep.",
+          "correctAnswer": "dream",
+          "options": [
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size",
+            "model",
+            "police officer",
+            "dream"
+          ]
+        }
+      ]
+    },
     {
       "packId": 1,
       "title": "Pack 1 (Words 1–6)",
