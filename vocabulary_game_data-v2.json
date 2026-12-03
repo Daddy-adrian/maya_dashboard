@@ -293,7 +293,7 @@
         },
         {
           "id": 18,
-          "word": "take (something) away",
+          "word": "take away",
           "image": "18.png"
         }
       ],
@@ -309,7 +309,7 @@
             "return",
             "take a train",
             "take a picture",
-            "take (something) away"
+            "take away"
           ]
         },
         {
@@ -323,7 +323,7 @@
             "return",
             "take a train",
             "take a picture",
-            "take (something) away"
+            "take away"
           ]
         },
         {
@@ -337,7 +337,7 @@
             "return",
             "take a train",
             "take a picture",
-            "take (something) away"
+            "take away"
           ]
         },
         {
@@ -351,7 +351,7 @@
             "return",
             "take a train",
             "take a picture",
-            "take (something) away"
+            "take away"
           ]
         },
         {
@@ -365,12 +365,12 @@
             "return",
             "take a train",
             "take a picture",
-            "take (something) away"
+            "take away"
           ]
         },
         {
           "id": 18,
-          "targetWord": "take (something) away",
+          "targetWord": "take away",
           "sentence": "Please ___ the dirty plates from the table.",
           "correctAnswer": "take away",
           "options": [
@@ -379,7 +379,7 @@
             "return",
             "take a train",
             "take a picture",
-            "take (something) away"
+            "take away"
           ]
         }
       ]
@@ -391,7 +391,7 @@
       "items": [
         {
           "id": 19,
-          "word": "take (something) off",
+          "word": "take off",
           "image": "19.png"
         },
         {
@@ -411,7 +411,7 @@
         },
         {
           "id": 23,
-          "word": "catch (a train)",
+          "word": "catch a train",
           "image": "23.png"
         },
         {
@@ -423,15 +423,15 @@
       "questions": [
         {
           "id": 19,
-          "targetWord": "take (something) off",
+          "targetWord": "take off",
           "sentence": "It is hot inside. ___ your coat.",
           "correctAnswer": "take off",
           "options": [
-            "take (something) off",
+            "take off",
             "arrive",
             "get on",
             "cost",
-            "catch (a train)",
+            "catch a train",
             "get off"
           ]
         },
@@ -441,11 +441,11 @@
           "sentence": "What time does the bus ___ at school?",
           "correctAnswer": "arrive",
           "options": [
-            "take (something) off",
+            "take off",
             "arrive",
             "get on",
             "cost",
-            "catch (a train)",
+            "catch a train",
             "get off"
           ]
         },
@@ -455,11 +455,11 @@
           "sentence": "Let's ___ the bus at the next stop.",
           "correctAnswer": "get on",
           "options": [
-            "take (something) off",
+            "take off",
             "arrive",
             "get on",
             "cost",
-            "catch (a train)",
+            "catch a train",
             "get off"
           ]
         },
@@ -469,25 +469,25 @@
           "sentence": "How much does this shirt ___?",
           "correctAnswer": "cost",
           "options": [
-            "take (something) off",
+            "take off",
             "arrive",
             "get on",
             "cost",
-            "catch (a train)",
+            "catch a train",
             "get off"
           ]
         },
         {
           "id": 23,
-          "targetWord": "catch (a train)",
+          "targetWord": "catch a train",
           "sentence": "Run fast or we won't ___!",
           "correctAnswer": "catch a train",
           "options": [
-            "take (something) off",
+            "take off",
             "arrive",
             "get on",
             "cost",
-            "catch (a train)",
+            "catch a train",
             "get off"
           ]
         },
@@ -497,11 +497,11 @@
           "sentence": "We ___ the train at the central station.",
           "correctAnswer": "get off",
           "options": [
-            "take (something) off",
+            "take off",
             "arrive",
             "get on",
             "cost",
-            "catch (a train)",
+            "catch a train",
             "get off"
           ]
         }
@@ -785,7 +785,7 @@
         },
         {
           "id": 42,
-          "word": "pick (something) up",
+          "word": "pick up",
           "image": "42.png"
         }
       ],
@@ -801,7 +801,7 @@
             "see",
             "believe",
             "grow up",
-            "pick (something) up"
+            "pick up"
           ]
         },
         {
@@ -815,7 +815,7 @@
             "see",
             "believe",
             "grow up",
-            "pick (something) up"
+            "pick up"
           ]
         },
         {
@@ -829,7 +829,7 @@
             "see",
             "believe",
             "grow up",
-            "pick (something) up"
+            "pick up"
           ]
         },
         {
@@ -843,7 +843,7 @@
             "see",
             "believe",
             "grow up",
-            "pick (something) up"
+            "pick up"
           ]
         },
         {
@@ -857,12 +857,12 @@
             "see",
             "believe",
             "grow up",
-            "pick (something) up"
+            "pick up"
           ]
         },
         {
           "id": 42,
-          "targetWord": "pick (something) up",
+          "targetWord": "pick up",
           "sentence": "Please ___ your pencil from the floor.",
           "correctAnswer": "pick up",
           "options": [
@@ -871,7 +871,7 @@
             "see",
             "believe",
             "grow up",
-            "pick (something) up"
+            "pick up"
           ]
         }
       ]
@@ -893,7 +893,7 @@
         },
         {
           "id": 45,
-          "word": "put (something) down",
+          "word": "put down",
           "image": "45.png"
         },
         {
@@ -903,12 +903,12 @@
         },
         {
           "id": 47,
-          "word": "write (something) down",
+          "word": "write down",
           "image": "47.png"
         },
         {
           "id": 48,
-          "word": "give (something) in",
+          "word": "give in",
           "image": "48.png"
         }
       ],
@@ -921,10 +921,10 @@
           "options": [
             "join",
             "remind",
-            "put (something) down",
+            "put down",
             "get down",
-            "write (something) down",
-            "give (something) in"
+            "write down",
+            "give in"
           ]
         },
         {
@@ -935,24 +935,24 @@
           "options": [
             "join",
             "remind",
-            "put (something) down",
+            "put down",
             "get down",
-            "write (something) down",
-            "give (something) in"
+            "write down",
+            "give in"
           ]
         },
         {
           "id": 45,
-          "targetWord": "put (something) down",
+          "targetWord": "put down",
           "sentence": "___ your bag on the chair.",
           "correctAnswer": "put down",
           "options": [
             "join",
             "remind",
-            "put (something) down",
+            "put down",
             "get down",
-            "write (something) down",
-            "give (something) in"
+            "write down",
+            "give in"
           ]
         },
         {
@@ -963,38 +963,38 @@
           "options": [
             "join",
             "remind",
-            "put (something) down",
+            "put down",
             "get down",
-            "write (something) down",
-            "give (something) in"
+            "write down",
+            "give in"
           ]
         },
         {
           "id": 47,
-          "targetWord": "write (something) down",
+          "targetWord": "write down",
           "sentence": "___ the new words in your notebook.",
           "correctAnswer": "write down",
           "options": [
             "join",
             "remind",
-            "put (something) down",
+            "put down",
             "get down",
-            "write (something) down",
-            "give (something) in"
+            "write down",
+            "give in"
           ]
         },
         {
           "id": 48,
-          "targetWord": "give (something) in",
+          "targetWord": "give in",
           "sentence": "Please ___ your test to the teacher.",
           "correctAnswer": "give in",
           "options": [
             "join",
             "remind",
-            "put (something) down",
+            "put down",
             "get down",
-            "write (something) down",
-            "give (something) in"
+            "write down",
+            "give in"
           ]
         }
       ]
@@ -1006,7 +1006,7 @@
       "items": [
         {
           "id": 49,
-          "word": "give (something) out",
+          "word": "give out",
           "image": "49.png"
         },
         {
@@ -1038,11 +1038,11 @@
       "questions": [
         {
           "id": 49,
-          "targetWord": "give (something) out",
+          "targetWord": "give out",
           "sentence": "Help me ___ the papers to the class.",
           "correctAnswer": "give out",
           "options": [
-            "give (something) out",
+            "give out",
             "break",
             "pour",
             "taste",
@@ -1056,7 +1056,7 @@
           "sentence": "Be careful! Don't ___ the glass.",
           "correctAnswer": "break",
           "options": [
-            "give (something) out",
+            "give out",
             "break",
             "pour",
             "taste",
@@ -1070,7 +1070,7 @@
           "sentence": "Please ___ some water into my cup.",
           "correctAnswer": "pour",
           "options": [
-            "give (something) out",
+            "give out",
             "break",
             "pour",
             "taste",
@@ -1084,7 +1084,7 @@
           "sentence": "___ this soup. It is delicious!",
           "correctAnswer": "taste",
           "options": [
-            "give (something) out",
+            "give out",
             "break",
             "pour",
             "taste",
@@ -1098,7 +1098,7 @@
           "sentence": "I can ___ fresh bread from the kitchen.",
           "correctAnswer": "smell",
           "options": [
-            "give (something) out",
+            "give out",
             "break",
             "pour",
             "taste",
@@ -1112,7 +1112,7 @@
           "sentence": "Artists ___ beautiful things.",
           "correctAnswer": "create",
           "options": [
-            "give (something) out",
+            "give out",
             "break",
             "pour",
             "taste",
@@ -1882,12 +1882,12 @@
         },
         {
           "id": 94,
-          "word": "reading (n)",
+          "word": "reading",
           "image": "94.png"
         },
         {
           "id": 95,
-          "word": "walk (n)",
+          "word": "walk",
           "image": "95.png"
         },
         {
@@ -1906,8 +1906,8 @@
             "date",
             "nurse",
             "job",
-            "reading (n)",
-            "walk (n)",
+            "reading",
+            "walk",
             "soap"
           ]
         },
@@ -1920,8 +1920,8 @@
             "date",
             "nurse",
             "job",
-            "reading (n)",
-            "walk (n)",
+            "reading",
+            "walk",
             "soap"
           ]
         },
@@ -1934,36 +1934,36 @@
             "date",
             "nurse",
             "job",
-            "reading (n)",
-            "walk (n)",
+            "reading",
+            "walk",
             "soap"
           ]
         },
         {
           "id": 94,
-          "targetWord": "reading (n)",
+          "targetWord": "reading",
           "sentence": "___ books is my favorite hobby.",
           "correctAnswer": "reading",
           "options": [
             "date",
             "nurse",
             "job",
-            "reading (n)",
-            "walk (n)",
+            "reading",
+            "walk",
             "soap"
           ]
         },
         {
           "id": 95,
-          "targetWord": "walk (n)",
+          "targetWord": "walk",
           "sentence": "Let's go for a long ___ in the park.",
           "correctAnswer": "walk",
           "options": [
             "date",
             "nurse",
             "job",
-            "reading (n)",
-            "walk (n)",
+            "reading",
+            "walk",
             "soap"
           ]
         },
@@ -1976,8 +1976,8 @@
             "date",
             "nurse",
             "job",
-            "reading (n)",
-            "walk (n)",
+            "reading",
+            "walk",
             "soap"
           ]
         }
@@ -2256,7 +2256,7 @@
         },
         {
           "id": 113,
-          "word": "Artwork",
+          "word": "artwork",
           "image": "113.png"
         },
         {
@@ -2276,7 +2276,7 @@
             "portrait",
             "still life",
             "creativity",
-            "Artwork",
+            "artwork",
             "Thursday"
           ]
         },
@@ -2290,7 +2290,7 @@
             "portrait",
             "still life",
             "creativity",
-            "Artwork",
+            "artwork",
             "Thursday"
           ]
         },
@@ -2304,7 +2304,7 @@
             "portrait",
             "still life",
             "creativity",
-            "Artwork",
+            "artwork",
             "Thursday"
           ]
         },
@@ -2318,13 +2318,13 @@
             "portrait",
             "still life",
             "creativity",
-            "Artwork",
+            "artwork",
             "Thursday"
           ]
         },
         {
           "id": 113,
-          "targetWord": "Artwork",
+          "targetWord": "artwork",
           "sentence": "The museum is full of famous ___.",
           "correctAnswer": "artwork",
           "options": [
@@ -2332,7 +2332,7 @@
             "portrait",
             "still life",
             "creativity",
-            "Artwork",
+            "artwork",
             "Thursday"
           ]
         },
@@ -2346,7 +2346,7 @@
             "portrait",
             "still life",
             "creativity",
-            "Artwork",
+            "artwork",
             "Thursday"
           ]
         }
