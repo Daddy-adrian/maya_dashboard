@@ -62,10 +62,11 @@ export default function NextLevelReadingGame({ onExit }) {
   useGameMusic('story');
   const { awardXP, incrementQuest, maybeTriggerMysteryChest, announce } = useEngagement();
 
-  // Passcode gate (1607)
+  /* Passcode gate (1607) — commented out so Stories 2 opens directly
   const [unlocked, setUnlocked] = useState(false);
   const [pin, setPin] = useState('');
   const [pinError, setPinError] = useState('');
+  */
 
   const [stories, setStories] = useState(buildOrderedStories);
   const [completedIds, setCompletedIds] = useState({});
@@ -229,7 +230,7 @@ export default function NextLevelReadingGame({ onExit }) {
     }
   }
 
-  // Passcode Lock Screen
+  /* Passcode Lock Screen — commented out so Stories 2 opens directly
   if (!unlocked) {
     return (
       <div className="focus-shell" style={{ justifyContent: 'center', alignItems: 'center' }}>
@@ -296,6 +297,7 @@ export default function NextLevelReadingGame({ onExit }) {
       </div>
     );
   }
+  */
 
   const story = stories[currentIdx];
   const allASolved = quiz.setA.length > 0 && quiz.setA.every((x) => x.solved);

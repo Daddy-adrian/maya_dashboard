@@ -105,13 +105,13 @@ export const LEVEL_2_MODULES = [
     handle: 'stories.2',
     title: 'Stories 2',
     shortLabel: 'Stories 2',
-    subtitle: 'Locked • 11 Comic Stories',
-    icon: '🔒',
+    subtitle: 'Comic Studio • 11 Stories',
+    icon: '📚',
     previewImg: 'next_level_story_images/1.jpeg',
     previewBg: 'linear-gradient(135deg, #F3EFE4 0%, #E7F5EC 100%)',
     likes: 64,
-    locked: true,
-    description: '11 comic-book reading stories with Set A & Set B comprehension sets. Code required to unlock.'
+    // locked: true,
+    description: '11 comic-book reading stories with Set A & Set B comprehension sets.'
   },
   {
     id: 'present-simple-s',
