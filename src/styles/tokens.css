@@ -3537,24 +3537,21 @@ li {
   filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.28));
 }
 
-.soccer-defender__head {
-  width: clamp(12px, 1.8vw, 16px);
-  height: clamp(12px, 1.8vw, 16px);
-  border-radius: 50%;
-  background: #FCD5B5;
-  border: 2px solid #2A1D12;
-  margin-bottom: -2px;
+.soccer-pig-face {
+  font-size: clamp(1.55rem, 1.25rem + 1.5vw, 2.25rem);
+  line-height: 1;
+  margin-bottom: -6px;
   z-index: 2;
 }
 
 .soccer-defender__shirt {
-  width: clamp(24px, 3.6vw, 34px);
-  height: clamp(24px, 3.6vw, 34px);
-  border-radius: 10px 10px 8px 8px;
+  width: clamp(24px, 3.4vw, 32px);
+  height: clamp(18px, 2.4vw, 24px);
+  border-radius: 8px 8px 6px 6px;
   background: var(--jersey, #E5484D);
   border: 2px solid #FFFFFF;
   color: #FFFFFF;
-  font-size: clamp(0.68rem, 0.6rem + 0.35vw, 0.85rem);
+  font-size: clamp(0.64rem, 0.56rem + 0.3vw, 0.78rem);
   font-weight: 900;
   display: grid;
   place-items: center;

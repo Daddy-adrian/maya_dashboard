@@ -5,7 +5,7 @@ import DynamicIslandHUD from '../components/DynamicIslandHUD';
 import RoundCompleteSheet from '../components/RoundCompleteSheet';
 import { useEngagement } from '../context/EngagementContext';
 import { TAP_PROPS } from '../utils/motion';
-import { playCorrect, playNearMiss, playTap, playJackpot } from '../utils/sensory';
+import { playCorrect, playNearMiss, playTap, playJackpot, playPigPop } from '../utils/sensory';
 import { useGameMusic } from '../utils/useGameMusic';
 
 const ROUND_LENGTH = 12;
@@ -84,7 +84,6 @@ export default function DontDoesntSoccerGame({ onExit }) {
   const [goals, setGoals] = useState(0);
   const [combo, setCombo] = useState(0);
   const [mistakes, setMistakes] = useState(0);
-  const [blocks, setBlocks] = useState(0);
   const [banner, setBanner] = useState(null);
   const [gateFlash, setGateFlash] = useState(null); // { side: 'left'|'right', type: 'goal'|'miss' }
   const [flashText, setFlashText] = useState(null); // { type: 'goal'|'miss', label: string }
@@ -94,6 +93,7 @@ export default function DontDoesntSoccerGame({ onExit }) {
   const defendersRef = useRef(INITIAL_DEFENDERS.map((d) => ({ ...d })));
   const keysRef = useRef({ up: false, down: false, left: false, right: false });
   const pausedRef = useRef(false);
+  const lastBumpAtRef = useRef(0);
   const timerRef = useRef(null);
 
   // DOM refs for direct 60fps positioning
@@ -144,7 +144,6 @@ export default function DontDoesntSoccerGame({ onExit }) {
       setGoals(0);
       setCombo(0);
       setMistakes(0);
-      setBlocks(0);
       setBanner(null);
       setGateFlash(null);
       setFlashText(null);
@@ -222,26 +221,7 @@ export default function DontDoesntSoccerGame({ onExit }) {
     [awardXP, announce, maybeTriggerMysteryChest, resetBallCenter]
   );
 
-  // Handle defender block / tackle
-  const triggerDefenderBlock = useCallback(() => {
-    if (pausedRef.current) return;
-    pausedRef.current = true;
-    keysRef.current = { up: false, down: false, left: false, right: false };
-    setCombo(0);
-    setBlocks((b) => b + 1);
-    setFlashText({ type: 'miss', label: 'BLOCKED!' });
-    setBanner({ type: 'coach', text: 'Blocked by defender! Dodge around them!' });
-    playNearMiss();
-    announce('Blocked by defender!');
-
-    timerRef.current = setTimeout(() => {
-      setFlashText(null);
-      resetBallCenter();
-      pausedRef.current = false;
-    }, 620);
-  }, [announce, resetBallCenter]);
-
-  // 60fps Game Loop (moving defenders + 4-way player dribbling + collision)
+  // 60fps Game Loop (moving pig defenders + 4-way player dribbling + solid physical collision)
   useEffect(() => {
     if (isDone) return undefined;
     let rafId = null;
@@ -251,7 +231,7 @@ export default function DontDoesntSoccerGame({ onExit }) {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      // Always animate defenders gently so the field feels alive
+      // Always animate pig defenders smoothly
       for (const d of defendersRef.current) {
         d.x += d.vx * dt;
         d.y += d.vy * dt;
@@ -276,35 +256,43 @@ export default function DontDoesntSoccerGame({ onExit }) {
         let dx = (k.right ? 1 : 0) - (k.left ? 1 : 0);
         let dy = (k.down ? 1 : 0) - (k.up ? 1 : 0);
 
+        const b = ballPosRef.current;
         if (dx !== 0 || dy !== 0) {
           const len = Math.hypot(dx, dy);
           dx /= len;
           dy /= len;
-          const speedX = 44; // % per second horizontally
-          const speedY = 62; // % per second vertically (accounts for 16:9 aspect)
-          const b = ballPosRef.current;
+          const speedX = 44;
+          const speedY = 62;
           b.x = Math.max(6, Math.min(94, b.x + dx * speedX * dt));
           b.y = Math.max(11, Math.min(89, b.y + dy * speedY * dt));
           b.rot += (dx !== 0 ? dx : dy) * 340 * dt;
         }
 
-        const b = ballPosRef.current;
+        // Solid physical collision with pig defenders — push ball out without stopping or resetting
+        const minRadius = 7.4;
+        for (const d of defendersRef.current) {
+          const rx = (b.x - d.x) * 1.15;
+          const ry = (b.y - d.y) * 0.68;
+          const dist = Math.hypot(rx, ry);
+          if (dist < minRadius) {
+            const safeDist = dist || 0.001;
+            const nx = rx / safeDist;
+            const ny = ry / safeDist;
+            const push = minRadius - dist + 0.35;
+            b.x = Math.max(6, Math.min(94, b.x + (nx * push) / 1.15));
+            b.y = Math.max(11, Math.min(89, b.y + (ny * push) / 0.68));
+            if (now - lastBumpAtRef.current > 320) {
+              lastBumpAtRef.current = now;
+              playPigPop();
+            }
+          }
+        }
 
         // Check Goal Gates (Left: x <= 14 & y in [22, 78], Right: x >= 86 & y in [22, 78])
         if (b.x <= 14 && b.y >= 22 && b.y <= 78) {
           triggerGoalAttempt('left');
         } else if (b.x >= 86 && b.y >= 22 && b.y <= 78) {
           triggerGoalAttempt('right');
-        } else {
-          // Check collision with any defender (ellipse accounting for 16:9 pitch ratio)
-          for (const d of defendersRef.current) {
-            const distX = (b.x - d.x) * 1.15;
-            const distY = (b.y - d.y) * 0.68;
-            if (Math.hypot(distX, distY) < 6.2) {
-              triggerDefenderBlock();
-              break;
-            }
-          }
         }
       }
 
@@ -316,7 +304,7 @@ export default function DontDoesntSoccerGame({ onExit }) {
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [isDone, syncPositionsToDom, triggerGoalAttempt, triggerDefenderBlock]);
+  }, [isDone, syncPositionsToDom, triggerGoalAttempt]);
 
   // Keyboard 4-way controls (Arrow keys + WASD)
   useEffect(() => {
@@ -411,9 +399,9 @@ export default function DontDoesntSoccerGame({ onExit }) {
             <div className="soccer-scoreboard__meta tabular-nums">
               <span>Goal {idx + 1} / {queue.length}</span>
               <span className="soccer-scoreboard__hint">
-                Move with <strong>↑ ↓ ← →</strong> &amp; dodge defenders!
+                Move with <strong>↑ ↓ ← →</strong> &amp; dodge the pigs! 🐷
               </span>
-              <span>⚽ {goals} • 🛡️ {blocks}</span>
+              <span>⚽ Goals: {goals}</span>
             </div>
           </div>
         )}
@@ -439,18 +427,18 @@ export default function DontDoesntSoccerGame({ onExit }) {
             <span className="soccer-gate__label">don&apos;t</span>
           </div>
 
-          {/* 4 Patrolling Defenders */}
+          {/* 4 Patrolling Pig Defenders */}
           {INITIAL_DEFENDERS.map((d) => (
             <div
               key={d.id}
               ref={(el) => {
                 if (el) defenderElsRef.current[d.id] = el;
               }}
-              className="soccer-defender"
+              className="soccer-defender soccer-defender--pig"
               style={{ left: `${d.x}%`, top: `${d.y}%`, '--jersey': d.color }}
               aria-hidden="true"
             >
-              <span className="soccer-defender__head" />
+              <span className="soccer-pig-face">🐷</span>
               <span className="soccer-defender__shirt">{d.num}</span>
             </div>
           ))}
@@ -509,7 +497,7 @@ export default function DontDoesntSoccerGame({ onExit }) {
       {isDone && (
         <RoundCompleteSheet
           title={levelKey === 'pronouns' ? 'Level 1 Complete! ⚽' : 'Level 2 Complete! 🏆'}
-          subtitle={`Scored ${goals} goals • Wrong gates: ${mistakes} • Blocked: ${blocks}`}
+          subtitle={`Scored ${goals} goals • Wrong gates: ${mistakes}`}
           xpEarned={goals * 12}
           nextLabel={levelKey === 'pronouns' ? 'Play Level 2: Names' : 'Play Again'}
           dashboardLabel="Back to Dashboard"
