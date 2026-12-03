@@ -134,7 +134,7 @@ export default function DontDoesntSoccerGame({ onExit }) {
           lockRef.current = false;
           if (nextIdx >= queue.length) {
             playJackpot();
-            maybeTriggerMysteryChest(`Scored ${nextGoals} goals in Don't / Doesn't Soccer!`);
+            maybeTriggerMysteryChest(`Scored ${nextGoals} goals in Don't / Doesn't Goals!`);
           }
         }, 720);
       } else {
@@ -175,12 +175,20 @@ export default function DontDoesntSoccerGame({ onExit }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleShoot, isDone]);
 
-  const ballAnimate = {
-    idle: { x: '0%', y: '0%', rotate: 0, scale: 1 },
-    'goal-left': { x: '-360%', y: '-12%', rotate: -540, scale: 0.85 },
-    'goal-right': { x: '360%', y: '-12%', rotate: 540, scale: 0.85 },
-    'miss-left': { x: ['-260%', '-170%'], y: ['-35%', '8%'], rotate: -300, scale: 0.95 },
-    'miss-right': { x: ['260%', '170%'], y: ['-35%', '8%'], rotate: 300, scale: 0.95 }
+  const carrierAnimate = {
+    idle: { left: '50%', top: '50%', x: '-50%', y: '-50%', scale: 1 },
+    'goal-left': { left: '15%', top: '48%', x: '-50%', y: '-50%', scale: 0.92 },
+    'goal-right': { left: '85%', top: '48%', x: '-50%', y: '-50%', scale: 0.92 },
+    'miss-left': { left: ['24%', '34%'], top: ['34%', '52%'], x: '-50%', y: '-50%', scale: 0.96 },
+    'miss-right': { left: ['76%', '66%'], top: ['34%', '52%'], x: '-50%', y: '-50%', scale: 0.96 }
+  }[ballState];
+
+  const ballSpin = {
+    idle: { rotate: 0 },
+    'goal-left': { rotate: -540 },
+    'goal-right': { rotate: 540 },
+    'miss-left': { rotate: -300 },
+    'miss-right': { rotate: 300 }
   }[ballState];
 
   return (
@@ -219,18 +227,15 @@ export default function DontDoesntSoccerGame({ onExit }) {
           ))}
         </div>
 
-        {/* Scoreboard + Subject Prompt Above the Field */}
+        {/* Compact Scoreboard Strip */}
         {current && !isDone && (
-          <div className="soccer-scoreboard glass-light">
+          <div className="soccer-scoreboard soccer-scoreboard--compact glass-light">
             <div className="soccer-scoreboard__meta tabular-nums">
               <span>Kick {idx + 1} / {queue.length}</span>
+              <span className="soccer-scoreboard__hint">
+                <strong>← don&apos;t</strong> &nbsp;•&nbsp; <strong>doesn&apos;t →</strong>
+              </span>
               <span>⚽ Goals: {goals}</span>
-            </div>
-            <div className="soccer-subject-pill" aria-live="polite">
-              {current.subject}
-            </div>
-            <div className="soccer-scoreboard__hint">
-              Use <strong>← Left</strong> for <strong>don&apos;t</strong> or <strong>Right →</strong> for <strong>doesn&apos;t</strong>
             </div>
           </div>
         )}
@@ -258,21 +263,33 @@ export default function DontDoesntSoccerGame({ onExit }) {
             <span className="soccer-gate__label">don&apos;t</span>
           </button>
 
-          {/* Center Soccer Ball */}
-          <div className="soccer-ball-wrap" aria-hidden="true">
+          {/* Moving Subject Name + Soccer Ball Carrier */}
+          {current && !isDone && (
             <motion.div
-              className="soccer-ball"
-              animate={ballAnimate}
+              className="soccer-ball-carrier"
+              initial={false}
+              animate={carrierAnimate}
               transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
             >
-              ⚽
+              {flashText ? (
+                <div className={`soccer-flash soccer-flash--${flashText.type}`}>
+                  {flashText.label}
+                </div>
+              ) : (
+                <div className="soccer-ball-name" aria-live="polite">
+                  {current.subject}
+                </div>
+              )}
+              <motion.div
+                className="soccer-ball"
+                animate={ballSpin}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                aria-hidden="true"
+              >
+                ⚽
+              </motion.div>
             </motion.div>
-            {flashText && (
-              <div className={`soccer-flash soccer-flash--${flashText.type}`}>
-                {flashText.label}
-              </div>
-            )}
-          </div>
+          )}
 
           {/* Right Goal Gate — DOESN'T */}
           <button

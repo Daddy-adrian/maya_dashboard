@@ -151,9 +151,9 @@ export const LEVEL_2_MODULES = [
   },
   {
     id: 'dont-doesnt-soccer',
-    handle: 'soccer.dont.doesnt',
-    title: "Don't / Doesn't Soccer",
-    shortLabel: 'Soccer Goal',
+    handle: 'dont.doesnt.goals',
+    title: "Don't / Doesn't Goals",
+    shortLabel: "Don't / Doesn't Goals",
     subtitle: 'Soccer Pitch • 2 Levels',
     icon: '⚽',
     previewImg: 'pronoun/they.jpeg',

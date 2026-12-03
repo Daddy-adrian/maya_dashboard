@@ -3465,12 +3465,34 @@ li {
   box-shadow: 0 0 24px rgba(229, 72, 77, 0.55);
 }
 
-.soccer-ball-wrap {
-  position: relative;
-  z-index: 4;
-  display: grid;
-  place-items: center;
+.soccer-scoreboard--compact {
+  padding: 0.6rem 1.05rem;
+}
+
+.soccer-ball-carrier {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
   pointer-events: none;
+}
+
+.soccer-ball-name {
+  padding: 0.32rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid rgba(20, 56, 28, 0.18);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  font-size: clamp(1rem, 0.84rem + 0.9vw, 1.45rem);
+  font-weight: 900;
+  color: #1D1D1F;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
 }
 
 .soccer-ball {
@@ -3480,15 +3502,13 @@ li {
 }
 
 .soccer-flash {
-  position: absolute;
-  top: -36px;
-  padding: 0.25rem 0.85rem;
+  padding: 0.28rem 0.9rem;
   border-radius: 999px;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 900;
   letter-spacing: 0.05em;
   white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
 }
 
 .soccer-flash--goal {
