@@ -2844,6 +2844,98 @@ li {
   border-radius: 999px;
 }
 
+/* Stage 4: 3-Phase Interactive Verb Endings Teaching (-ies -> -es -> -s) */
+.ps-teach-banner {
+  border-radius: 20px;
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ps-teach-banner__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.ps-teach-step-pill {
+  padding: 0.24rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.ps-teach-step-pill--ies {
+  background: rgba(142, 92, 230, 0.14);
+  color: #5B21B6;
+}
+
+.ps-teach-step-pill--es {
+  background: rgba(230, 138, 0, 0.16);
+  color: #9A5B00;
+}
+
+.ps-teach-step-pill--s {
+  background: rgba(52, 199, 89, 0.16);
+  color: #18642C;
+}
+
+.ps-teach-rule-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(48, 42, 28, 0.09);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ps-teach-banner__prompt {
+  margin: 0;
+  font-size: clamp(0.95rem, 0.86rem + 0.45vw, 1.1rem);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ps-teach-card--changed {
+  border-color: #24A148 !important;
+  background: rgba(235, 251, 240, 0.96) !important;
+  box-shadow: 0 0 0 2px rgba(52, 199, 89, 0.18), 0 6px 16px rgba(46, 184, 100, 0.14) !important;
+  cursor: default;
+}
+
+.ps-teach-suffix {
+  color: #1E8E3E;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+
+.ps-teach-transform-sub {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #18642C;
+  background: rgba(52, 199, 89, 0.14);
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+}
+
+.ps-teach-next-bar {
+  border-radius: 20px;
+  padding: 0.85rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 /* ==========================================================================
    Vocabulary Two-Stage Mini-Game (Pack Selector, Stage 1 Match, Stage 2 Fill)
    ========================================================================== */

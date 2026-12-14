@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Check, RotateCcw, Lightbulb } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, RotateCcw, Lightbulb } from 'lucide-react';
 import DynamicIslandHUD from '../components/DynamicIslandHUD';
 import RoundCompleteSheet from '../components/RoundCompleteSheet';
 import { useEngagement } from '../context/EngagementContext';
@@ -31,7 +31,7 @@ const STAGES = [
   {
     id: 'stage_4_verbs_suffix_rules',
     title: 'Verb Endings (-s / -es / -ies)',
-    subtitle: 'Match base verbs to their 3rd-person ending',
+    subtitle: 'Learn -ies, -es, and -s step by step by tapping & transforming verbs',
     icon: '✨'
   },
   {
@@ -157,29 +157,70 @@ function buildStageSession(stageId) {
 
   if (stageId === 'stage_4_verbs_suffix_rules') {
     const pool = gameData.stage_4_verbs_suffix_rules.items;
-    const byS = shuffle(pool.filter((v) => v.suffix === 's')).slice(0, 2);
-    const byEs = shuffle(pool.filter((v) => v.suffix === 'es')).slice(0, 2);
-    const byIes = shuffle(pool.filter((v) => v.suffix === 'ies')).slice(0, 2);
-    const items = shuffle([...byS, ...byEs, ...byIes]);
-    const cards = [];
-    items.forEach((item, i) => {
-      cards.push({
-        id: `s4-l-${i}-${item.verb}`,
-        side: 'left',
-        tag: 'Verb',
-        label: item.verb,
-        expected: item.suffix,
-        meta: item
-      });
-      cards.push({
-        id: `s4-r-${i}-${item.suffix}`,
-        side: 'right',
-        tag: 'Ending',
-        label: `-${item.suffix}`,
-        value: item.suffix
-      });
+    const allIes = pool.filter((v) => v.suffix === 'ies');
+    const allEs = pool.filter((v) => v.suffix === 'es');
+    // Exclude vowel+y verbs (play, buy, pay, stay, enjoy) from the core teaching rounds so the y -> ies rule stays crystal clear
+    const cleanS = pool.filter((v) => v.suffix === 's' && !v.verb.endsWith('y'));
+
+    const buildPhase = ({ suffix, title, prompt, ruleEn, ruleHe, wrongHint, nextLabel, targets, distractors }) => ({
+      suffix,
+      title,
+      prompt,
+      ruleEn,
+      ruleHe,
+      wrongHint,
+      nextLabel,
+      targetCount: targets.length,
+      cards: shuffle(
+        [...targets, ...distractors].map((item, idx) => ({
+          id: `teach-${suffix}-${idx}-${item.verb}`,
+          verb: item.verb,
+          inflected: item.inflected,
+          suffix: item.suffix,
+          isTarget: item.suffix === suffix
+        }))
+      )
     });
-    return { mode: 'grid-pairs', totalPairs: items.length, cards: shuffle(cards) };
+
+    const phaseIes = buildPhase({
+      suffix: 'ies',
+      title: 'Step 1 of 3 • Learn -ies',
+      prompt: 'Tap all verbs ending with y to change them to -ies!',
+      ruleEn: 'y → ies',
+      ruleHe: 'מילה שמסתיימת ב-y הופכת ל-ies',
+      wrongHint: 'y → ies • Tap only words ending with y!',
+      nextLabel: 'Next: Learn -es',
+      targets: shuffle(allIes).slice(0, 6),
+      distractors: [...shuffle(allEs).slice(0, 3), ...shuffle(cleanS).slice(0, 3)]
+    });
+
+    const phaseEs = buildPhase({
+      suffix: 'es',
+      title: 'Step 2 of 3 • Learn -es',
+      prompt: 'Tap all verbs that take -es (ch, sh, s, x, o)!',
+      ruleEn: 'h / s / x / o → es',
+      ruleHe: 'מילה עם h (או s / x / o) מקבלת es',
+      wrongHint: 'h / s / x / o → es • Tap only -es verbs!',
+      nextLabel: 'Next: Learn -s',
+      targets: shuffle(allEs).slice(0, 6),
+      distractors: [...shuffle(allIes).slice(0, 3), ...shuffle(cleanS).slice(0, 3)]
+    });
+
+    const phaseS = buildPhase({
+      suffix: 's',
+      title: 'Step 3 of 3 • Learn -s',
+      prompt: 'Tap all regular verbs that take -s (no y, no h / s / x / o)!',
+      ruleEn: 'no y / no h → s',
+      ruleHe: 'אין y ואין h → מוסיפים s',
+      wrongHint: 'no y / no h → s • Tap only regular -s verbs!',
+      nextLabel: 'Finish Stage',
+      targets: shuffle(cleanS).slice(0, 6),
+      distractors: [...shuffle(allIes).slice(0, 3), ...shuffle(allEs).slice(0, 3)]
+    });
+
+    const phases = [phaseIes, phaseEs, phaseS];
+    const totalTargets = phases.reduce((sum, p) => sum + p.targetCount, 0);
+    return { mode: 'teach-endings', totalPairs: totalTargets, phases };
   }
 
   if (stageId === 'stage_5_pronouns_with_verbs') {
@@ -246,6 +287,11 @@ export default function PresentSimpleGame({ onExit }) {
   const [stageDone, setStageDone] = useState(false);
   const [showClue, setShowClue] = useState(false);
 
+  // Stage 4 teach-endings state
+  const [teachPhaseIdx, setTeachPhaseIdx] = useState(0);
+  const [transformedIds, setTransformedIds] = useState([]);
+  const [wrongTeachId, setWrongTeachId] = useState(null);
+
   const pickedRef = useRef([]);
   const statusRef = useRef('idle');
   const timerRef = useRef(null);
@@ -266,6 +312,9 @@ export default function PresentSimpleGame({ onExit }) {
     setClearedIds([]);
     setPairsMatched(0);
     setRoundIdx(0);
+    setTeachPhaseIdx(0);
+    setTransformedIds([]);
+    setWrongTeachId(null);
     setPickedCards([]);
     setEvalState('idle');
     setFeedbackMsg('');
@@ -325,6 +374,60 @@ export default function PresentSimpleGame({ onExit }) {
     return leftCard.meta.gets_s
       ? `${leftCard.label} (${leftCard.meta.implied_pronoun}) → y - ies  •  h - es  •  no y / no h - s`
       : `${leftCard.label} (${leftCard.meta.implied_pronoun}) → no s`;
+  }
+
+  function handleTeachCardClick(card) {
+    if (!session || session.mode !== 'teach-endings' || stageDone) return;
+    const phase = session.phases[teachPhaseIdx];
+    if (!phase || transformedIds.includes(card.id)) return;
+
+    if (card.isTarget) {
+      setTransformedIds((prev) => (prev.includes(card.id) ? prev : [...prev, card.id]));
+      setPairsMatched((m) => m + 1);
+      setCombo((c) => {
+        const nextCombo = c + 1;
+        setBanner(nextCombo >= 3 ? { type: 'fire', text: '🔥 ON FIRE! Keep transforming!' } : null);
+        playCorrect(nextCombo);
+        return nextCombo;
+      });
+      setWrongTeachId(null);
+      setEvalState('correct');
+      setFeedbackMsg(`${card.verb} → ${card.inflected} ✓`);
+      awardXP(10, 2);
+      announce(`${card.verb} becomes ${card.inflected}`);
+    } else {
+      setCombo(0);
+      setMistakes((m) => m + 1);
+      setWrongTeachId(card.id);
+      setEvalState('wrong');
+      setFeedbackMsg(phase.wrongHint);
+      setBanner({ type: 'coach', text: phase.wrongHint });
+      playNearMiss();
+      announce(phase.wrongHint);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => {
+        setWrongTeachId(null);
+        setEvalState('idle');
+      }, 650);
+    }
+  }
+
+  function handleNextTeachPhase() {
+    if (!session || session.mode !== 'teach-endings') return;
+    playTap();
+    const nextIdx = teachPhaseIdx + 1;
+    if (nextIdx >= session.phases.length) {
+      setCompletedStages((prev) => ({ ...prev, [activeStageId]: true }));
+      setStageDone(true);
+      maybeTriggerMysteryChest(false);
+    } else {
+      setTeachPhaseIdx(nextIdx);
+      setTransformedIds([]);
+      setWrongTeachId(null);
+      setEvalState('idle');
+      setFeedbackMsg('');
+      setBanner(null);
+    }
   }
 
   function handleCardClick(card) {
@@ -486,13 +589,32 @@ export default function PresentSimpleGame({ onExit }) {
     );
   }
 
-  // Active Stage — Mixed Card Search Grid
+  // Active Stage — Teaching Mode (Stage 4) OR Mixed Card Search Grid (Stages 1-3, 5-6)
   const totalCount = session.totalPairs;
   const progress = totalCount > 0 ? pairsMatched / totalCount : 0;
-  const gridCards =
-    session.mode === 'grid-pairs'
+  const isTeachMode = session.mode === 'teach-endings';
+  const activeTeachPhase = isTeachMode ? session.phases[teachPhaseIdx] : null;
+  const teachPhaseComplete =
+    isTeachMode && activeTeachPhase && transformedIds.length >= activeTeachPhase.targetCount;
+  const gridCards = isTeachMode
+    ? activeTeachPhase?.cards || []
+    : session.mode === 'grid-pairs'
       ? session.cards
       : session.rounds[roundIdx]?.cards || [];
+
+  const renderHighlightedInflected = (card) => {
+    const suffix = card.suffix;
+    if (card.inflected.endsWith(suffix)) {
+      const stem = card.inflected.slice(0, card.inflected.length - suffix.length);
+      return (
+        <>
+          <span>{stem}</span>
+          <span className="ps-teach-suffix">{suffix}</span>
+        </>
+      );
+    }
+    return card.inflected;
+  };
 
   const hasSuffixClues =
     activeStageId === 'stage_4_verbs_suffix_rules' ||
@@ -520,7 +642,9 @@ export default function PresentSimpleGame({ onExit }) {
               {activeStageMeta?.icon} {activeStageMeta?.title}
             </h2>
             <div className="tabular-nums" style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
-              {pairsMatched} / {totalCount} pairs found
+              {isTeachMode && activeTeachPhase
+                ? `${activeTeachPhase.title} • ${transformedIds.length} / ${activeTeachPhase.targetCount} changed`
+                : `${pairsMatched} / ${totalCount} pairs found`}
             </div>
           </div>
           <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
@@ -569,6 +693,22 @@ export default function PresentSimpleGame({ onExit }) {
           </div>
         )}
 
+        {/* Stage 4: 3-Phase Interactive Teaching Banner (-ies -> -es -> -s) */}
+        {isTeachMode && activeTeachPhase && (
+          <div className="ps-teach-banner glass-light">
+            <div className="ps-teach-banner__top">
+              <span className={`ps-teach-step-pill ps-teach-step-pill--${activeTeachPhase.suffix}`}>
+                {activeTeachPhase.title}
+              </span>
+              <span className="ps-teach-rule-chip">
+                <strong>{activeTeachPhase.ruleEn}</strong>
+                <span dir="rtl">{activeTeachPhase.ruleHe}</span>
+              </span>
+            </div>
+            <p className="ps-teach-banner__prompt">{activeTeachPhase.prompt}</p>
+          </div>
+        )}
+
         {/* Live Pair Feedback Bar */}
         <div
           className={`ps-feedback-bar ${
@@ -580,48 +720,116 @@ export default function PresentSimpleGame({ onExit }) {
           }`}
           role="status"
         >
-          {feedbackMsg || 'Tap 2 matching cards from the grid'}
+          {feedbackMsg ||
+            (isTeachMode && activeTeachPhase
+              ? `Tap all ${activeTeachPhase.targetCount} words that take -${activeTeachPhase.suffix}`
+              : 'Tap 2 matching cards from the grid')}
         </div>
 
-        {/* Mixed Search Card Grid */}
-        <div
-          className={`ps-search-grid ${session.mode === 'grid-rounds' ? 'ps-search-grid--five' : ''}`}
-          role="region"
-          aria-label="Matching Cards Grid"
-        >
-          {gridCards.map((card) => {
-            const isCleared = clearedIds.includes(card.id);
-            const isPicked = pickedCards.some((c) => c.id === card.id);
-            const isCorrect = isPicked && evalState === 'correct';
-            const isWrong = isPicked && evalState === 'wrong';
+        {/* Stage 4 Teach Grid OR Matching Search Card Grid */}
+        {isTeachMode && activeTeachPhase ? (
+          <>
+            <div className="ps-search-grid" role="region" aria-label="Verb Transformation Grid">
+              {gridCards.map((card) => {
+                const isChanged = transformedIds.includes(card.id);
+                const isWrong = wrongTeachId === card.id;
+                return (
+                  <motion.button
+                    key={card.id}
+                    type="button"
+                    disabled={isChanged}
+                    animate={
+                      isWrong
+                        ? { x: [-6, 6, -5, 5, 0] }
+                        : isChanged
+                          ? { scale: [1, 1.08, 1] }
+                          : { x: 0, scale: 1 }
+                    }
+                    transition={{ duration: 0.28 }}
+                    whileTap={!isChanged ? { scale: 0.96 } : undefined}
+                    className={`ps-grid-card ps-teach-card ${
+                      isChanged ? 'ps-teach-card--changed' : 'ps-grid-card--left'
+                    } ${isWrong ? 'ps-grid-card--wrong' : ''}`}
+                    onClick={() => handleTeachCardClick(card)}
+                    aria-pressed={isChanged}
+                  >
+                    <span
+                      className={`ps-grid-card__tag ${
+                        isChanged ? 'ps-grid-card__tag--right' : 'ps-grid-card__tag--left'
+                      }`}
+                    >
+                      {isChanged ? `+ -${card.suffix} ✓` : 'Verb'}
+                    </span>
+                    <span className="ps-grid-card__main">
+                      {isChanged ? renderHighlightedInflected(card) : card.verb}
+                    </span>
+                    {isChanged && (
+                      <span className="ps-teach-transform-sub">
+                        {card.verb} → {card.inflected}
+                      </span>
+                    )}
+                  </motion.button>
+                );
+              })}
+            </div>
 
-            if (isCleared) {
-              return <div key={card.id} className="ps-grid-cleared" aria-hidden="true" />;
-            }
+            {teachPhaseComplete && (
+              <div className="ps-teach-next-bar glass-light">
+                <div style={{ fontWeight: 800, color: '#18642C', fontSize: '0.98rem' }}>
+                  🎉 Great job! All -{activeTeachPhase.suffix} verbs transformed!
+                </div>
+                <motion.button
+                  type="button"
+                  className="btn-tactile btn-green"
+                  {...TAP_PROPS}
+                  onClick={handleNextTeachPhase}
+                >
+                  <span>{activeTeachPhase.nextLabel}</span>
+                  <ArrowRight size={18} strokeWidth={2.4} />
+                </motion.button>
+              </div>
+            )}
+          </>
+        ) : (
+          <div
+            className={`ps-search-grid ${session.mode === 'grid-rounds' ? 'ps-search-grid--five' : ''}`}
+            role="region"
+            aria-label="Matching Cards Grid"
+          >
+            {gridCards.map((card) => {
+              const isCleared = clearedIds.includes(card.id);
+              const isPicked = pickedCards.some((c) => c.id === card.id);
+              const isCorrect = isPicked && evalState === 'correct';
+              const isWrong = isPicked && evalState === 'wrong';
 
-            return (
-              <motion.button
-                key={card.id}
-                type="button"
-                disabled={evalState !== 'idle'}
-                animate={isWrong ? { x: [-6, 6, -5, 5, 0] } : isCorrect ? { scale: [1, 1.05, 1] } : { x: 0, scale: 1 }}
-                transition={{ duration: 0.28 }}
-                whileTap={evalState === 'idle' ? { scale: 0.96 } : undefined}
-                className={`ps-grid-card ${card.side === 'left' ? 'ps-grid-card--left' : 'ps-grid-card--right'} ${
-                  isPicked ? 'ps-grid-card--selected' : ''
-                } ${isCorrect ? 'ps-grid-card--correct' : ''} ${isWrong ? 'ps-grid-card--wrong' : ''}`}
-                onClick={() => handleCardClick(card)}
-                aria-pressed={isPicked}
-              >
-                <span className={`ps-grid-card__tag ${card.side === 'left' ? 'ps-grid-card__tag--left' : 'ps-grid-card__tag--right'}`}>
-                  {card.tag}
-                </span>
-                <span className="ps-grid-card__main">{card.label}</span>
-                {card.sublabel && <span className="ps-card__sub">{card.sublabel}</span>}
-              </motion.button>
-            );
-          })}
-        </div>
+              if (isCleared) {
+                return <div key={card.id} className="ps-grid-cleared" aria-hidden="true" />;
+              }
+
+              return (
+                <motion.button
+                  key={card.id}
+                  type="button"
+                  disabled={evalState !== 'idle'}
+                  animate={isWrong ? { x: [-6, 6, -5, 5, 0] } : isCorrect ? { scale: [1, 1.05, 1] } : { x: 0, scale: 1 }}
+                  transition={{ duration: 0.28 }}
+                  whileTap={evalState === 'idle' ? { scale: 0.96 } : undefined}
+                  className={`ps-grid-card ${card.side === 'left' ? 'ps-grid-card--left' : 'ps-grid-card--right'} ${
+                    isPicked ? 'ps-grid-card--selected' : ''
+                  } ${isCorrect ? 'ps-grid-card--correct' : ''} ${isWrong ? 'ps-grid-card--wrong' : ''}`}
+                  onClick={() => handleCardClick(card)}
+                  aria-pressed={isPicked}
+                >
+                  <span className={`ps-grid-card__tag ${card.side === 'left' ? 'ps-grid-card__tag--left' : 'ps-grid-card__tag--right'}`}>
+                    {card.tag}
+                  </span>
+                  <span className="ps-grid-card__main">{card.label}</span>
+                  {card.sublabel && <span className="ps-card__sub">{card.sublabel}</span>}
+                </motion.button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       <AnimatePresence>
