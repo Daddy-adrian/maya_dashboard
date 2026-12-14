@@ -2969,6 +2969,12 @@ li {
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
+.ps-spotlight-card--red {
+  border-color: #E5484D;
+  background: rgba(255, 243, 243, 0.98);
+  box-shadow: 0 24px 60px rgba(229, 72, 77, 0.22);
+}
+
 .ps-spotlight-card--after {
   border-color: #24A148;
   background: rgba(238, 252, 242, 0.98);
@@ -2997,6 +3003,11 @@ li {
   text-decoration: underline;
   text-decoration-thickness: 4px;
   text-underline-offset: 4px;
+  transition: color 0.35s ease;
+}
+
+.ps-spotlight-ending--red {
+  color: #E5484D;
 }
 
 .ps-spotlight-caption {

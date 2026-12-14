@@ -330,23 +330,26 @@ export default function PresentSimpleGame({ onExit }) {
   const [teachPhaseIdx, setTeachPhaseIdx] = useState(0);
   const [transformedIds, setTransformedIds] = useState([]);
   const [wrongTeachId, setWrongTeachId] = useState(null);
-  // Center spotlight animation: { card, phase: 'before' | 'after' } | null
+  // Center spotlight animation: { card, phase: 'blue' | 'red' | 'green' } | null
   const [spotlight, setSpotlight] = useState(null);
 
   const pickedRef = useRef([]);
   const statusRef = useRef('idle');
   const timerRef = useRef(null);
+  const spotlightRedTimerRef = useRef(null);
   const spotlightTimerRef = useRef(null);
 
   useEffect(() => {
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
+      if (spotlightRedTimerRef.current) clearTimeout(spotlightRedTimerRef.current);
       if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
     };
   }, []);
 
   function startStage(stageId) {
     if (timerRef.current) clearTimeout(timerRef.current);
+    if (spotlightRedTimerRef.current) clearTimeout(spotlightRedTimerRef.current);
     if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
     playTap();
     pickedRef.current = [];
@@ -372,6 +375,7 @@ export default function PresentSimpleGame({ onExit }) {
 
   function backToStageMenu() {
     if (timerRef.current) clearTimeout(timerRef.current);
+    if (spotlightRedTimerRef.current) clearTimeout(spotlightRedTimerRef.current);
     if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
     playTap();
     pickedRef.current = [];
@@ -433,15 +437,21 @@ export default function PresentSimpleGame({ onExit }) {
       setWrongTeachId(null);
       setEvalState('idle');
       setFeedbackMsg(`Watch: ${card.verb} ...`);
-      // 1) Pop unchanged word into the center
-      setSpotlight({ card, phase: 'before', ruleEn: phase.ruleEn, highlightEndings: phase.highlightEndings });
+      // 1) Pop unchanged word into the center (ending highlighted BLUE)
+      setSpotlight({ card, phase: 'blue', ruleEn: phase.ruleEn, highlightEndings: phase.highlightEndings });
 
       if (timerRef.current) clearTimeout(timerRef.current);
+      if (spotlightRedTimerRef.current) clearTimeout(spotlightRedTimerRef.current);
       if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
 
-      // 2) Wait 1 full second, then transform in center so user sees the change clearly
+      // 2) At 0.45s, ending shifts from BLUE -> RED
+      spotlightRedTimerRef.current = setTimeout(() => {
+        setSpotlight((prev) => (prev ? { ...prev, phase: 'red' } : null));
+      }, 450);
+
+      // 3) At 1.0s, transform in center -> GREEN new ending
       timerRef.current = setTimeout(() => {
-        setSpotlight((prev) => (prev ? { ...prev, phase: 'after' } : null));
+        setSpotlight((prev) => (prev ? { ...prev, phase: 'green' } : null));
         setCombo((c) => {
           const nextCombo = c + 1;
           setBanner(nextCombo >= 3 ? { type: 'fire', text: '🔥 ON FIRE! Keep transforming!' } : null);
@@ -453,7 +463,7 @@ export default function PresentSimpleGame({ onExit }) {
         awardXP(10, 2);
         announce(`${card.verb} becomes ${card.inflected}`);
 
-        // 3) Pause briefly on the transformed word, then return it to its place in the grid
+        // 4) Pause briefly on the green transformed word, then return to its place in the grid
         spotlightTimerRef.current = setTimeout(() => {
           setTransformedIds((prev) => (prev.includes(card.id) ? prev : [...prev, card.id]));
           setPairsMatched((m) => m + 1);
@@ -669,19 +679,29 @@ export default function PresentSimpleGame({ onExit }) {
       ? session.cards
       : session.rounds[roundIdx]?.cards || [];
 
-  const renderHighlightedBase = (verb, highlightEndings = []) => {
+  const renderHighlightedBase = (verb, highlightEndings = [], phase = 'blue') => {
+    const endingClass =
+      phase === 'red' ? 'ps-spotlight-ending ps-spotlight-ending--red' : 'ps-spotlight-ending';
     for (const end of highlightEndings) {
       if (verb.endsWith(end)) {
         const stem = verb.slice(0, verb.length - end.length);
         return (
           <>
             <span>{stem}</span>
-            <span className="ps-spotlight-ending">{end}</span>
+            <span className={endingClass}>{end}</span>
           </>
         );
       }
     }
-    return verb;
+    // For Step 5 (-s regular verbs), highlight the final letter blue -> red before adding green -s
+    const stem = verb.slice(0, -1);
+    const lastChar = verb.slice(-1);
+    return (
+      <>
+        <span>{stem}</span>
+        <span className={endingClass}>{lastChar}</span>
+      </>
+    );
   };
 
   const renderHighlightedInflected = (card) => {
@@ -928,11 +948,15 @@ export default function PresentSimpleGame({ onExit }) {
           >
             <motion.div
               className={`ps-spotlight-card glass-light ${
-                spotlight.phase === 'after' ? 'ps-spotlight-card--after' : ''
+                spotlight.phase === 'red'
+                  ? 'ps-spotlight-card--red'
+                  : spotlight.phase === 'green'
+                    ? 'ps-spotlight-card--after'
+                    : ''
               }`}
               initial={{ scale: 0.65, opacity: 0 }}
               animate={{
-                scale: spotlight.phase === 'after' ? [1, 1.09, 1] : 1,
+                scale: spotlight.phase === 'green' ? [1, 1.09, 1] : 1,
                 opacity: 1
               }}
               exit={{ scale: 0.65, opacity: 0 }}
@@ -942,12 +966,12 @@ export default function PresentSimpleGame({ onExit }) {
             >
               <span className="ps-spotlight-rule">{spotlight.ruleEn}</span>
               <div className="ps-spotlight-word">
-                {spotlight.phase === 'before'
-                  ? renderHighlightedBase(spotlight.card.verb, spotlight.highlightEndings)
+                {spotlight.phase !== 'green'
+                  ? renderHighlightedBase(spotlight.card.verb, spotlight.highlightEndings, spotlight.phase)
                   : renderHighlightedInflected(spotlight.card)}
               </div>
               <div className="ps-spotlight-caption">
-                {spotlight.phase === 'before'
+                {spotlight.phase !== 'green'
                   ? `Base verb: ${spotlight.card.verb}`
                   : `${spotlight.card.verb} → ${spotlight.card.inflected} ✓`}
               </div>
