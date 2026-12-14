@@ -165,13 +165,13 @@ function buildStageSession(stageId) {
     // Exclude vowel+y verbs (play, buy, pay, stay, enjoy) from core teaching rounds so the y -> ies rule stays crystal clear
     const cleanS = pool.filter((v) => v.suffix === 's' && !v.verb.endsWith('y'));
 
-    const buildPhase = ({ key, suffix, title, prompt, ruleEn, ruleHe, wrongHint, nextLabel, highlightEndings, targets, distractors }) => ({
+    const buildPhase = ({ key, suffix, title, ruleFrom, ruleTo, ruleEn, wrongHint, nextLabel, highlightEndings, targets, distractors }) => ({
       key,
       suffix,
       title,
-      prompt,
+      ruleFrom,
+      ruleTo,
       ruleEn,
-      ruleHe,
       wrongHint,
       nextLabel,
       highlightEndings,
@@ -190,12 +190,12 @@ function buildStageSession(stageId) {
     const phaseIes = buildPhase({
       key: 'ies',
       suffix: 'ies',
-      title: 'Step 1 of 5 • Learn -ies (y)',
-      prompt: 'Tap all verbs ending with y to change them to -ies!',
+      title: 'Step 1 of 5',
+      ruleFrom: 'y',
+      ruleTo: 'ies',
       ruleEn: 'y → ies',
-      ruleHe: 'מילה שמסתיימת ב-y הופכת ל-ies',
-      wrongHint: 'y → ies • Tap only words ending with y!',
-      nextLabel: 'Next: Learn -es (ch / sh)',
+      wrongHint: 'y → ies',
+      nextLabel: 'Next: ch / sh → es',
       highlightEndings: ['y'],
       targets: shuffle(allIes).slice(0, 6),
       distractors: [...shuffle(allEs).slice(0, 3), ...shuffle(cleanS).slice(0, 3)]
@@ -204,12 +204,12 @@ function buildStageSession(stageId) {
     const phaseEsChSh = buildPhase({
       key: 'es-ch-sh',
       suffix: 'es',
-      title: 'Step 2 of 5 • Learn -es (ch / sh)',
-      prompt: 'Tap all verbs ending with ch or sh to add -es!',
+      title: 'Step 2 of 5',
+      ruleFrom: 'ch / sh',
+      ruleTo: 'es',
       ruleEn: 'ch / sh → es',
-      ruleHe: 'מילה שמסתיימת ב-ch או sh מקבלת es',
-      wrongHint: 'ch / sh → es • Tap only words ending with ch or sh!',
-      nextLabel: 'Next: Learn -es (s / x)',
+      wrongHint: 'ch / sh → es',
+      nextLabel: 'Next: s / x → es',
       highlightEndings: ['ch', 'sh'],
       targets: shuffle(esChSh),
       distractors: [...shuffle(allIes).slice(0, 3), ...shuffle(cleanS).slice(0, 3)]
@@ -218,12 +218,12 @@ function buildStageSession(stageId) {
     const phaseEsSX = buildPhase({
       key: 'es-s-x',
       suffix: 'es',
-      title: 'Step 3 of 5 • Learn -es (s / x)',
-      prompt: 'Tap all verbs ending with s or x to add -es!',
+      title: 'Step 3 of 5',
+      ruleFrom: 's / x',
+      ruleTo: 'es',
       ruleEn: 's / x → es',
-      ruleHe: 'מילה שמסתיימת ב-s או x מקבלת es',
-      wrongHint: 's / x → es • Tap only words ending with s or x!',
-      nextLabel: 'Next: Learn -es (o)',
+      wrongHint: 's / x → es',
+      nextLabel: 'Next: o → es',
       highlightEndings: ['ss', 's', 'x'],
       targets: shuffle(esSX),
       distractors: [...shuffle(allIes).slice(0, 3), ...shuffle(cleanS).slice(0, 5)]
@@ -232,12 +232,12 @@ function buildStageSession(stageId) {
     const phaseEsO = buildPhase({
       key: 'es-o',
       suffix: 'es',
-      title: 'Step 4 of 5 • Learn -es (o)',
-      prompt: 'Tap all verbs ending with o to add -es!',
+      title: 'Step 4 of 5',
+      ruleFrom: 'o',
+      ruleTo: 'es',
       ruleEn: 'o → es',
-      ruleHe: 'מילה שמסתיימת ב-o מקבלת es',
-      wrongHint: 'o → es • Tap only words ending with o!',
-      nextLabel: 'Next: Learn -s',
+      wrongHint: 'o → es',
+      nextLabel: 'Next: + s',
       highlightEndings: ['o'],
       targets: shuffle(esO),
       distractors: [...shuffle(allIes).slice(0, 3), ...shuffle(cleanS).slice(0, 3)]
@@ -246,11 +246,11 @@ function buildStageSession(stageId) {
     const phaseS = buildPhase({
       key: 's',
       suffix: 's',
-      title: 'Step 5 of 5 • Learn -s',
-      prompt: 'Tap all regular verbs that take -s (no y, ch, sh, s, x, o)!',
+      title: 'Step 5 of 5',
+      ruleFrom: 'other',
+      ruleTo: 's',
       ruleEn: 'other → s',
-      ruleHe: 'אין y ואין ch/sh/s/x/o → מוסיפים s',
-      wrongHint: 'no y / no h, s, x, o → s • Tap only regular -s verbs!',
+      wrongHint: 'no y / no h, s, x, o → s',
       nextLabel: 'Finish Stage',
       highlightEndings: [],
       targets: shuffle(cleanS).slice(0, 6),
@@ -370,7 +370,7 @@ export default function PresentSimpleGame({ onExit }) {
     setMistakes(0);
     setBanner(null);
     setStageDone(false);
-    setShowClue(stageId === 'stage_4_verbs_suffix_rules');
+    setShowClue(false);
   }
 
   function backToStageMenu() {
@@ -795,38 +795,27 @@ export default function PresentSimpleGame({ onExit }) {
           </div>
         )}
 
-        {/* Stage 4: 3-Phase Interactive Teaching Banner (-ies -> -es -> -s) */}
-        {isTeachMode && activeTeachPhase && (
-          <div className="ps-teach-banner glass-light">
-            <div className="ps-teach-banner__top">
-              <span className={`ps-teach-step-pill ps-teach-step-pill--${activeTeachPhase.suffix}`}>
-                {activeTeachPhase.title}
-              </span>
-              <span className="ps-teach-rule-chip">
-                <strong>{activeTeachPhase.ruleEn}</strong>
-                <span dir="rtl">{activeTeachPhase.ruleHe}</span>
-              </span>
-            </div>
-            <p className="ps-teach-banner__prompt">{activeTeachPhase.prompt}</p>
+        {/* Stage 4: Clean Single Focus Rule Hero (y -> ies, ch / sh -> es, etc.) */}
+        {isTeachMode && activeTeachPhase ? (
+          <div className="ps-teach-hero glass-light" role="status">
+            <span className="ps-teach-hero__from">{activeTeachPhase.ruleFrom}</span>
+            <span className="ps-teach-hero__arrow" aria-hidden="true">→</span>
+            <span className="ps-teach-hero__to">{activeTeachPhase.ruleTo}</span>
+          </div>
+        ) : (
+          <div
+            className={`ps-feedback-bar ${
+              evalState === 'correct'
+                ? 'ps-feedback-bar--correct'
+                : evalState === 'wrong'
+                  ? 'ps-feedback-bar--wrong'
+                  : ''
+            }`}
+            role="status"
+          >
+            {feedbackMsg || 'Tap 2 matching cards from the grid'}
           </div>
         )}
-
-        {/* Live Pair Feedback Bar */}
-        <div
-          className={`ps-feedback-bar ${
-            evalState === 'correct'
-              ? 'ps-feedback-bar--correct'
-              : evalState === 'wrong'
-                ? 'ps-feedback-bar--wrong'
-                : ''
-          }`}
-          role="status"
-        >
-          {feedbackMsg ||
-            (isTeachMode && activeTeachPhase
-              ? `Tap all ${activeTeachPhase.targetCount} words that take -${activeTeachPhase.suffix}`
-              : 'Tap 2 matching cards from the grid')}
-        </div>
 
         {/* Stage 4 Teach Grid OR Matching Search Card Grid */}
         {isTeachMode && activeTeachPhase ? (

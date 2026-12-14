@@ -2844,63 +2844,33 @@ li {
   border-radius: 999px;
 }
 
-/* Stage 4: 3-Phase Interactive Verb Endings Teaching (-ies -> -es -> -s) */
-.ps-teach-banner {
-  border-radius: 20px;
-  padding: 0.85rem 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.ps-teach-banner__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-
-.ps-teach-step-pill {
-  padding: 0.24rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 800;
-}
-
-.ps-teach-step-pill--ies {
-  background: rgba(142, 92, 230, 0.14);
-  color: #5B21B6;
-}
-
-.ps-teach-step-pill--es {
-  background: rgba(230, 138, 0, 0.16);
-  color: #9A5B00;
-}
-
-.ps-teach-step-pill--s {
-  background: rgba(52, 199, 89, 0.16);
-  color: #18642C;
-}
-
-.ps-teach-rule-chip {
+/* Stage 4: Clean Single Focus Rule Hero (y -> ies, ch / sh -> es, etc.) */
+.ps-teach-hero {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.75rem 2rem;
+  border-radius: 22px;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.22rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(48, 42, 28, 0.09);
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  justify-content: center;
+  gap: 0.85rem;
+  font-size: clamp(1.85rem, 1.4rem + 2.2vw, 2.75rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
-.ps-teach-banner__prompt {
-  margin: 0;
-  font-size: clamp(0.95rem, 0.86rem + 0.45vw, 1.1rem);
-  font-weight: 800;
-  color: var(--text-primary);
+.ps-teach-hero__from {
+  color: #007AFF;
+}
+
+.ps-teach-hero__arrow {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.ps-teach-hero__to {
+  color: #1E8E3E;
 }
 
 .ps-teach-card--changed {
