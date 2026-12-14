@@ -2990,6 +2990,46 @@ li {
   color: #18642C;
 }
 
+/* Bottom-Center Base Verb Focus Pill (Pronouns + Verbs & Nouns + Verbs) */
+.ps-base-verb-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.4rem;
+}
+
+.ps-base-verb-pill {
+  padding: 0.75rem 2.1rem;
+  border-radius: 22px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  min-width: 180px;
+}
+
+.ps-base-verb-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.ps-base-verb-word {
+  font-size: clamp(2rem, 1.5rem + 2.4vw, 2.9rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #1D1D1F;
+  line-height: 1.15;
+}
+
+.ps-base-verb-ending {
+  color: #007AFF;
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 4px;
+}
+
 /* ==========================================================================
    Vocabulary Two-Stage Mini-Game (Pack Selector, Stage 1 Match, Stage 2 Fill)
    ========================================================================== */

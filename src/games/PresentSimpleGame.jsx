@@ -712,6 +712,43 @@ export default function PresentSimpleGame({ onExit }) {
       ? session.cards
       : session.rounds[roundIdx]?.cards || [];
 
+  const activeRoundMeta =
+    session.mode === 'grid-rounds'
+      ? session.rounds[roundIdx]?.cards.find((c) => c.side === 'left')?.meta || null
+      : null;
+
+  const renderRoundBaseVerb = (meta) => {
+    if (!meta) return null;
+    if (!meta.gets_s) {
+      return meta.verb;
+    }
+    const endings =
+      meta.suffix === 'ies'
+        ? ['y']
+        : meta.suffix === 'es'
+          ? ['ch', 'sh', 'ss', 's', 'x', 'o']
+          : [];
+    for (const end of endings) {
+      if (meta.verb.endsWith(end)) {
+        const stem = meta.verb.slice(0, meta.verb.length - end.length);
+        return (
+          <>
+            <span>{stem}</span>
+            <span className="ps-base-verb-ending">{end}</span>
+          </>
+        );
+      }
+    }
+    const stem = meta.verb.slice(0, -1);
+    const lastChar = meta.verb.slice(-1);
+    return (
+      <>
+        <span>{stem}</span>
+        <span className="ps-base-verb-ending">{lastChar}</span>
+      </>
+    );
+  };
+
   const renderHighlightedBase = (verb, highlightEndings = [], phase = 'blue') => {
     const endingClass =
       phase === 'red' ? 'ps-spotlight-ending ps-spotlight-ending--red' : 'ps-spotlight-ending';
@@ -955,6 +992,16 @@ export default function PresentSimpleGame({ onExit }) {
                 </motion.button>
               );
             })}
+          </div>
+        )}
+
+        {/* Bottom-Center Base Verb Focus Pill for Pronouns + Verbs & Nouns + Verbs */}
+        {session.mode === 'grid-rounds' && activeRoundMeta && !stageDone && (
+          <div className="ps-base-verb-wrap">
+            <div className="ps-base-verb-pill glass-light" aria-label={`Base verb: ${activeRoundMeta.verb}`}>
+              <span className="ps-base-verb-label">Verb</span>
+              <span className="ps-base-verb-word">{renderRoundBaseVerb(activeRoundMeta)}</span>
+            </div>
           </div>
         )}
       </div>
