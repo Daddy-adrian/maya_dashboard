@@ -159,10 +159,14 @@ function buildStageSession(stageId) {
     const pool = gameData.stage_4_verbs_suffix_rules.items;
     const allIes = pool.filter((v) => v.suffix === 'ies');
     const allEs = pool.filter((v) => v.suffix === 'es');
-    // Exclude vowel+y verbs (play, buy, pay, stay, enjoy) from the core teaching rounds so the y -> ies rule stays crystal clear
+    const esChSh = allEs.filter((v) => v.verb.endsWith('ch') || v.verb.endsWith('sh'));
+    const esSX = allEs.filter((v) => v.verb.endsWith('s') || v.verb.endsWith('x'));
+    const esO = allEs.filter((v) => v.verb.endsWith('o'));
+    // Exclude vowel+y verbs (play, buy, pay, stay, enjoy) from core teaching rounds so the y -> ies rule stays crystal clear
     const cleanS = pool.filter((v) => v.suffix === 's' && !v.verb.endsWith('y'));
 
-    const buildPhase = ({ suffix, title, prompt, ruleEn, ruleHe, wrongHint, nextLabel, targets, distractors }) => ({
+    const buildPhase = ({ key, suffix, title, prompt, ruleEn, ruleHe, wrongHint, nextLabel, highlightEndings, targets, distractors }) => ({
+      key,
       suffix,
       title,
       prompt,
@@ -170,55 +174,90 @@ function buildStageSession(stageId) {
       ruleHe,
       wrongHint,
       nextLabel,
+      highlightEndings,
       targetCount: targets.length,
       cards: shuffle(
         [...targets, ...distractors].map((item, idx) => ({
-          id: `teach-${suffix}-${idx}-${item.verb}`,
+          id: `teach-${key}-${idx}-${item.verb}`,
           verb: item.verb,
           inflected: item.inflected,
           suffix: item.suffix,
-          isTarget: item.suffix === suffix
+          isTarget: targets.some((t) => t.verb === item.verb)
         }))
       )
     });
 
     const phaseIes = buildPhase({
+      key: 'ies',
       suffix: 'ies',
-      title: 'Step 1 of 3 • Learn -ies',
+      title: 'Step 1 of 5 • Learn -ies (y)',
       prompt: 'Tap all verbs ending with y to change them to -ies!',
       ruleEn: 'y → ies',
       ruleHe: 'מילה שמסתיימת ב-y הופכת ל-ies',
       wrongHint: 'y → ies • Tap only words ending with y!',
-      nextLabel: 'Next: Learn -es',
+      nextLabel: 'Next: Learn -es (ch / sh)',
+      highlightEndings: ['y'],
       targets: shuffle(allIes).slice(0, 6),
       distractors: [...shuffle(allEs).slice(0, 3), ...shuffle(cleanS).slice(0, 3)]
     });
 
-    const phaseEs = buildPhase({
+    const phaseEsChSh = buildPhase({
+      key: 'es-ch-sh',
       suffix: 'es',
-      title: 'Step 2 of 3 • Learn -es',
-      prompt: 'Tap all verbs that take -es (ch, sh, s, x, o)!',
-      ruleEn: 'h / s / x / o → es',
-      ruleHe: 'מילה עם h (או s / x / o) מקבלת es',
-      wrongHint: 'h / s / x / o → es • Tap only -es verbs!',
+      title: 'Step 2 of 5 • Learn -es (ch / sh)',
+      prompt: 'Tap all verbs ending with ch or sh to add -es!',
+      ruleEn: 'ch / sh → es',
+      ruleHe: 'מילה שמסתיימת ב-ch או sh מקבלת es',
+      wrongHint: 'ch / sh → es • Tap only words ending with ch or sh!',
+      nextLabel: 'Next: Learn -es (s / x)',
+      highlightEndings: ['ch', 'sh'],
+      targets: shuffle(esChSh),
+      distractors: [...shuffle(allIes).slice(0, 3), ...shuffle(cleanS).slice(0, 3)]
+    });
+
+    const phaseEsSX = buildPhase({
+      key: 'es-s-x',
+      suffix: 'es',
+      title: 'Step 3 of 5 • Learn -es (s / x)',
+      prompt: 'Tap all verbs ending with s or x to add -es!',
+      ruleEn: 's / x → es',
+      ruleHe: 'מילה שמסתיימת ב-s או x מקבלת es',
+      wrongHint: 's / x → es • Tap only words ending with s or x!',
+      nextLabel: 'Next: Learn -es (o)',
+      highlightEndings: ['ss', 's', 'x'],
+      targets: shuffle(esSX),
+      distractors: [...shuffle(allIes).slice(0, 3), ...shuffle(cleanS).slice(0, 5)]
+    });
+
+    const phaseEsO = buildPhase({
+      key: 'es-o',
+      suffix: 'es',
+      title: 'Step 4 of 5 • Learn -es (o)',
+      prompt: 'Tap all verbs ending with o to add -es!',
+      ruleEn: 'o → es',
+      ruleHe: 'מילה שמסתיימת ב-o מקבלת es',
+      wrongHint: 'o → es • Tap only words ending with o!',
       nextLabel: 'Next: Learn -s',
-      targets: shuffle(allEs).slice(0, 6),
+      highlightEndings: ['o'],
+      targets: shuffle(esO),
       distractors: [...shuffle(allIes).slice(0, 3), ...shuffle(cleanS).slice(0, 3)]
     });
 
     const phaseS = buildPhase({
+      key: 's',
       suffix: 's',
-      title: 'Step 3 of 3 • Learn -s',
-      prompt: 'Tap all regular verbs that take -s (no y, no h / s / x / o)!',
-      ruleEn: 'no y / no h → s',
-      ruleHe: 'אין y ואין h → מוסיפים s',
-      wrongHint: 'no y / no h → s • Tap only regular -s verbs!',
+      title: 'Step 5 of 5 • Learn -s',
+      prompt: 'Tap all regular verbs that take -s (no y, ch, sh, s, x, o)!',
+      ruleEn: 'other → s',
+      ruleHe: 'אין y ואין ch/sh/s/x/o → מוסיפים s',
+      wrongHint: 'no y / no h, s, x, o → s • Tap only regular -s verbs!',
       nextLabel: 'Finish Stage',
+      highlightEndings: [],
       targets: shuffle(cleanS).slice(0, 6),
       distractors: [...shuffle(allIes).slice(0, 3), ...shuffle(allEs).slice(0, 3)]
     });
 
-    const phases = [phaseIes, phaseEs, phaseS];
+    const phases = [phaseIes, phaseEsChSh, phaseEsSX, phaseEsO, phaseS];
     const totalTargets = phases.reduce((sum, p) => sum + p.targetCount, 0);
     return { mode: 'teach-endings', totalPairs: totalTargets, phases };
   }
@@ -291,19 +330,24 @@ export default function PresentSimpleGame({ onExit }) {
   const [teachPhaseIdx, setTeachPhaseIdx] = useState(0);
   const [transformedIds, setTransformedIds] = useState([]);
   const [wrongTeachId, setWrongTeachId] = useState(null);
+  // Center spotlight animation: { card, phase: 'before' | 'after' } | null
+  const [spotlight, setSpotlight] = useState(null);
 
   const pickedRef = useRef([]);
   const statusRef = useRef('idle');
   const timerRef = useRef(null);
+  const spotlightTimerRef = useRef(null);
 
   useEffect(() => {
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
+      if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
     };
   }, []);
 
   function startStage(stageId) {
     if (timerRef.current) clearTimeout(timerRef.current);
+    if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
     playTap();
     pickedRef.current = [];
     statusRef.current = 'idle';
@@ -315,6 +359,7 @@ export default function PresentSimpleGame({ onExit }) {
     setTeachPhaseIdx(0);
     setTransformedIds([]);
     setWrongTeachId(null);
+    setSpotlight(null);
     setPickedCards([]);
     setEvalState('idle');
     setFeedbackMsg('');
@@ -327,11 +372,13 @@ export default function PresentSimpleGame({ onExit }) {
 
   function backToStageMenu() {
     if (timerRef.current) clearTimeout(timerRef.current);
+    if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
     playTap();
     pickedRef.current = [];
     statusRef.current = 'idle';
     setActiveStageId(null);
     setSession(null);
+    setSpotlight(null);
     setBanner(null);
     setStageDone(false);
     setShowClue(false);
@@ -377,24 +424,43 @@ export default function PresentSimpleGame({ onExit }) {
   }
 
   function handleTeachCardClick(card) {
-    if (!session || session.mode !== 'teach-endings' || stageDone) return;
+    if (!session || session.mode !== 'teach-endings' || stageDone || spotlight) return;
     const phase = session.phases[teachPhaseIdx];
     if (!phase || transformedIds.includes(card.id)) return;
 
     if (card.isTarget) {
-      setTransformedIds((prev) => (prev.includes(card.id) ? prev : [...prev, card.id]));
-      setPairsMatched((m) => m + 1);
-      setCombo((c) => {
-        const nextCombo = c + 1;
-        setBanner(nextCombo >= 3 ? { type: 'fire', text: '🔥 ON FIRE! Keep transforming!' } : null);
-        playCorrect(nextCombo);
-        return nextCombo;
-      });
+      playTap();
       setWrongTeachId(null);
-      setEvalState('correct');
-      setFeedbackMsg(`${card.verb} → ${card.inflected} ✓`);
-      awardXP(10, 2);
-      announce(`${card.verb} becomes ${card.inflected}`);
+      setEvalState('idle');
+      setFeedbackMsg(`Watch: ${card.verb} ...`);
+      // 1) Pop unchanged word into the center
+      setSpotlight({ card, phase: 'before', ruleEn: phase.ruleEn, highlightEndings: phase.highlightEndings });
+
+      if (timerRef.current) clearTimeout(timerRef.current);
+      if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
+
+      // 2) Wait 1 full second, then transform in center so user sees the change clearly
+      timerRef.current = setTimeout(() => {
+        setSpotlight((prev) => (prev ? { ...prev, phase: 'after' } : null));
+        setCombo((c) => {
+          const nextCombo = c + 1;
+          setBanner(nextCombo >= 3 ? { type: 'fire', text: '🔥 ON FIRE! Keep transforming!' } : null);
+          playCorrect(nextCombo);
+          return nextCombo;
+        });
+        setEvalState('correct');
+        setFeedbackMsg(`${card.verb} → ${card.inflected} ✓`);
+        awardXP(10, 2);
+        announce(`${card.verb} becomes ${card.inflected}`);
+
+        // 3) Pause briefly on the transformed word, then return it to its place in the grid
+        spotlightTimerRef.current = setTimeout(() => {
+          setTransformedIds((prev) => (prev.includes(card.id) ? prev : [...prev, card.id]));
+          setPairsMatched((m) => m + 1);
+          setSpotlight(null);
+          setEvalState('idle');
+        }, 900);
+      }, 1000);
     } else {
       setCombo(0);
       setMistakes((m) => m + 1);
@@ -413,7 +479,7 @@ export default function PresentSimpleGame({ onExit }) {
   }
 
   function handleNextTeachPhase() {
-    if (!session || session.mode !== 'teach-endings') return;
+    if (!session || session.mode !== 'teach-endings' || spotlight) return;
     playTap();
     const nextIdx = teachPhaseIdx + 1;
     if (nextIdx >= session.phases.length) {
@@ -424,6 +490,7 @@ export default function PresentSimpleGame({ onExit }) {
       setTeachPhaseIdx(nextIdx);
       setTransformedIds([]);
       setWrongTeachId(null);
+      setSpotlight(null);
       setEvalState('idle');
       setFeedbackMsg('');
       setBanner(null);
@@ -602,6 +669,21 @@ export default function PresentSimpleGame({ onExit }) {
       ? session.cards
       : session.rounds[roundIdx]?.cards || [];
 
+  const renderHighlightedBase = (verb, highlightEndings = []) => {
+    for (const end of highlightEndings) {
+      if (verb.endsWith(end)) {
+        const stem = verb.slice(0, verb.length - end.length);
+        return (
+          <>
+            <span>{stem}</span>
+            <span className="ps-spotlight-ending">{end}</span>
+          </>
+        );
+      }
+    }
+    return verb;
+  };
+
   const renderHighlightedInflected = (card) => {
     const suffix = card.suffix;
     if (card.inflected.endsWith(suffix)) {
@@ -737,7 +819,7 @@ export default function PresentSimpleGame({ onExit }) {
                   <motion.button
                     key={card.id}
                     type="button"
-                    disabled={isChanged}
+                    disabled={isChanged || Boolean(spotlight)}
                     animate={
                       isWrong
                         ? { x: [-6, 6, -5, 5, 0] }
@@ -746,10 +828,12 @@ export default function PresentSimpleGame({ onExit }) {
                           : { x: 0, scale: 1 }
                     }
                     transition={{ duration: 0.28 }}
-                    whileTap={!isChanged ? { scale: 0.96 } : undefined}
+                    whileTap={!isChanged && !spotlight ? { scale: 0.96 } : undefined}
                     className={`ps-grid-card ps-teach-card ${
                       isChanged ? 'ps-teach-card--changed' : 'ps-grid-card--left'
-                    } ${isWrong ? 'ps-grid-card--wrong' : ''}`}
+                    } ${spotlight?.card.id === card.id ? 'ps-teach-card--in-spotlight' : ''} ${
+                      isWrong ? 'ps-grid-card--wrong' : ''
+                    }`}
                     onClick={() => handleTeachCardClick(card)}
                     aria-pressed={isChanged}
                   >
@@ -831,6 +915,46 @@ export default function PresentSimpleGame({ onExit }) {
           </div>
         )}
       </div>
+
+      {/* Center Spotlight Transformation Overlay (unchanged 1s -> transformed -> back to place) */}
+      <AnimatePresence>
+        {spotlight && (
+          <motion.div
+            className="ps-spotlight-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+          >
+            <motion.div
+              className={`ps-spotlight-card glass-light ${
+                spotlight.phase === 'after' ? 'ps-spotlight-card--after' : ''
+              }`}
+              initial={{ scale: 0.65, opacity: 0 }}
+              animate={{
+                scale: spotlight.phase === 'after' ? [1, 1.09, 1] : 1,
+                opacity: 1
+              }}
+              exit={{ scale: 0.65, opacity: 0 }}
+              transition={{ duration: 0.26 }}
+              role="status"
+              aria-live="polite"
+            >
+              <span className="ps-spotlight-rule">{spotlight.ruleEn}</span>
+              <div className="ps-spotlight-word">
+                {spotlight.phase === 'before'
+                  ? renderHighlightedBase(spotlight.card.verb, spotlight.highlightEndings)
+                  : renderHighlightedInflected(spotlight.card)}
+              </div>
+              <div className="ps-spotlight-caption">
+                {spotlight.phase === 'before'
+                  ? `Base verb: ${spotlight.card.verb}`
+                  : `${spotlight.card.verb} → ${spotlight.card.inflected} ✓`}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {stageDone && (
