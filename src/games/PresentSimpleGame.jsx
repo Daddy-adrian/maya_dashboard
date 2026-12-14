@@ -521,6 +521,22 @@ export default function PresentSimpleGame({ onExit }) {
     }
   }
 
+  function goToTeachPhase(targetIdx) {
+    if (!session || session.mode !== 'teach-endings' || spotlight) return;
+    if (targetIdx < 0 || targetIdx >= session.phases.length) return;
+    if (timerRef.current) clearTimeout(timerRef.current);
+    if (spotlightRedTimerRef.current) clearTimeout(spotlightRedTimerRef.current);
+    if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
+    playTap();
+    setTeachPhaseIdx(targetIdx);
+    setTransformedIds([]);
+    setWrongTeachId(null);
+    setSpotlight(null);
+    setEvalState('idle');
+    setFeedbackMsg('');
+    setBanner(null);
+  }
+
   function handleNextTeachPhase() {
     if (!session || session.mode !== 'teach-endings' || spotlight) return;
     playTap();
@@ -530,13 +546,7 @@ export default function PresentSimpleGame({ onExit }) {
       setStageDone(true);
       maybeTriggerMysteryChest(false);
     } else {
-      setTeachPhaseIdx(nextIdx);
-      setTransformedIds([]);
-      setWrongTeachId(null);
-      setSpotlight(null);
-      setEvalState('idle');
-      setFeedbackMsg('');
-      setBanner(null);
+      goToTeachPhase(nextIdx);
     }
   }
 
@@ -866,12 +876,34 @@ export default function PresentSimpleGame({ onExit }) {
           </div>
         )}
 
-        {/* Stage 4: Clean Single Focus Rule Hero (y -> ies, ch / sh -> es, etc.) */}
+        {/* Stage 4: Clean Single Focus Rule Hero with Prev / Next Step Arrows */}
         {isTeachMode && activeTeachPhase ? (
-          <div className="ps-teach-hero glass-light" role="status">
-            <span className="ps-teach-hero__from">{activeTeachPhase.ruleFrom}</span>
-            <span className="ps-teach-hero__arrow" aria-hidden="true">→</span>
-            <span className="ps-teach-hero__to">{activeTeachPhase.ruleTo}</span>
+          <div className="ps-teach-hero-row">
+            <button
+              type="button"
+              className="btn-pill ps-teach-nav-btn"
+              disabled={teachPhaseIdx <= 0 || Boolean(spotlight)}
+              onClick={() => goToTeachPhase(teachPhaseIdx - 1)}
+              aria-label="Previous step"
+            >
+              <ArrowLeft size={18} strokeWidth={2.4} />
+            </button>
+
+            <div className="ps-teach-hero glass-light" role="status">
+              <span className="ps-teach-hero__from">{activeTeachPhase.ruleFrom}</span>
+              <span className="ps-teach-hero__arrow" aria-hidden="true">→</span>
+              <span className="ps-teach-hero__to">{activeTeachPhase.ruleTo}</span>
+            </div>
+
+            <button
+              type="button"
+              className="btn-pill ps-teach-nav-btn"
+              disabled={teachPhaseIdx >= session.phases.length - 1 || Boolean(spotlight)}
+              onClick={() => goToTeachPhase(teachPhaseIdx + 1)}
+              aria-label="Next step"
+            >
+              <ArrowRight size={18} strokeWidth={2.4} />
+            </button>
           </div>
         ) : (
           <div

@@ -2845,9 +2845,24 @@ li {
 }
 
 /* Stage 4: Clean Single Focus Rule Hero (y -> ies, ch / sh -> es, etc.) */
+.ps-teach-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.ps-teach-nav-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .ps-teach-hero {
   width: fit-content;
-  margin-inline: auto;
   padding: 0.75rem 2rem;
   border-radius: 22px;
   display: inline-flex;
