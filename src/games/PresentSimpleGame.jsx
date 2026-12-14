@@ -35,6 +35,12 @@ const STAGES = [
     icon: '✨'
   },
   {
+    id: 'stage_4b_mixed_endings_match',
+    title: 'Mixed Endings Match',
+    subtitle: 'Match mixed verbs to -s, -es, or -ies',
+    icon: '🔀'
+  },
+  {
     id: 'stage_5_pronouns_with_verbs',
     title: 'Pronouns + Verbs',
     subtitle: 'Find the pronoun and its right verb form',
@@ -262,6 +268,33 @@ function buildStageSession(stageId) {
     return { mode: 'teach-endings', totalPairs: totalTargets, phases };
   }
 
+  if (stageId === 'stage_4b_mixed_endings_match') {
+    const pool = gameData.stage_4_verbs_suffix_rules.items;
+    const byS = shuffle(pool.filter((v) => v.suffix === 's' && !v.verb.endsWith('y'))).slice(0, 2);
+    const byEs = shuffle(pool.filter((v) => v.suffix === 'es')).slice(0, 2);
+    const byIes = shuffle(pool.filter((v) => v.suffix === 'ies')).slice(0, 2);
+    const items = shuffle([...byS, ...byEs, ...byIes]);
+    const cards = [];
+    items.forEach((item, i) => {
+      cards.push({
+        id: `s4b-l-${i}-${item.verb}`,
+        side: 'left',
+        tag: 'Verb',
+        label: item.verb,
+        expected: item.suffix,
+        meta: item
+      });
+      cards.push({
+        id: `s4b-r-${i}-${item.suffix}`,
+        side: 'right',
+        tag: 'Ending',
+        label: `-${item.suffix}`,
+        value: item.suffix
+      });
+    });
+    return { mode: 'grid-pairs', totalPairs: items.length, cards: shuffle(cards) };
+  }
+
   if (stageId === 'stage_5_pronouns_with_verbs') {
     const items = shuffle(gameData.stage_5_pronouns_with_verbs.items).slice(0, 10);
     return {
@@ -394,7 +427,7 @@ export default function PresentSimpleGame({ onExit }) {
     if (stageId === 'stage_3_nouns_pronouns_s_rule') {
       return `${leftCard.label} (${leftCard.meta.pronoun}) → ${rightCard.label} ✓`;
     }
-    if (stageId === 'stage_4_verbs_suffix_rules') {
+    if (stageId === 'stage_4_verbs_suffix_rules' || stageId === 'stage_4b_mixed_endings_match') {
       return `${leftCard.label} + ${rightCard.label} = ${leftCard.meta.inflected} ✓`;
     }
     if (stageId === 'stage_5_pronouns_with_verbs') return `${leftCard.label} ${rightCard.label} ✓`;
@@ -414,7 +447,7 @@ export default function PresentSimpleGame({ onExit }) {
     if (stageId === 'stage_3_nouns_pronouns_s_rule') {
       return `${leftCard.label} = ${leftCard.meta.pronoun} (${leftCard.meta.gets_s ? 's' : 'no s'})`;
     }
-    if (stageId === 'stage_4_verbs_suffix_rules') {
+    if (stageId === 'stage_4_verbs_suffix_rules' || stageId === 'stage_4b_mixed_endings_match') {
       return 'y → ies  •  h → es  •  no y / no h → s';
     }
     if (stageId === 'stage_5_pronouns_with_verbs') {
@@ -428,7 +461,7 @@ export default function PresentSimpleGame({ onExit }) {
   }
 
   function handleTeachCardClick(card) {
-    if (!session || session.mode !== 'teach-endings' || stageDone || spotlight) return;
+    if (!session || session.mode !== 'teach-endings' || stageDone || spotlight || evalState !== 'idle') return;
     const phase = session.phases[teachPhaseIdx];
     if (!phase || transformedIds.includes(card.id)) return;
 
@@ -484,7 +517,7 @@ export default function PresentSimpleGame({ onExit }) {
       timerRef.current = setTimeout(() => {
         setWrongTeachId(null);
         setEvalState('idle');
-      }, 650);
+      }, 1000);
     }
   }
 
@@ -582,7 +615,7 @@ export default function PresentSimpleGame({ onExit }) {
             setRoundIdx(nextRound);
           }
         }
-      }, 600);
+      }, 1000);
     } else {
       statusRef.current = 'wrong';
       setEvalState('wrong');
@@ -600,7 +633,7 @@ export default function PresentSimpleGame({ onExit }) {
         setPickedCards([]);
         setEvalState('idle');
         setFeedbackMsg('');
-      }, 650);
+      }, 1000);
     }
   }
 
@@ -720,6 +753,7 @@ export default function PresentSimpleGame({ onExit }) {
 
   const hasSuffixClues =
     activeStageId === 'stage_4_verbs_suffix_rules' ||
+    activeStageId === 'stage_4b_mixed_endings_match' ||
     activeStageId === 'stage_5_pronouns_with_verbs' ||
     activeStageId === 'stage_6_nouns_with_verbs';
 
@@ -828,7 +862,7 @@ export default function PresentSimpleGame({ onExit }) {
                   <motion.button
                     key={card.id}
                     type="button"
-                    disabled={isChanged || Boolean(spotlight)}
+                    disabled={isChanged || Boolean(spotlight) || evalState !== 'idle'}
                     animate={
                       isWrong
                         ? { x: [-6, 6, -5, 5, 0] }

@@ -118,12 +118,12 @@ export const LEVEL_2_MODULES = [
     handle: 'he.she.it.s.rule',
     title: 'He / She / It - S Rule',
     shortLabel: 'S-Rule',
-    subtitle: 'Present Simple • 6 Stages',
+    subtitle: 'Present Simple • 7 Stages',
     icon: '✍️',
     previewImg: 'pronoun/he.jpeg',
     previewBg: 'linear-gradient(135deg, #F3EFE4 0%, #E6F4EC 100%)',
     likes: 142,
-    description: 'Master the Present Simple -s / -es / -ies rule across 6 interactive card-matching stages.'
+    description: 'Master the Present Simple -s / -es / -ies rule across 7 interactive stages.'
   },
   {
     id: 'vocabulary',
