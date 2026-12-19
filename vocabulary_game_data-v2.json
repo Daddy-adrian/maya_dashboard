@@ -199,134 +199,6 @@
       "packSize": 6,
       "items": [
         {
-          "id": 1,
-          "word": "spell",
-          "image": "1.png"
-        },
-        {
-          "id": 2,
-          "word": "repeat",
-          "image": "2.png"
-        },
-        {
-          "id": 3,
-          "word": "find out",
-          "image": "3.png"
-        },
-        {
-          "id": 4,
-          "word": "raise",
-          "image": "4.png"
-        },
-        {
-          "id": 5,
-          "word": "complete",
-          "image": "5.png"
-        },
-        {
-          "id": 6,
-          "word": "guess",
-          "image": "6.png"
-        }
-      ],
-      "questions": [
-        {
-          "id": 1,
-          "targetWord": "spell",
-          "sentence": "Can you ___ your name, please?",
-          "correctAnswer": "spell",
-          "options": [
-            "spell",
-            "repeat",
-            "find out",
-            "raise",
-            "complete",
-            "guess"
-          ]
-        },
-        {
-          "id": 2,
-          "targetWord": "repeat",
-          "sentence": "I didn't hear you. Please ___ the question.",
-          "correctAnswer": "repeat",
-          "options": [
-            "spell",
-            "repeat",
-            "find out",
-            "raise",
-            "complete",
-            "guess"
-          ]
-        },
-        {
-          "id": 3,
-          "targetWord": "find out",
-          "sentence": "Read the text to ___ the answer.",
-          "correctAnswer": "find out",
-          "options": [
-            "spell",
-            "repeat",
-            "find out",
-            "raise",
-            "complete",
-            "guess"
-          ]
-        },
-        {
-          "id": 4,
-          "targetWord": "raise",
-          "sentence": "Please ___ your hand before you speak.",
-          "correctAnswer": "raise",
-          "options": [
-            "spell",
-            "repeat",
-            "find out",
-            "raise",
-            "complete",
-            "guess"
-          ]
-        },
-        {
-          "id": 5,
-          "targetWord": "complete",
-          "sentence": "___ the sentences with the right words.",
-          "correctAnswer": "complete",
-          "options": [
-            "spell",
-            "repeat",
-            "find out",
-            "raise",
-            "complete",
-            "guess"
-          ]
-        },
-        {
-          "id": 6,
-          "targetWord": "guess",
-          "sentence": "I don't know the answer, so I will ___.",
-          "correctAnswer": "guess",
-          "options": [
-            "spell",
-            "repeat",
-            "find out",
-            "raise",
-            "complete",
-            "guess"
-          ]
-        }
-      ]
-    },
-    {
-      "packId": 2,
-      "title": "Pack 2 (Words 7–12)",
-      "packSize": 6,
-      "items": [
-        {
-          "id": 7,
-          "word": "describe",
-          "image": "7.png"
-        },
-        {
           "id": 8,
           "word": "order",
           "image": "8.png"
@@ -337,11 +209,6 @@
           "image": "9.png"
         },
         {
-          "id": 10,
-          "word": "pick",
-          "image": "10.png"
-        },
-        {
           "id": 11,
           "word": "hit",
           "image": "11.png"
@@ -350,35 +217,31 @@
           "id": 12,
           "word": "love",
           "image": "12.png"
+        },
+        {
+          "id": 13,
+          "word": "decide",
+          "image": "13.png"
+        },
+        {
+          "id": 15,
+          "word": "return",
+          "image": "15.png"
         }
       ],
       "questions": [
-        {
-          "id": 7,
-          "targetWord": "describe",
-          "sentence": "Can you ___ your best friend to me?",
-          "correctAnswer": "describe",
-          "options": [
-            "describe",
-            "order",
-            "leave",
-            "pick",
-            "hit",
-            "love"
-          ]
-        },
         {
           "id": 8,
           "targetWord": "order",
           "sentence": "Let's ___ pizza for dinner tonight.",
           "correctAnswer": "order",
           "options": [
-            "describe",
             "order",
             "leave",
-            "pick",
             "hit",
-            "love"
+            "love",
+            "decide",
+            "return"
           ]
         },
         {
@@ -387,26 +250,12 @@
           "sentence": "Don't ___ your bag on the bus.",
           "correctAnswer": "leave",
           "options": [
-            "describe",
             "order",
             "leave",
-            "pick",
             "hit",
-            "love"
-          ]
-        },
-        {
-          "id": 10,
-          "targetWord": "pick",
-          "sentence": "___ a card from the table.",
-          "correctAnswer": "pick",
-          "options": [
-            "describe",
-            "order",
-            "leave",
-            "pick",
-            "hit",
-            "love"
+            "love",
+            "decide",
+            "return"
           ]
         },
         {
@@ -415,12 +264,12 @@
           "sentence": "Use the bat to ___ the ball.",
           "correctAnswer": "hit",
           "options": [
-            "describe",
             "order",
             "leave",
-            "pick",
             "hit",
-            "love"
+            "love",
+            "decide",
+            "return"
           ]
         },
         {
@@ -429,79 +278,26 @@
           "sentence": "I ___ my family very much.",
           "correctAnswer": "love",
           "options": [
-            "describe",
             "order",
             "leave",
-            "pick",
             "hit",
-            "love"
+            "love",
+            "decide",
+            "return"
           ]
-        }
-      ]
-    },
-    {
-      "packId": 3,
-      "title": "Pack 3 (Words 13–18)",
-      "packSize": 6,
-      "items": [
-        {
-          "id": 13,
-          "word": "decide",
-          "image": "13.png"
         },
-        {
-          "id": 14,
-          "word": "saw",
-          "image": "14.png"
-        },
-        {
-          "id": 15,
-          "word": "return",
-          "image": "15.png"
-        },
-        {
-          "id": 16,
-          "word": "take a train",
-          "image": "16.png"
-        },
-        {
-          "id": 17,
-          "word": "take a picture",
-          "image": "17.png"
-        },
-        {
-          "id": 18,
-          "word": "take away",
-          "image": "18.png"
-        }
-      ],
-      "questions": [
         {
           "id": 13,
           "targetWord": "decide",
           "sentence": "We need to ___ where to go today.",
           "correctAnswer": "decide",
           "options": [
+            "order",
+            "leave",
+            "hit",
+            "love",
             "decide",
-            "saw",
-            "return",
-            "take a train",
-            "take a picture",
-            "take away"
-          ]
-        },
-        {
-          "id": 14,
-          "targetWord": "saw",
-          "sentence": "Yesterday I ___ a big dog in the park.",
-          "correctAnswer": "saw",
-          "options": [
-            "decide",
-            "saw",
-            "return",
-            "take a train",
-            "take a picture",
-            "take away"
+            "return"
           ]
         },
         {
@@ -510,61 +306,19 @@
           "sentence": "Please ___ the book to the library.",
           "correctAnswer": "return",
           "options": [
+            "order",
+            "leave",
+            "hit",
+            "love",
             "decide",
-            "saw",
-            "return",
-            "take a train",
-            "take a picture",
-            "take away"
-          ]
-        },
-        {
-          "id": 16,
-          "targetWord": "take a train",
-          "sentence": "We ___ to Haifa every Friday.",
-          "correctAnswer": "take a train",
-          "options": [
-            "decide",
-            "saw",
-            "return",
-            "take a train",
-            "take a picture",
-            "take away"
-          ]
-        },
-        {
-          "id": 17,
-          "targetWord": "take a picture",
-          "sentence": "Smile! I want to ___ of you.",
-          "correctAnswer": "take a picture",
-          "options": [
-            "decide",
-            "saw",
-            "return",
-            "take a train",
-            "take a picture",
-            "take away"
-          ]
-        },
-        {
-          "id": 18,
-          "targetWord": "take away",
-          "sentence": "Please ___ the dirty plates from the table.",
-          "correctAnswer": "take away",
-          "options": [
-            "decide",
-            "saw",
-            "return",
-            "take a train",
-            "take a picture",
-            "take away"
+            "return"
           ]
         }
       ]
     },
     {
-      "packId": 4,
-      "title": "Pack 4 (Words 19–24)",
+      "packId": 2,
+      "title": "Pack 2 (Words 7–12)",
       "packSize": 6,
       "items": [
         {
@@ -578,127 +332,9 @@
           "image": "20.png"
         },
         {
-          "id": 21,
-          "word": "get on",
-          "image": "21.png"
-        },
-        {
-          "id": 22,
-          "word": "cost",
-          "image": "22.png"
-        },
-        {
           "id": 23,
           "word": "catch a train",
           "image": "23.png"
-        },
-        {
-          "id": 24,
-          "word": "get off",
-          "image": "24.png"
-        }
-      ],
-      "questions": [
-        {
-          "id": 19,
-          "targetWord": "take off",
-          "sentence": "It is hot inside. ___ your coat.",
-          "correctAnswer": "take off",
-          "options": [
-            "take off",
-            "arrive",
-            "get on",
-            "cost",
-            "catch a train",
-            "get off"
-          ]
-        },
-        {
-          "id": 20,
-          "targetWord": "arrive",
-          "sentence": "What time does the bus ___ at school?",
-          "correctAnswer": "arrive",
-          "options": [
-            "take off",
-            "arrive",
-            "get on",
-            "cost",
-            "catch a train",
-            "get off"
-          ]
-        },
-        {
-          "id": 21,
-          "targetWord": "get on",
-          "sentence": "Let's ___ the bus at the next stop.",
-          "correctAnswer": "get on",
-          "options": [
-            "take off",
-            "arrive",
-            "get on",
-            "cost",
-            "catch a train",
-            "get off"
-          ]
-        },
-        {
-          "id": 22,
-          "targetWord": "cost",
-          "sentence": "How much does this shirt ___?",
-          "correctAnswer": "cost",
-          "options": [
-            "take off",
-            "arrive",
-            "get on",
-            "cost",
-            "catch a train",
-            "get off"
-          ]
-        },
-        {
-          "id": 23,
-          "targetWord": "catch a train",
-          "sentence": "Run fast or we won't ___!",
-          "correctAnswer": "catch a train",
-          "options": [
-            "take off",
-            "arrive",
-            "get on",
-            "cost",
-            "catch a train",
-            "get off"
-          ]
-        },
-        {
-          "id": 24,
-          "targetWord": "get off",
-          "sentence": "We ___ the train at the central station.",
-          "correctAnswer": "get off",
-          "options": [
-            "take off",
-            "arrive",
-            "get on",
-            "cost",
-            "catch a train",
-            "get off"
-          ]
-        }
-      ]
-    },
-    {
-      "packId": 5,
-      "title": "Pack 5 (Words 25–30)",
-      "packSize": 6,
-      "items": [
-        {
-          "id": 25,
-          "word": "could",
-          "image": "25.png"
-        },
-        {
-          "id": 26,
-          "word": "mean",
-          "image": "26.png"
         },
         {
           "id": 27,
@@ -714,40 +350,49 @@
           "id": 29,
           "word": "tell a story",
           "image": "29.png"
-        },
-        {
-          "id": 30,
-          "word": "should",
-          "image": "30.png"
         }
       ],
       "questions": [
         {
-          "id": 25,
-          "targetWord": "could",
-          "sentence": "When I was five, I ___ swim very well.",
-          "correctAnswer": "could",
+          "id": 19,
+          "targetWord": "take off",
+          "sentence": "It is hot inside. ___ your coat.",
+          "correctAnswer": "take off",
           "options": [
-            "could",
-            "mean",
+            "take off",
+            "arrive",
+            "catch a train",
             "collect",
             "invite",
-            "tell a story",
-            "should"
+            "tell a story"
           ]
         },
         {
-          "id": 26,
-          "targetWord": "mean",
-          "sentence": "What does this English word ___?",
-          "correctAnswer": "mean",
+          "id": 20,
+          "targetWord": "arrive",
+          "sentence": "What time does the bus ___ at school?",
+          "correctAnswer": "arrive",
           "options": [
-            "could",
-            "mean",
+            "take off",
+            "arrive",
+            "catch a train",
             "collect",
             "invite",
-            "tell a story",
-            "should"
+            "tell a story"
+          ]
+        },
+        {
+          "id": 23,
+          "targetWord": "catch a train",
+          "sentence": "Run fast or we won't ___!",
+          "correctAnswer": "catch a train",
+          "options": [
+            "take off",
+            "arrive",
+            "catch a train",
+            "collect",
+            "invite",
+            "tell a story"
           ]
         },
         {
@@ -756,12 +401,12 @@
           "sentence": "I like to ___ stamps and coins.",
           "correctAnswer": "collect",
           "options": [
-            "could",
-            "mean",
+            "take off",
+            "arrive",
+            "catch a train",
             "collect",
             "invite",
-            "tell a story",
-            "should"
+            "tell a story"
           ]
         },
         {
@@ -770,12 +415,12 @@
           "sentence": "Let's ___ all our friends to the party.",
           "correctAnswer": "invite",
           "options": [
-            "could",
-            "mean",
+            "take off",
+            "arrive",
+            "catch a train",
             "collect",
             "invite",
-            "tell a story",
-            "should"
+            "tell a story"
           ]
         },
         {
@@ -784,49 +429,30 @@
           "sentence": "Grandma likes to ___ before bedtime.",
           "correctAnswer": "tell a story",
           "options": [
-            "could",
-            "mean",
+            "take off",
+            "arrive",
+            "catch a train",
             "collect",
             "invite",
-            "tell a story",
-            "should"
-          ]
-        },
-        {
-          "id": 30,
-          "targetWord": "should",
-          "sentence": "You are tired. You ___ go to sleep.",
-          "correctAnswer": "should",
-          "options": [
-            "could",
-            "mean",
-            "collect",
-            "invite",
-            "tell a story",
-            "should"
+            "tell a story"
           ]
         }
       ]
     },
     {
-      "packId": 6,
-      "title": "Pack 6 (Words 31–36)",
+      "packId": 3,
+      "title": "Pack 3 (Words 13–18)",
       "packSize": 6,
       "items": [
+        {
+          "id": 30,
+          "word": "should",
+          "image": "30.png"
+        },
         {
           "id": 31,
           "word": "get the flu",
           "image": "31.png"
-        },
-        {
-          "id": 32,
-          "word": "keep",
-          "image": "32.png"
-        },
-        {
-          "id": 33,
-          "word": "feel well",
-          "image": "33.png"
         },
         {
           "id": 34,
@@ -842,49 +468,40 @@
           "id": 36,
           "word": "miss",
           "image": "36.png"
+        },
+        {
+          "id": 37,
+          "word": "kiss",
+          "image": "37.png"
         }
       ],
       "questions": [
+        {
+          "id": 30,
+          "targetWord": "should",
+          "sentence": "You are tired. You ___ go to sleep.",
+          "correctAnswer": "should",
+          "options": [
+            "should",
+            "get the flu",
+            "come home",
+            "make a mistake",
+            "miss",
+            "kiss"
+          ]
+        },
         {
           "id": 31,
           "targetWord": "get the flu",
           "sentence": "Wear a warm coat so you don't ___.",
           "correctAnswer": "get the flu",
           "options": [
+            "should",
             "get the flu",
-            "keep",
-            "feel well",
             "come home",
             "make a mistake",
-            "miss"
-          ]
-        },
-        {
-          "id": 32,
-          "targetWord": "keep",
-          "sentence": "___ trying! You are doing great.",
-          "correctAnswer": "keep",
-          "options": [
-            "get the flu",
-            "keep",
-            "feel well",
-            "come home",
-            "make a mistake",
-            "miss"
-          ]
-        },
-        {
-          "id": 33,
-          "targetWord": "feel well",
-          "sentence": "I am sick today. I don't ___.",
-          "correctAnswer": "feel well",
-          "options": [
-            "get the flu",
-            "keep",
-            "feel well",
-            "come home",
-            "make a mistake",
-            "miss"
+            "miss",
+            "kiss"
           ]
         },
         {
@@ -893,12 +510,12 @@
           "sentence": "What time do you ___ from school?",
           "correctAnswer": "come home",
           "options": [
+            "should",
             "get the flu",
-            "keep",
-            "feel well",
             "come home",
             "make a mistake",
-            "miss"
+            "miss",
+            "kiss"
           ]
         },
         {
@@ -907,12 +524,12 @@
           "sentence": "Don't worry if you ___ on the test.",
           "correctAnswer": "make a mistake",
           "options": [
+            "should",
             "get the flu",
-            "keep",
-            "feel well",
             "come home",
             "make a mistake",
-            "miss"
+            "miss",
+            "kiss"
           ]
         },
         {
@@ -921,26 +538,35 @@
           "sentence": "Hurry up! We don't want to ___ the bus.",
           "correctAnswer": "miss",
           "options": [
+            "should",
             "get the flu",
-            "keep",
-            "feel well",
             "come home",
             "make a mistake",
-            "miss"
+            "miss",
+            "kiss"
+          ]
+        },
+        {
+          "id": 37,
+          "targetWord": "kiss",
+          "sentence": "Parents ___ their children goodnight.",
+          "correctAnswer": "kiss",
+          "options": [
+            "should",
+            "get the flu",
+            "come home",
+            "make a mistake",
+            "miss",
+            "kiss"
           ]
         }
       ]
     },
     {
-      "packId": 7,
-      "title": "Pack 7 (Words 37–42)",
+      "packId": 4,
+      "title": "Pack 4 (Words 19–24)",
       "packSize": 6,
       "items": [
-        {
-          "id": 37,
-          "word": "kiss",
-          "image": "37.png"
-        },
         {
           "id": 38,
           "word": "get better",
@@ -965,35 +591,26 @@
           "id": 42,
           "word": "pick up",
           "image": "42.png"
+        },
+        {
+          "id": 43,
+          "word": "join",
+          "image": "43.png"
         }
       ],
       "questions": [
-        {
-          "id": 37,
-          "targetWord": "kiss",
-          "sentence": "Parents ___ their children goodnight.",
-          "correctAnswer": "kiss",
-          "options": [
-            "kiss",
-            "get better",
-            "see",
-            "believe",
-            "grow up",
-            "pick up"
-          ]
-        },
         {
           "id": 38,
           "targetWord": "get better",
           "sentence": "Drink hot tea and you will ___ soon.",
           "correctAnswer": "get better",
           "options": [
-            "kiss",
             "get better",
             "see",
             "believe",
             "grow up",
-            "pick up"
+            "pick up",
+            "join"
           ]
         },
         {
@@ -1002,12 +619,12 @@
           "sentence": "Look! Can you ___ the bird in the tree?",
           "correctAnswer": "see",
           "options": [
-            "kiss",
             "get better",
             "see",
             "believe",
             "grow up",
-            "pick up"
+            "pick up",
+            "join"
           ]
         },
         {
@@ -1016,12 +633,12 @@
           "sentence": "I ___ you because you always tell the truth.",
           "correctAnswer": "believe",
           "options": [
-            "kiss",
             "get better",
             "see",
             "believe",
             "grow up",
-            "pick up"
+            "pick up",
+            "join"
           ]
         },
         {
@@ -1030,12 +647,12 @@
           "sentence": "When I ___, I want to be a doctor.",
           "correctAnswer": "grow up",
           "options": [
-            "kiss",
             "get better",
             "see",
             "believe",
             "grow up",
-            "pick up"
+            "pick up",
+            "join"
           ]
         },
         {
@@ -1044,26 +661,35 @@
           "sentence": "Please ___ your pencil from the floor.",
           "correctAnswer": "pick up",
           "options": [
-            "kiss",
             "get better",
             "see",
             "believe",
             "grow up",
-            "pick up"
+            "pick up",
+            "join"
+          ]
+        },
+        {
+          "id": 43,
+          "targetWord": "join",
+          "sentence": "Come and ___ our football team!",
+          "correctAnswer": "join",
+          "options": [
+            "get better",
+            "see",
+            "believe",
+            "grow up",
+            "pick up",
+            "join"
           ]
         }
       ]
     },
     {
-      "packId": 8,
-      "title": "Pack 8 (Words 43–48)",
+      "packId": 5,
+      "title": "Pack 5 (Words 25–30)",
       "packSize": 6,
       "items": [
-        {
-          "id": 43,
-          "word": "join",
-          "image": "43.png"
-        },
         {
           "id": 44,
           "word": "remind",
@@ -1088,35 +714,26 @@
           "id": 48,
           "word": "give in",
           "image": "48.png"
+        },
+        {
+          "id": 49,
+          "word": "give out",
+          "image": "49.png"
         }
       ],
       "questions": [
-        {
-          "id": 43,
-          "targetWord": "join",
-          "sentence": "Come and ___ our football team!",
-          "correctAnswer": "join",
-          "options": [
-            "join",
-            "remind",
-            "put down",
-            "get down",
-            "write down",
-            "give in"
-          ]
-        },
         {
           "id": 44,
           "targetWord": "remind",
           "sentence": "Please ___ me to call Mom later.",
           "correctAnswer": "remind",
           "options": [
-            "join",
             "remind",
             "put down",
             "get down",
             "write down",
-            "give in"
+            "give in",
+            "give out"
           ]
         },
         {
@@ -1125,12 +742,12 @@
           "sentence": "___ your bag on the chair.",
           "correctAnswer": "put down",
           "options": [
-            "join",
             "remind",
             "put down",
             "get down",
             "write down",
-            "give in"
+            "give in",
+            "give out"
           ]
         },
         {
@@ -1139,12 +756,12 @@
           "sentence": "The cat is in the tree and can't ___.",
           "correctAnswer": "get down",
           "options": [
-            "join",
             "remind",
             "put down",
             "get down",
             "write down",
-            "give in"
+            "give in",
+            "give out"
           ]
         },
         {
@@ -1153,12 +770,12 @@
           "sentence": "___ the new words in your notebook.",
           "correctAnswer": "write down",
           "options": [
-            "join",
             "remind",
             "put down",
             "get down",
             "write down",
-            "give in"
+            "give in",
+            "give out"
           ]
         },
         {
@@ -1167,26 +784,35 @@
           "sentence": "Please ___ your test to the teacher.",
           "correctAnswer": "give in",
           "options": [
-            "join",
             "remind",
             "put down",
             "get down",
             "write down",
-            "give in"
+            "give in",
+            "give out"
+          ]
+        },
+        {
+          "id": 49,
+          "targetWord": "give out",
+          "sentence": "Help me ___ the papers to the class.",
+          "correctAnswer": "give out",
+          "options": [
+            "remind",
+            "put down",
+            "get down",
+            "write down",
+            "give in",
+            "give out"
           ]
         }
       ]
     },
     {
-      "packId": 9,
-      "title": "Pack 9 (Words 49–54)",
+      "packId": 6,
+      "title": "Pack 6 (Words 31–36)",
       "packSize": 6,
       "items": [
-        {
-          "id": 49,
-          "word": "give out",
-          "image": "49.png"
-        },
         {
           "id": 50,
           "word": "break",
@@ -1208,38 +834,29 @@
           "image": "53.png"
         },
         {
-          "id": 54,
-          "word": "create",
-          "image": "54.png"
+          "id": 60,
+          "word": "study",
+          "image": "60.png"
+        },
+        {
+          "id": 74,
+          "word": "million",
+          "image": "74.png"
         }
       ],
       "questions": [
-        {
-          "id": 49,
-          "targetWord": "give out",
-          "sentence": "Help me ___ the papers to the class.",
-          "correctAnswer": "give out",
-          "options": [
-            "give out",
-            "break",
-            "pour",
-            "taste",
-            "smell",
-            "create"
-          ]
-        },
         {
           "id": 50,
           "targetWord": "break",
           "sentence": "Be careful! Don't ___ the glass.",
           "correctAnswer": "break",
           "options": [
-            "give out",
             "break",
             "pour",
             "taste",
             "smell",
-            "create"
+            "study",
+            "million"
           ]
         },
         {
@@ -1248,12 +865,12 @@
           "sentence": "Please ___ some water into my cup.",
           "correctAnswer": "pour",
           "options": [
-            "give out",
             "break",
             "pour",
             "taste",
             "smell",
-            "create"
+            "study",
+            "million"
           ]
         },
         {
@@ -1262,12 +879,12 @@
           "sentence": "___ this soup. It is delicious!",
           "correctAnswer": "taste",
           "options": [
-            "give out",
             "break",
             "pour",
             "taste",
             "smell",
-            "create"
+            "study",
+            "million"
           ]
         },
         {
@@ -1276,26 +893,409 @@
           "sentence": "I can ___ fresh bread from the kitchen.",
           "correctAnswer": "smell",
           "options": [
-            "give out",
             "break",
             "pour",
             "taste",
             "smell",
-            "create"
+            "study",
+            "million"
           ]
         },
         {
-          "id": 54,
-          "targetWord": "create",
-          "sentence": "Artists ___ beautiful things.",
-          "correctAnswer": "create",
+          "id": 60,
+          "targetWord": "study",
+          "sentence": "We ___ English at school.",
+          "correctAnswer": "study",
           "options": [
-            "give out",
             "break",
             "pour",
             "taste",
             "smell",
-            "create"
+            "study",
+            "million"
+          ]
+        },
+        {
+          "id": 74,
+          "targetWord": "million",
+          "sentence": "One ___ is a thousand thousands.",
+          "correctAnswer": "million",
+          "options": [
+            "break",
+            "pour",
+            "taste",
+            "smell",
+            "study",
+            "million"
+          ]
+        }
+      ]
+    },
+    {
+      "packId": 7,
+      "title": "Pack 7 (Words 37–42)",
+      "packSize": 6,
+      "items": [
+        {
+          "id": 75,
+          "word": "team",
+          "image": "75.png"
+        },
+        {
+          "id": 76,
+          "word": "mountain",
+          "image": "76.png"
+        },
+        {
+          "id": 77,
+          "word": "reason",
+          "image": "77.png"
+        },
+        {
+          "id": 78,
+          "word": "thousand",
+          "image": "78.png"
+        },
+        {
+          "id": 82,
+          "word": "competition",
+          "image": "82.png"
+        },
+        {
+          "id": 83,
+          "word": "pocket",
+          "image": "83.png"
+        }
+      ],
+      "questions": [
+        {
+          "id": 75,
+          "targetWord": "team",
+          "sentence": "Our basketball ___ won the game!",
+          "correctAnswer": "team",
+          "options": [
+            "team",
+            "mountain",
+            "reason",
+            "thousand",
+            "competition",
+            "pocket"
+          ]
+        },
+        {
+          "id": 76,
+          "targetWord": "mountain",
+          "sentence": "There is white snow on top of the ___.",
+          "correctAnswer": "mountain",
+          "options": [
+            "team",
+            "mountain",
+            "reason",
+            "thousand",
+            "competition",
+            "pocket"
+          ]
+        },
+        {
+          "id": 77,
+          "targetWord": "reason",
+          "sentence": "Tell me the ___ why you are late.",
+          "correctAnswer": "reason",
+          "options": [
+            "team",
+            "mountain",
+            "reason",
+            "thousand",
+            "competition",
+            "pocket"
+          ]
+        },
+        {
+          "id": 78,
+          "targetWord": "thousand",
+          "sentence": "There are one ___ meters in a kilometer.",
+          "correctAnswer": "thousand",
+          "options": [
+            "team",
+            "mountain",
+            "reason",
+            "thousand",
+            "competition",
+            "pocket"
+          ]
+        },
+        {
+          "id": 82,
+          "targetWord": "competition",
+          "sentence": "She won first prize in the swimming ___.",
+          "correctAnswer": "competition",
+          "options": [
+            "team",
+            "mountain",
+            "reason",
+            "thousand",
+            "competition",
+            "pocket"
+          ]
+        },
+        {
+          "id": 83,
+          "targetWord": "pocket",
+          "sentence": "I keep my keys in my coat ___.",
+          "correctAnswer": "pocket",
+          "options": [
+            "team",
+            "mountain",
+            "reason",
+            "thousand",
+            "competition",
+            "pocket"
+          ]
+        }
+      ]
+    },
+    {
+      "packId": 8,
+      "title": "Pack 8 (Words 43–48)",
+      "packSize": 6,
+      "items": [
+        {
+          "id": 84,
+          "word": "message",
+          "image": "84.png"
+        },
+        {
+          "id": 91,
+          "word": "date",
+          "image": "91.png"
+        },
+        {
+          "id": 92,
+          "word": "nurse",
+          "image": "92.png"
+        },
+        {
+          "id": 93,
+          "word": "job",
+          "image": "93.png"
+        },
+        {
+          "id": 94,
+          "word": "reading",
+          "image": "94.png"
+        },
+        {
+          "id": 95,
+          "word": "walk",
+          "image": "95.png"
+        }
+      ],
+      "questions": [
+        {
+          "id": 84,
+          "targetWord": "message",
+          "sentence": "Send me a text ___ on my phone.",
+          "correctAnswer": "message",
+          "options": [
+            "message",
+            "date",
+            "nurse",
+            "job",
+            "reading",
+            "walk"
+          ]
+        },
+        {
+          "id": 91,
+          "targetWord": "date",
+          "sentence": "What is the ___ today? Is it May 5th?",
+          "correctAnswer": "date",
+          "options": [
+            "message",
+            "date",
+            "nurse",
+            "job",
+            "reading",
+            "walk"
+          ]
+        },
+        {
+          "id": 92,
+          "targetWord": "nurse",
+          "sentence": "The ___ helps the doctor at the hospital.",
+          "correctAnswer": "nurse",
+          "options": [
+            "message",
+            "date",
+            "nurse",
+            "job",
+            "reading",
+            "walk"
+          ]
+        },
+        {
+          "id": 93,
+          "targetWord": "job",
+          "sentence": "My dad has a new ___ in an office.",
+          "correctAnswer": "job",
+          "options": [
+            "message",
+            "date",
+            "nurse",
+            "job",
+            "reading",
+            "walk"
+          ]
+        },
+        {
+          "id": 94,
+          "targetWord": "reading",
+          "sentence": "___ books is my favorite hobby.",
+          "correctAnswer": "reading",
+          "options": [
+            "message",
+            "date",
+            "nurse",
+            "job",
+            "reading",
+            "walk"
+          ]
+        },
+        {
+          "id": 95,
+          "targetWord": "walk",
+          "sentence": "Let's go for a long ___ in the park.",
+          "correctAnswer": "walk",
+          "options": [
+            "message",
+            "date",
+            "nurse",
+            "job",
+            "reading",
+            "walk"
+          ]
+        }
+      ]
+    },
+    {
+      "packId": 9,
+      "title": "Pack 9 (Words 49–54)",
+      "packSize": 6,
+      "items": [
+        {
+          "id": 96,
+          "word": "soap",
+          "image": "96.png"
+        },
+        {
+          "id": 97,
+          "word": "piece",
+          "image": "97.png"
+        },
+        {
+          "id": 98,
+          "word": "project",
+          "image": "98.png"
+        },
+        {
+          "id": 99,
+          "word": "spare time",
+          "image": "99.png"
+        },
+        {
+          "id": 100,
+          "word": "helicopter",
+          "image": "100.png"
+        },
+        {
+          "id": 101,
+          "word": "size",
+          "image": "101.png"
+        }
+      ],
+      "questions": [
+        {
+          "id": 96,
+          "targetWord": "soap",
+          "sentence": "Wash your hands with water and ___.",
+          "correctAnswer": "soap",
+          "options": [
+            "soap",
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size"
+          ]
+        },
+        {
+          "id": 97,
+          "targetWord": "piece",
+          "sentence": "Can I have a ___ of chocolate cake?",
+          "correctAnswer": "piece",
+          "options": [
+            "soap",
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size"
+          ]
+        },
+        {
+          "id": 98,
+          "targetWord": "project",
+          "sentence": "We are working on a science ___.",
+          "correctAnswer": "project",
+          "options": [
+            "soap",
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size"
+          ]
+        },
+        {
+          "id": 99,
+          "targetWord": "spare time",
+          "sentence": "In my ___, I like to play the guitar.",
+          "correctAnswer": "spare time",
+          "options": [
+            "soap",
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size"
+          ]
+        },
+        {
+          "id": 100,
+          "targetWord": "helicopter",
+          "sentence": "A ___ can fly high in the sky.",
+          "correctAnswer": "helicopter",
+          "options": [
+            "soap",
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size"
+          ]
+        },
+        {
+          "id": 101,
+          "targetWord": "size",
+          "sentence": "What ___ shoes do you wear?",
+          "correctAnswer": "size",
+          "options": [
+            "soap",
+            "piece",
+            "project",
+            "spare time",
+            "helicopter",
+            "size"
           ]
         }
       ]
@@ -1305,6 +1305,503 @@
       "title": "Pack 10 (Words 55–60)",
       "packSize": 6,
       "items": [
+        {
+          "id": 102,
+          "word": "model",
+          "image": "102.png"
+        },
+        {
+          "id": 103,
+          "word": "police officer",
+          "image": "103.png"
+        },
+        {
+          "id": 104,
+          "word": "dream",
+          "image": "104.png"
+        },
+        {
+          "id": 105,
+          "word": "gram",
+          "image": "105.png"
+        },
+        {
+          "id": 106,
+          "word": "snack",
+          "image": "106.png"
+        },
+        {
+          "id": 1,
+          "word": "spell",
+          "image": "1.png"
+        }
+      ],
+      "questions": [
+        {
+          "id": 102,
+          "targetWord": "model",
+          "sentence": "The tall woman is a ___.",
+          "correctAnswer": "model",
+          "options": [
+            "model",
+            "police officer",
+            "dream",
+            "gram",
+            "snack",
+            "spell"
+          ]
+        },
+        {
+          "id": 103,
+          "targetWord": "police officer",
+          "sentence": "The ___ helps people stay safe in the city.",
+          "correctAnswer": "police officer",
+          "options": [
+            "model",
+            "police officer",
+            "dream",
+            "gram",
+            "snack",
+            "spell"
+          ]
+        },
+        {
+          "id": 104,
+          "targetWord": "dream",
+          "sentence": "I had a funny ___ when I was asleep.",
+          "correctAnswer": "dream",
+          "options": [
+            "model",
+            "police officer",
+            "dream",
+            "gram",
+            "snack",
+            "spell"
+          ]
+        },
+        {
+          "id": 105,
+          "targetWord": "gram",
+          "sentence": "A paperclip weighs about one ___.",
+          "correctAnswer": "gram",
+          "options": [
+            "model",
+            "police officer",
+            "dream",
+            "gram",
+            "snack",
+            "spell"
+          ]
+        },
+        {
+          "id": 106,
+          "targetWord": "snack",
+          "sentence": "I eat an apple as an afternoon ___.",
+          "correctAnswer": "snack",
+          "options": [
+            "model",
+            "police officer",
+            "dream",
+            "gram",
+            "snack",
+            "spell"
+          ]
+        },
+        {
+          "id": 1,
+          "targetWord": "spell",
+          "sentence": "Can you ___ your name, please?",
+          "correctAnswer": "spell",
+          "options": [
+            "model",
+            "police officer",
+            "dream",
+            "gram",
+            "snack",
+            "spell"
+          ]
+        }
+      ]
+    },
+    {
+      "packId": 11,
+      "title": "Pack 11 (Words 61–66)",
+      "packSize": 6,
+      "items": [
+        {
+          "id": 2,
+          "word": "repeat",
+          "image": "2.png"
+        },
+        {
+          "id": 3,
+          "word": "find out",
+          "image": "3.png"
+        },
+        {
+          "id": 4,
+          "word": "raise",
+          "image": "4.png"
+        },
+        {
+          "id": 5,
+          "word": "complete",
+          "image": "5.png"
+        },
+        {
+          "id": 6,
+          "word": "guess",
+          "image": "6.png"
+        },
+        {
+          "id": 7,
+          "word": "describe",
+          "image": "7.png"
+        }
+      ],
+      "questions": [
+        {
+          "id": 2,
+          "targetWord": "repeat",
+          "sentence": "I didn't hear you. Please ___ the question.",
+          "correctAnswer": "repeat",
+          "options": [
+            "repeat",
+            "find out",
+            "raise",
+            "complete",
+            "guess",
+            "describe"
+          ]
+        },
+        {
+          "id": 3,
+          "targetWord": "find out",
+          "sentence": "Read the text to ___ the answer.",
+          "correctAnswer": "find out",
+          "options": [
+            "repeat",
+            "find out",
+            "raise",
+            "complete",
+            "guess",
+            "describe"
+          ]
+        },
+        {
+          "id": 4,
+          "targetWord": "raise",
+          "sentence": "Please ___ your hand before you speak.",
+          "correctAnswer": "raise",
+          "options": [
+            "repeat",
+            "find out",
+            "raise",
+            "complete",
+            "guess",
+            "describe"
+          ]
+        },
+        {
+          "id": 5,
+          "targetWord": "complete",
+          "sentence": "___ the sentences with the right words.",
+          "correctAnswer": "complete",
+          "options": [
+            "repeat",
+            "find out",
+            "raise",
+            "complete",
+            "guess",
+            "describe"
+          ]
+        },
+        {
+          "id": 6,
+          "targetWord": "guess",
+          "sentence": "I don't know the answer, so I will ___.",
+          "correctAnswer": "guess",
+          "options": [
+            "repeat",
+            "find out",
+            "raise",
+            "complete",
+            "guess",
+            "describe"
+          ]
+        },
+        {
+          "id": 7,
+          "targetWord": "describe",
+          "sentence": "Can you ___ your best friend to me?",
+          "correctAnswer": "describe",
+          "options": [
+            "repeat",
+            "find out",
+            "raise",
+            "complete",
+            "guess",
+            "describe"
+          ]
+        }
+      ]
+    },
+    {
+      "packId": 12,
+      "title": "Pack 12 (Words 67–72)",
+      "packSize": 6,
+      "items": [
+        {
+          "id": 10,
+          "word": "pick",
+          "image": "10.png"
+        },
+        {
+          "id": 14,
+          "word": "saw",
+          "image": "14.png"
+        },
+        {
+          "id": 16,
+          "word": "take a train",
+          "image": "16.png"
+        },
+        {
+          "id": 17,
+          "word": "take a picture",
+          "image": "17.png"
+        },
+        {
+          "id": 18,
+          "word": "take away",
+          "image": "18.png"
+        },
+        {
+          "id": 21,
+          "word": "get on",
+          "image": "21.png"
+        }
+      ],
+      "questions": [
+        {
+          "id": 10,
+          "targetWord": "pick",
+          "sentence": "___ a card from the table.",
+          "correctAnswer": "pick",
+          "options": [
+            "pick",
+            "saw",
+            "take a train",
+            "take a picture",
+            "take away",
+            "get on"
+          ]
+        },
+        {
+          "id": 14,
+          "targetWord": "saw",
+          "sentence": "Yesterday I ___ a big dog in the park.",
+          "correctAnswer": "saw",
+          "options": [
+            "pick",
+            "saw",
+            "take a train",
+            "take a picture",
+            "take away",
+            "get on"
+          ]
+        },
+        {
+          "id": 16,
+          "targetWord": "take a train",
+          "sentence": "We ___ to Haifa every Friday.",
+          "correctAnswer": "take a train",
+          "options": [
+            "pick",
+            "saw",
+            "take a train",
+            "take a picture",
+            "take away",
+            "get on"
+          ]
+        },
+        {
+          "id": 17,
+          "targetWord": "take a picture",
+          "sentence": "Smile! I want to ___ of you.",
+          "correctAnswer": "take a picture",
+          "options": [
+            "pick",
+            "saw",
+            "take a train",
+            "take a picture",
+            "take away",
+            "get on"
+          ]
+        },
+        {
+          "id": 18,
+          "targetWord": "take away",
+          "sentence": "Please ___ the dirty plates from the table.",
+          "correctAnswer": "take away",
+          "options": [
+            "pick",
+            "saw",
+            "take a train",
+            "take a picture",
+            "take away",
+            "get on"
+          ]
+        },
+        {
+          "id": 21,
+          "targetWord": "get on",
+          "sentence": "Let's ___ the bus at the next stop.",
+          "correctAnswer": "get on",
+          "options": [
+            "pick",
+            "saw",
+            "take a train",
+            "take a picture",
+            "take away",
+            "get on"
+          ]
+        }
+      ]
+    },
+    {
+      "packId": 13,
+      "title": "Pack 13 (Words 73–78)",
+      "packSize": 6,
+      "items": [
+        {
+          "id": 22,
+          "word": "cost",
+          "image": "22.png"
+        },
+        {
+          "id": 24,
+          "word": "get off",
+          "image": "24.png"
+        },
+        {
+          "id": 25,
+          "word": "could",
+          "image": "25.png"
+        },
+        {
+          "id": 26,
+          "word": "mean",
+          "image": "26.png"
+        },
+        {
+          "id": 32,
+          "word": "keep",
+          "image": "32.png"
+        },
+        {
+          "id": 33,
+          "word": "feel well",
+          "image": "33.png"
+        }
+      ],
+      "questions": [
+        {
+          "id": 22,
+          "targetWord": "cost",
+          "sentence": "How much does this shirt ___?",
+          "correctAnswer": "cost",
+          "options": [
+            "cost",
+            "get off",
+            "could",
+            "mean",
+            "keep",
+            "feel well"
+          ]
+        },
+        {
+          "id": 24,
+          "targetWord": "get off",
+          "sentence": "We ___ the train at the central station.",
+          "correctAnswer": "get off",
+          "options": [
+            "cost",
+            "get off",
+            "could",
+            "mean",
+            "keep",
+            "feel well"
+          ]
+        },
+        {
+          "id": 25,
+          "targetWord": "could",
+          "sentence": "When I was five, I ___ swim very well.",
+          "correctAnswer": "could",
+          "options": [
+            "cost",
+            "get off",
+            "could",
+            "mean",
+            "keep",
+            "feel well"
+          ]
+        },
+        {
+          "id": 26,
+          "targetWord": "mean",
+          "sentence": "What does this English word ___?",
+          "correctAnswer": "mean",
+          "options": [
+            "cost",
+            "get off",
+            "could",
+            "mean",
+            "keep",
+            "feel well"
+          ]
+        },
+        {
+          "id": 32,
+          "targetWord": "keep",
+          "sentence": "___ trying! You are doing great.",
+          "correctAnswer": "keep",
+          "options": [
+            "cost",
+            "get off",
+            "could",
+            "mean",
+            "keep",
+            "feel well"
+          ]
+        },
+        {
+          "id": 33,
+          "targetWord": "feel well",
+          "sentence": "I am sick today. I don't ___.",
+          "correctAnswer": "feel well",
+          "options": [
+            "cost",
+            "get off",
+            "could",
+            "mean",
+            "keep",
+            "feel well"
+          ]
+        }
+      ]
+    },
+    {
+      "packId": 14,
+      "title": "Pack 14 (Words 79–84)",
+      "packSize": 6,
+      "items": [
+        {
+          "id": 54,
+          "word": "create",
+          "image": "54.png"
+        },
         {
           "id": 55,
           "word": "wake up",
@@ -1329,26 +1826,35 @@
           "id": 59,
           "word": "prefer",
           "image": "59.png"
-        },
-        {
-          "id": 60,
-          "word": "study",
-          "image": "60.png"
         }
       ],
       "questions": [
+        {
+          "id": 54,
+          "targetWord": "create",
+          "sentence": "Artists ___ beautiful things.",
+          "correctAnswer": "create",
+          "options": [
+            "create",
+            "wake up",
+            "get ready",
+            "paint",
+            "share",
+            "prefer"
+          ]
+        },
         {
           "id": 55,
           "targetWord": "wake up",
           "sentence": "I ___ at seven o'clock every morning.",
           "correctAnswer": "wake up",
           "options": [
+            "create",
             "wake up",
             "get ready",
             "paint",
             "share",
-            "prefer",
-            "study"
+            "prefer"
           ]
         },
         {
@@ -1357,12 +1863,12 @@
           "sentence": "Brush your teeth and ___ for school.",
           "correctAnswer": "get ready",
           "options": [
+            "create",
             "wake up",
             "get ready",
             "paint",
             "share",
-            "prefer",
-            "study"
+            "prefer"
           ]
         },
         {
@@ -1371,12 +1877,12 @@
           "sentence": "I like to ___ pictures of animals.",
           "correctAnswer": "paint",
           "options": [
+            "create",
             "wake up",
             "get ready",
             "paint",
             "share",
-            "prefer",
-            "study"
+            "prefer"
           ]
         },
         {
@@ -1385,12 +1891,12 @@
           "sentence": "Good friends ___ their toys and snacks.",
           "correctAnswer": "share",
           "options": [
+            "create",
             "wake up",
             "get ready",
             "paint",
             "share",
-            "prefer",
-            "study"
+            "prefer"
           ]
         },
         {
@@ -1399,33 +1905,19 @@
           "sentence": "I ___ tea, but my sister likes coffee.",
           "correctAnswer": "prefer",
           "options": [
+            "create",
             "wake up",
             "get ready",
             "paint",
             "share",
-            "prefer",
-            "study"
-          ]
-        },
-        {
-          "id": 60,
-          "targetWord": "study",
-          "sentence": "We ___ English at school.",
-          "correctAnswer": "study",
-          "options": [
-            "wake up",
-            "get ready",
-            "paint",
-            "share",
-            "prefer",
-            "study"
+            "prefer"
           ]
         }
       ]
     },
     {
-      "packId": 11,
-      "title": "Pack 11 (Words 61–66)",
+      "packId": 15,
+      "title": "Pack 15 (Words 85–90)",
       "packSize": 6,
       "items": [
         {
@@ -1547,8 +2039,8 @@
       ]
     },
     {
-      "packId": 12,
-      "title": "Pack 12 (Words 67–72)",
+      "packId": 16,
+      "title": "Pack 16 (Words 91–96)",
       "packSize": 6,
       "items": [
         {
@@ -1670,8 +2162,8 @@
       ]
     },
     {
-      "packId": 13,
-      "title": "Pack 13 (Words 73–78)",
+      "packId": 17,
+      "title": "Pack 17 (Words 97–102)",
       "packSize": 6,
       "items": [
         {
@@ -1679,124 +2171,6 @@
           "word": "quiz",
           "image": "73.png"
         },
-        {
-          "id": 74,
-          "word": "million",
-          "image": "74.png"
-        },
-        {
-          "id": 75,
-          "word": "team",
-          "image": "75.png"
-        },
-        {
-          "id": 76,
-          "word": "mountain",
-          "image": "76.png"
-        },
-        {
-          "id": 77,
-          "word": "reason",
-          "image": "77.png"
-        },
-        {
-          "id": 78,
-          "word": "thousand",
-          "image": "78.png"
-        }
-      ],
-      "questions": [
-        {
-          "id": 73,
-          "targetWord": "quiz",
-          "sentence": "We have a short math ___ tomorrow.",
-          "correctAnswer": "quiz",
-          "options": [
-            "quiz",
-            "million",
-            "team",
-            "mountain",
-            "reason",
-            "thousand"
-          ]
-        },
-        {
-          "id": 74,
-          "targetWord": "million",
-          "sentence": "One ___ is a thousand thousands.",
-          "correctAnswer": "million",
-          "options": [
-            "quiz",
-            "million",
-            "team",
-            "mountain",
-            "reason",
-            "thousand"
-          ]
-        },
-        {
-          "id": 75,
-          "targetWord": "team",
-          "sentence": "Our basketball ___ won the game!",
-          "correctAnswer": "team",
-          "options": [
-            "quiz",
-            "million",
-            "team",
-            "mountain",
-            "reason",
-            "thousand"
-          ]
-        },
-        {
-          "id": 76,
-          "targetWord": "mountain",
-          "sentence": "There is white snow on top of the ___.",
-          "correctAnswer": "mountain",
-          "options": [
-            "quiz",
-            "million",
-            "team",
-            "mountain",
-            "reason",
-            "thousand"
-          ]
-        },
-        {
-          "id": 77,
-          "targetWord": "reason",
-          "sentence": "Tell me the ___ why you are late.",
-          "correctAnswer": "reason",
-          "options": [
-            "quiz",
-            "million",
-            "team",
-            "mountain",
-            "reason",
-            "thousand"
-          ]
-        },
-        {
-          "id": 78,
-          "targetWord": "thousand",
-          "sentence": "There are one ___ meters in a kilometer.",
-          "correctAnswer": "thousand",
-          "options": [
-            "quiz",
-            "million",
-            "team",
-            "mountain",
-            "reason",
-            "thousand"
-          ]
-        }
-      ]
-    },
-    {
-      "packId": 14,
-      "title": "Pack 14 (Words 79–84)",
-      "packSize": 6,
-      "items": [
         {
           "id": 79,
           "word": "the cold",
@@ -1813,114 +2187,6 @@
           "image": "81.png"
         },
         {
-          "id": 82,
-          "word": "competition",
-          "image": "82.png"
-        },
-        {
-          "id": 83,
-          "word": "pocket",
-          "image": "83.png"
-        },
-        {
-          "id": 84,
-          "word": "message",
-          "image": "84.png"
-        }
-      ],
-      "questions": [
-        {
-          "id": 79,
-          "targetWord": "the cold",
-          "sentence": "Wear a jacket in ___ outside.",
-          "correctAnswer": "the cold",
-          "options": [
-            "the cold",
-            "nature",
-            "visitor",
-            "competition",
-            "pocket",
-            "message"
-          ]
-        },
-        {
-          "id": 80,
-          "targetWord": "nature",
-          "sentence": "I love walking in ___ among trees and flowers.",
-          "correctAnswer": "nature",
-          "options": [
-            "the cold",
-            "nature",
-            "visitor",
-            "competition",
-            "pocket",
-            "message"
-          ]
-        },
-        {
-          "id": 81,
-          "targetWord": "visitor",
-          "sentence": "A ___ came to see our school today.",
-          "correctAnswer": "visitor",
-          "options": [
-            "the cold",
-            "nature",
-            "visitor",
-            "competition",
-            "pocket",
-            "message"
-          ]
-        },
-        {
-          "id": 82,
-          "targetWord": "competition",
-          "sentence": "She won first prize in the swimming ___.",
-          "correctAnswer": "competition",
-          "options": [
-            "the cold",
-            "nature",
-            "visitor",
-            "competition",
-            "pocket",
-            "message"
-          ]
-        },
-        {
-          "id": 83,
-          "targetWord": "pocket",
-          "sentence": "I keep my keys in my coat ___.",
-          "correctAnswer": "pocket",
-          "options": [
-            "the cold",
-            "nature",
-            "visitor",
-            "competition",
-            "pocket",
-            "message"
-          ]
-        },
-        {
-          "id": 84,
-          "targetWord": "message",
-          "sentence": "Send me a text ___ on my phone.",
-          "correctAnswer": "message",
-          "options": [
-            "the cold",
-            "nature",
-            "visitor",
-            "competition",
-            "pocket",
-            "message"
-          ]
-        }
-      ]
-    },
-    {
-      "packId": 15,
-      "title": "Pack 15 (Words 85–90)",
-      "packSize": 6,
-      "items": [
-        {
           "id": 85,
           "word": "Sunday",
           "image": "85.png"
@@ -1929,7 +2195,100 @@
           "id": 86,
           "word": "Monday",
           "image": "86.png"
+        }
+      ],
+      "questions": [
+        {
+          "id": 73,
+          "targetWord": "quiz",
+          "sentence": "We have a short math ___ tomorrow.",
+          "correctAnswer": "quiz",
+          "options": [
+            "quiz",
+            "the cold",
+            "nature",
+            "visitor",
+            "Sunday",
+            "Monday"
+          ]
         },
+        {
+          "id": 79,
+          "targetWord": "the cold",
+          "sentence": "Wear a jacket in ___ outside.",
+          "correctAnswer": "the cold",
+          "options": [
+            "quiz",
+            "the cold",
+            "nature",
+            "visitor",
+            "Sunday",
+            "Monday"
+          ]
+        },
+        {
+          "id": 80,
+          "targetWord": "nature",
+          "sentence": "I love walking in ___ among trees and flowers.",
+          "correctAnswer": "nature",
+          "options": [
+            "quiz",
+            "the cold",
+            "nature",
+            "visitor",
+            "Sunday",
+            "Monday"
+          ]
+        },
+        {
+          "id": 81,
+          "targetWord": "visitor",
+          "sentence": "A ___ came to see our school today.",
+          "correctAnswer": "visitor",
+          "options": [
+            "quiz",
+            "the cold",
+            "nature",
+            "visitor",
+            "Sunday",
+            "Monday"
+          ]
+        },
+        {
+          "id": 85,
+          "targetWord": "Sunday",
+          "sentence": "In Israel, the school week starts on ___.",
+          "correctAnswer": "Sunday",
+          "options": [
+            "quiz",
+            "the cold",
+            "nature",
+            "visitor",
+            "Sunday",
+            "Monday"
+          ]
+        },
+        {
+          "id": 86,
+          "targetWord": "Monday",
+          "sentence": "___ is the day after Sunday.",
+          "correctAnswer": "Monday",
+          "options": [
+            "quiz",
+            "the cold",
+            "nature",
+            "visitor",
+            "Sunday",
+            "Monday"
+          ]
+        }
+      ]
+    },
+    {
+      "packId": 18,
+      "title": "Pack 18 (Words 103–108)",
+      "packSize": 6,
+      "items": [
         {
           "id": 87,
           "word": "Tuesday",
@@ -1949,365 +2308,6 @@
           "id": 90,
           "word": "Saturday",
           "image": "90.png"
-        }
-      ],
-      "questions": [
-        {
-          "id": 85,
-          "targetWord": "Sunday",
-          "sentence": "In Israel, the school week starts on ___.",
-          "correctAnswer": "Sunday",
-          "options": [
-            "Sunday",
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Friday",
-            "Saturday"
-          ]
-        },
-        {
-          "id": 86,
-          "targetWord": "Monday",
-          "sentence": "___ is the day after Sunday.",
-          "correctAnswer": "Monday",
-          "options": [
-            "Sunday",
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Friday",
-            "Saturday"
-          ]
-        },
-        {
-          "id": 87,
-          "targetWord": "Tuesday",
-          "sentence": "___ comes between Monday and Wednesday.",
-          "correctAnswer": "Tuesday",
-          "options": [
-            "Sunday",
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Friday",
-            "Saturday"
-          ]
-        },
-        {
-          "id": 88,
-          "targetWord": "Wednesday",
-          "sentence": "___ is the middle of the week.",
-          "correctAnswer": "Wednesday",
-          "options": [
-            "Sunday",
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Friday",
-            "Saturday"
-          ]
-        },
-        {
-          "id": 89,
-          "targetWord": "Friday",
-          "sentence": "We eat Shabbat dinner on ___ evening.",
-          "correctAnswer": "Friday",
-          "options": [
-            "Sunday",
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Friday",
-            "Saturday"
-          ]
-        },
-        {
-          "id": 90,
-          "targetWord": "Saturday",
-          "sentence": "There is no school on ___.",
-          "correctAnswer": "Saturday",
-          "options": [
-            "Sunday",
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Friday",
-            "Saturday"
-          ]
-        }
-      ]
-    },
-    {
-      "packId": 16,
-      "title": "Pack 16 (Words 91–96)",
-      "packSize": 6,
-      "items": [
-        {
-          "id": 91,
-          "word": "date",
-          "image": "91.png"
-        },
-        {
-          "id": 92,
-          "word": "nurse",
-          "image": "92.png"
-        },
-        {
-          "id": 93,
-          "word": "job",
-          "image": "93.png"
-        },
-        {
-          "id": 94,
-          "word": "reading",
-          "image": "94.png"
-        },
-        {
-          "id": 95,
-          "word": "walk",
-          "image": "95.png"
-        },
-        {
-          "id": 96,
-          "word": "soap",
-          "image": "96.png"
-        }
-      ],
-      "questions": [
-        {
-          "id": 91,
-          "targetWord": "date",
-          "sentence": "What is the ___ today? Is it May 5th?",
-          "correctAnswer": "date",
-          "options": [
-            "date",
-            "nurse",
-            "job",
-            "reading",
-            "walk",
-            "soap"
-          ]
-        },
-        {
-          "id": 92,
-          "targetWord": "nurse",
-          "sentence": "The ___ helps the doctor at the hospital.",
-          "correctAnswer": "nurse",
-          "options": [
-            "date",
-            "nurse",
-            "job",
-            "reading",
-            "walk",
-            "soap"
-          ]
-        },
-        {
-          "id": 93,
-          "targetWord": "job",
-          "sentence": "My dad has a new ___ in an office.",
-          "correctAnswer": "job",
-          "options": [
-            "date",
-            "nurse",
-            "job",
-            "reading",
-            "walk",
-            "soap"
-          ]
-        },
-        {
-          "id": 94,
-          "targetWord": "reading",
-          "sentence": "___ books is my favorite hobby.",
-          "correctAnswer": "reading",
-          "options": [
-            "date",
-            "nurse",
-            "job",
-            "reading",
-            "walk",
-            "soap"
-          ]
-        },
-        {
-          "id": 95,
-          "targetWord": "walk",
-          "sentence": "Let's go for a long ___ in the park.",
-          "correctAnswer": "walk",
-          "options": [
-            "date",
-            "nurse",
-            "job",
-            "reading",
-            "walk",
-            "soap"
-          ]
-        },
-        {
-          "id": 96,
-          "targetWord": "soap",
-          "sentence": "Wash your hands with water and ___.",
-          "correctAnswer": "soap",
-          "options": [
-            "date",
-            "nurse",
-            "job",
-            "reading",
-            "walk",
-            "soap"
-          ]
-        }
-      ]
-    },
-    {
-      "packId": 17,
-      "title": "Pack 17 (Words 97–102)",
-      "packSize": 6,
-      "items": [
-        {
-          "id": 97,
-          "word": "piece",
-          "image": "97.png"
-        },
-        {
-          "id": 98,
-          "word": "project",
-          "image": "98.png"
-        },
-        {
-          "id": 99,
-          "word": "spare time",
-          "image": "99.png"
-        },
-        {
-          "id": 100,
-          "word": "helicopter",
-          "image": "100.png"
-        },
-        {
-          "id": 101,
-          "word": "size",
-          "image": "101.png"
-        },
-        {
-          "id": 102,
-          "word": "model",
-          "image": "102.png"
-        }
-      ],
-      "questions": [
-        {
-          "id": 97,
-          "targetWord": "piece",
-          "sentence": "Can I have a ___ of chocolate cake?",
-          "correctAnswer": "piece",
-          "options": [
-            "piece",
-            "project",
-            "spare time",
-            "helicopter",
-            "size",
-            "model"
-          ]
-        },
-        {
-          "id": 98,
-          "targetWord": "project",
-          "sentence": "We are working on a science ___.",
-          "correctAnswer": "project",
-          "options": [
-            "piece",
-            "project",
-            "spare time",
-            "helicopter",
-            "size",
-            "model"
-          ]
-        },
-        {
-          "id": 99,
-          "targetWord": "spare time",
-          "sentence": "In my ___, I like to play the guitar.",
-          "correctAnswer": "spare time",
-          "options": [
-            "piece",
-            "project",
-            "spare time",
-            "helicopter",
-            "size",
-            "model"
-          ]
-        },
-        {
-          "id": 100,
-          "targetWord": "helicopter",
-          "sentence": "A ___ can fly high in the sky.",
-          "correctAnswer": "helicopter",
-          "options": [
-            "piece",
-            "project",
-            "spare time",
-            "helicopter",
-            "size",
-            "model"
-          ]
-        },
-        {
-          "id": 101,
-          "targetWord": "size",
-          "sentence": "What ___ shoes do you wear?",
-          "correctAnswer": "size",
-          "options": [
-            "piece",
-            "project",
-            "spare time",
-            "helicopter",
-            "size",
-            "model"
-          ]
-        },
-        {
-          "id": 102,
-          "targetWord": "model",
-          "sentence": "The tall woman is a ___.",
-          "correctAnswer": "model",
-          "options": [
-            "piece",
-            "project",
-            "spare time",
-            "helicopter",
-            "size",
-            "model"
-          ]
-        }
-      ]
-    },
-    {
-      "packId": 18,
-      "title": "Pack 18 (Words 103–108)",
-      "packSize": 6,
-      "items": [
-        {
-          "id": 103,
-          "word": "police officer",
-          "image": "103.png"
-        },
-        {
-          "id": 104,
-          "word": "dream",
-          "image": "104.png"
-        },
-        {
-          "id": 105,
-          "word": "gram",
-          "image": "105.png"
-        },
-        {
-          "id": 106,
-          "word": "snack",
-          "image": "106.png"
         },
         {
           "id": 107,
@@ -2322,57 +2322,57 @@
       ],
       "questions": [
         {
-          "id": 103,
-          "targetWord": "police officer",
-          "sentence": "The ___ helps people stay safe in the city.",
-          "correctAnswer": "police officer",
+          "id": 87,
+          "targetWord": "Tuesday",
+          "sentence": "___ comes between Monday and Wednesday.",
+          "correctAnswer": "Tuesday",
           "options": [
-            "police officer",
-            "dream",
-            "gram",
-            "snack",
+            "Tuesday",
+            "Wednesday",
+            "Friday",
+            "Saturday",
             "artist",
             "painting"
           ]
         },
         {
-          "id": 104,
-          "targetWord": "dream",
-          "sentence": "I had a funny ___ when I was asleep.",
-          "correctAnswer": "dream",
+          "id": 88,
+          "targetWord": "Wednesday",
+          "sentence": "___ is the middle of the week.",
+          "correctAnswer": "Wednesday",
           "options": [
-            "police officer",
-            "dream",
-            "gram",
-            "snack",
+            "Tuesday",
+            "Wednesday",
+            "Friday",
+            "Saturday",
             "artist",
             "painting"
           ]
         },
         {
-          "id": 105,
-          "targetWord": "gram",
-          "sentence": "A paperclip weighs about one ___.",
-          "correctAnswer": "gram",
+          "id": 89,
+          "targetWord": "Friday",
+          "sentence": "We eat Shabbat dinner on ___ evening.",
+          "correctAnswer": "Friday",
           "options": [
-            "police officer",
-            "dream",
-            "gram",
-            "snack",
+            "Tuesday",
+            "Wednesday",
+            "Friday",
+            "Saturday",
             "artist",
             "painting"
           ]
         },
         {
-          "id": 106,
-          "targetWord": "snack",
-          "sentence": "I eat an apple as an afternoon ___.",
-          "correctAnswer": "snack",
+          "id": 90,
+          "targetWord": "Saturday",
+          "sentence": "There is no school on ___.",
+          "correctAnswer": "Saturday",
           "options": [
-            "police officer",
-            "dream",
-            "gram",
-            "snack",
+            "Tuesday",
+            "Wednesday",
+            "Friday",
+            "Saturday",
             "artist",
             "painting"
           ]
@@ -2383,10 +2383,10 @@
           "sentence": "The ___ painted a picture of the sea.",
           "correctAnswer": "artist",
           "options": [
-            "police officer",
-            "dream",
-            "gram",
-            "snack",
+            "Tuesday",
+            "Wednesday",
+            "Friday",
+            "Saturday",
             "artist",
             "painting"
           ]
@@ -2397,10 +2397,10 @@
           "sentence": "There is a beautiful ___ on the wall.",
           "correctAnswer": "painting",
           "options": [
-            "police officer",
-            "dream",
-            "gram",
-            "snack",
+            "Tuesday",
+            "Wednesday",
+            "Friday",
+            "Saturday",
             "artist",
             "painting"
           ]
